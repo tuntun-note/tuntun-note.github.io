@@ -1,0 +1,2311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 사회복지 시설평가 대시보드 — 직원 업무분장 · 자체평가 체크리스트 | 정시퇴근노트</title>
+<meta name="description" content="2027 사회복지 시설평가 대시보드 — 중앙사회서비스원 3종·서울형 5종·경기형 3종(11종) 공식 지표 원문 기반 직원 업무분장·자체평가 체크리스트·자동 배점 계산">
+<style>
+/* ============================================================
+   정시퇴근노트 | 튼튼샘 · 사회복지 시설평가 대시보드 v2
+   노빌드 정적 HTML/CSS/JS · 데이터는 data/ 폴더의 JSON(fetch)
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+:root {
+  --navy: #0B162C;
+  --navy-2: #122850;
+  --blue: #2563EB;
+  --blue-soft: #E8F0FF;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --ink: #0F1E35;
+  --ink-2: #33465F;
+  --muted: #5B6B82;
+  --line: #DCE5F0;
+  --line-2: #EAF0F7;
+  --green: #0E9F6E;
+  --green-soft: #E6F7F1;
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+  --red: #DC2626;
+  --red-soft: #FEE8E7;
+  --violet: #6D46D9;
+  --violet-soft: #EFE9FF;
+  --sky: #7FB3FF;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(11, 22, 44, .05), 0 12px 30px -14px rgba(11, 22, 44, .18);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.5; font-size: 14px;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { margin: 0; letter-spacing: -.02em; }
+p { margin: 0; }
+a { color: var(--blue); }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+.wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Hub nav (common with main page) ---------- */
+.hub-nav { background: #0B162C; color: #E7EEFA; border-bottom: 1px solid rgba(127, 179, 255, .16); }
+.hub-nav-in { display: flex; align-items: center; gap: 8px; min-height: 46px; padding-top: 4px; padding-bottom: 4px; flex-wrap: wrap; }
+.hub-link {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; color: #C7D8F2;
+  border: 1px solid transparent; white-space: nowrap; transition: background .15s, color .15s, border-color .15s;
+}
+.hub-link:hover { background: rgba(127, 179, 255, .12); color: #fff; }
+.hub-link.is-on { background: #2563EB; color: #fff; border-color: #2563EB; }
+.hub-mail { margin-left: auto; min-height: 36px; padding: 0 12px; font-size: 12px; }
+.mail-chip {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid rgba(127, 179, 255, .45); background: rgba(127, 179, 255, .08);
+  color: #E3EEFF; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .08s;
+}
+.mail-chip:hover { background: rgba(127, 179, 255, .18); border-color: rgba(127, 179, 255, .7); }
+.mail-chip:active { transform: scale(.96); }
+.mail-chip.on-light { border-color: var(--line); background: #fff; color: var(--navy); }
+.mail-chip.on-light:hover { background: var(--blue-soft); border-color: #A9C3E8; }
+@media (max-width: 480px) {
+  .hub-nav-in { gap: 4px; min-height: 40px; }
+  .hub-link { font-size: 11.5px; padding: 0 8px; min-height: 32px; }
+  .hub-mail { min-height: 32px; padding: 0 9px; font-size: 11px; }
+}
+
+/* ---------- App head ---------- */
+.app-head {
+  color: #fff; padding: 20px 0 22px;
+  background:
+    radial-gradient(900px 420px at 92% -30%, rgba(127, 179, 255, .26), transparent 62%),
+    linear-gradient(155deg, #0F294A 0%, var(--navy-2) 55%, var(--navy) 100%);
+}
+.head-in { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-logo { height: 44px; width: auto; flex: none; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .28)); }
+.brand-kicker { display: block; font-size: 11.5px; font-weight: 700; color: #B9D2F5; letter-spacing: .01em; }
+.brand-kicker .sep { opacity: .5; margin: 0 2px; }
+.brand > div { min-width: 0; }
+.brand h1 { font-size: clamp(21px, 4.6vw, 30px); font-weight: 800; line-height: 1.2; margin-top: 2px; }
+.brand h1.app-title { font-size: clamp(18px, 2.55vw, 27px); font-weight: 800; line-height: 1.24; margin-top: 2px; }
+.app-title .t-sep { color: rgba(185, 210, 245, .48); font-weight: 500; font-size: .88em; margin: 0 5px; }
+.app-title .t-sub { font-size: .64em; font-weight: 700; color: #CFE0F7; letter-spacing: -.01em; }
+@media (max-width: 720px) {
+  .app-title .t-sep { display: none; }
+  .app-title .t-sub { display: block; margin-top: 1px; }
+}
+.head-lead { font-size: 13px; color: #CFE0F7; max-width: 46em; }
+.head-lead strong { color: #fff; }
+
+main { padding: 18px 0 28px; }
+.view[hidden] { display: none !important; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.boot { padding: 26px; text-align: center; color: var(--muted); }
+
+/* ---------- Home (facility select) ---------- */
+.home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.home-head h2 { font-size: 19px; font-weight: 800; }
+.home-head p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.auth-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 16px; }
+.auth-tab {
+  min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line);
+  background: #fff; font-weight: 800; font-size: 13px; color: var(--ink-2);
+}
+.auth-tab.is-on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.auth-tab .n { font-weight: 700; opacity: .65; margin-left: 4px; font-size: 12px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.fcard { position: relative; padding: 16px; display: flex; flex-direction: column; gap: 8px; border-radius: 16px; }
+.fcard-open { cursor: pointer; transition: border-color .15s, transform .1s, box-shadow .15s; }
+.fcard-open:hover { border-color: #9DBBF0; transform: translateY(-1px); }
+.fcard-open:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.fcard-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fcard h3 { font-size: 16px; font-weight: 800; }
+.fcard h3 .auth-pre { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 1px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--line-2); color: var(--ink-2); white-space: nowrap; }
+.badge.year { background: var(--navy); color: #fff; }
+.badge.year-2028 { background: var(--violet-soft); color: var(--violet); }
+.badge.year-old { background: #ECEFF4; color: #566377; }
+.badge.corr { background: var(--green-soft); color: #067A55; }
+.badge.corr.no { background: var(--amber-soft); color: var(--amber); }
+.badge.auth { background: var(--blue-soft); color: #1D4ED8; }
+.badge.coming { background: var(--amber-soft); color: var(--amber); }
+.badge.prelim { background: #F1F0FA; color: var(--violet); }
+.badge.bonus { background: #FFF7DB; color: #8A5A00; }
+.fcard .meta { font-size: 12px; color: var(--muted); }
+.fcard .meta strong { color: var(--ink-2); }
+.fcard-date { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.fcard-prog { margin-top: 2px; }
+.fcard-prog .row { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.fcard-prog .row b { color: var(--blue); font-size: 13px; }
+.fcard .cta { margin-top: 6px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 800; font-size: 13.5px; border: 0; text-decoration: none; }
+.fcard-open:hover .cta { background: #1D4ED8; }
+.fcard .src-url { font-size: 11.5px; }
+.fcard-coming { background: #FBFCFE; }
+.fcard-coming .cta-line { margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+.src-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font-weight: 700; font-size: 12.5px; text-decoration: none; }
+.src-btn:hover { border-color: #9DBBF0; color: var(--blue); }
+
+.sec-title { display: flex; align-items: center; gap: 8px; margin: 22px 0 10px; font-size: 14px; font-weight: 800; color: var(--ink-2); }
+.sec-title .cnt { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.sec-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--blue); }
+
+/* ---------- Facility header ---------- */
+.fac-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; text-decoration: none; color: var(--ink-2); font-weight: 800; font-size: 12.5px; }
+.back-link:hover { border-color: #9DBBF0; color: var(--blue); }
+.fac-switch { min-height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 12.5px; max-width: 100%; }
+.fac-switch-wrap { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fac-card { padding: 16px 18px 14px; }
+.fac-head { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.fac-title { font-size: 21px; font-weight: 800; line-height: 1.25; }
+.fac-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.fac-meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.fac-meta b { color: var(--ink-2); }
+.fac-prog-box { min-width: 200px; flex: 1 1 200px; max-width: 320px; }
+.fac-prog-box .lab { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+.fac-prog-box .lab b { font-size: 20px; color: var(--blue); line-height: 1; }
+
+/* progress bar */
+.bar { height: 9px; border-radius: 999px; background: #E3ECF8; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #3B82F6, #2563EB); transition: width .25s; }
+.bar.thin { height: 7px; }
+.bar.green > i { background: linear-gradient(90deg, #34D399, #0E9F6E); }
+.bar.amber > i { background: linear-gradient(90deg, #FBBF24, #D97706); }
+
+/* ---------- Tabs ---------- */
+.tabs { display: flex; gap: 4px; overflow-x: auto; margin: 14px 0 14px; border-bottom: 1px solid var(--line); -webkit-overflow-scrolling: touch; }
+.tab {
+  flex: none; min-height: 44px; padding: 0 14px; border: 0; background: transparent; font-weight: 800; font-size: 13.5px; color: var(--muted);
+  border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+.tab .n { font-weight: 700; font-size: 11.5px; opacity: .7; margin-left: 3px; }
+
+/* ---------- Summary ---------- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.kpi { padding: 14px 16px; border-radius: 14px; }
+.kpi .k { font-size: 12px; font-weight: 800; color: var(--muted); }
+.kpi .v { font-size: 26px; font-weight: 800; line-height: 1.15; margin-top: 4px; letter-spacing: -.03em; }
+.kpi .v small { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 2px; }
+.kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.kpi.k-blue .v { color: var(--blue); }
+.kpi.k-red .v { color: var(--red); }
+.kpi.k-amber .v { color: var(--amber); }
+.kpi.k-green .v { color: var(--green); }
+
+.sum-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+@media (min-width: 980px) { .sum-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } }
+.panel { padding: 16px 18px; border-radius: 14px; }
+.panel h3 { font-size: 14.5px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.panel h3 .hint { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+.status-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 720px) { .status-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .status-tiles .tile:last-child { grid-column: span 2; } }
+.status-tile { border: 1.5px solid var(--line); border-radius: 12px; background: #fff; padding: 10px 10px 9px; text-align: left; }
+.status-tile:hover { border-color: #9DBBF0; }
+.status-tile .n { font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+.status-tile .l { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.status-tile.s-todo .n { color: #64748B; }
+.status-tile.s-prep .n { color: var(--blue); }
+.status-tile.s-evidence .n { color: var(--green); }
+.status-tile.s-checked .n { color: var(--violet); }
+.status-tile.s-na .n { color: #94A3B8; }
+
+.quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-weight: 800; font-size: 12.5px; color: var(--ink-2); }
+.btn:hover { border-color: #9DBBF0; color: var(--blue); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.primary:hover { background: #1D4ED8; color: #fff; }
+.btn.danger { color: var(--red); border-color: #F3C1BE; }
+.btn.danger:hover { background: var(--red-soft); color: var(--red); }
+.btn.sm { min-height: 34px; padding: 0 10px; font-size: 12px; }
+
+.alert-list { display: flex; flex-direction: column; gap: 6px; }
+.alert-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.alert-item:hover { border-color: #9DBBF0; }
+.alert-item .t { font-weight: 700; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alert-item .who { font-size: 11px; color: var(--muted); }
+.empty-line { font-size: 12.5px; color: var(--muted); padding: 8px 0; }
+
+.dday { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; background: var(--line-2); color: var(--ink-2); }
+.dday.late { background: var(--red-soft); color: var(--red); }
+.dday.soon { background: var(--amber-soft); color: var(--amber); }
+.dday.done { background: var(--green-soft); color: #067A55; }
+
+.area-list { display: flex; flex-direction: column; gap: 10px; }
+.area-row .top { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+.area-row .top .nm b { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 11px; margin-right: 6px; vertical-align: 1px; }
+.area-row .top .val { color: var(--blue); font-weight: 800; }
+.area-row .cnt { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Table / indicator rows ---------- */
+.filterbar { padding: 12px 14px; border-radius: 14px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; margin-bottom: 10px; }
+.filterbar label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 800; color: var(--muted); min-width: 0; }
+.filterbar select, .filterbar input[type="search"] { min-height: 38px; padding: 0 9px; border-radius: 9px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; min-width: 110px; }
+.filterbar input[type="search"] { flex: none; width: 100%; min-width: 0; }
+.filterbar label.grow { flex: 1 1 220px; }
+.filter-count { font-size: 12px; font-weight: 800; color: var(--muted); margin: 4px 2px 10px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.filter-count b { color: var(--blue); }
+
+.ind-list { display: flex; flex-direction: column; gap: 10px; }
+.ind { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 12px 14px 12px; scroll-margin-top: 14px; }
+.ind.is-na { background: #FAFBFC; }
+.ind.is-checked { border-color: #BFE6D5; }
+.ind.is-flash { box-shadow: 0 0 0 3px rgba(37, 99, 235, .35); }
+.ind-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.code { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 26px; padding: 0 8px; border-radius: 8px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; font-family: var(--mono); flex: none; }
+.code.prelim { background: var(--violet); }
+.ind-title { font-size: 14.5px; font-weight: 800; min-width: 0; flex: 1 1 200px; }
+.ind-head .tag { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--line-2); color: var(--ink-2); white-space: nowrap; }
+.ind-head .tag.new { background: #E0EDFF; color: #1D4ED8; }
+.ind-head .tag.esg { background: #E3F5EC; color: #0B7A54; }
+.ind-head .tag.bonus { background: #FFF3CC; color: #8A5A00; }
+.ind-head .tag.prelim { background: var(--violet-soft); color: var(--violet); }
+.ind-head .tag.multi { background: var(--blue-soft); color: #1D4ED8; }
+.pt-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #C7D8F5; background: var(--blue-soft); color: #1D4ED8; font-size: 12px; font-weight: 800; }
+.pt-btn small { font-weight: 700; opacity: .75; }
+.pt-btn:hover { background: #DCE9FF; }
+
+.ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px 10px; margin-top: 10px; }
+.f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.f > span { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .01em; }
+.f input, .f select { width: 100%; min-height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; }
+.f input:focus, .f select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, .16); }
+.f.wide { grid-column: span 2; }
+@media (max-width: 560px) { .f.wide { grid-column: auto; } }
+.f .dday { margin-top: 3px; align-self: flex-start; }
+.f.prog-f input { text-align: right; }
+.f.urgent select { border-color: #F3C1BE; background: #FFF8F7; }
+.f-status-todo select { border-color: #CBD5E1; }
+.f-priority select { font-weight: 800; }
+.f-priority.p0 select { border-color: #F3C1BE; color: var(--red); font-weight: 800; }
+.f-priority.p1 select { border-color: #F6D79B; color: var(--amber); }
+
+.ind-detail { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.row-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 860px) { .row-detail-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.dsec h4 { font-size: 11.5px; font-weight: 800; color: var(--blue); margin-bottom: 2px; }
+.dsec .pre { white-space: pre-wrap; font-size: 12.5px; line-height: 1.62; color: var(--ink-2); }
+.dsub { font-size: 12.5px; }
+.dsub > summary { font-weight: 800; color: var(--blue); cursor: pointer; padding: 3px 0; }
+.dsub .pre { white-space: pre-wrap; font-size: 12px; line-height: 1.62; color: var(--ink-2); background: #F8FAFD; border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px; margin-top: 6px; }
+.chips-line { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+
+/* ---------- Staff ---------- */
+.staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.staff-card { padding: 14px 16px; border-radius: 14px; }
+.staff-card h3 { font-size: 15.5px; font-weight: 800; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.staff-card h3 .team { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.staff-card .nums { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 8px 0 6px; }
+.staff-card .nums b { color: var(--ink); font-size: 14px; }
+.staff-mini { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; }
+.staff-mini span { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--line-2); color: var(--ink-2); }
+.staff-mini .m-prep { background: var(--blue-soft); color: #1D4ED8; }
+.staff-mini .m-evidence { background: var(--green-soft); color: #067A55; }
+.staff-mini .m-checked { background: var(--violet-soft); color: var(--violet); }
+.staff-card .pct { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-top: 8px; margin-bottom: 5px; }
+.staff-card .pct b { color: var(--blue); font-size: 16px; }
+.staff-card .assigned { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+/* ---------- Admin ---------- */
+.admin-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 980px) { .admin-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.staff-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 10px; }
+.staff-form label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 800; color: var(--muted); flex: 1 1 120px; }
+.staff-form input { min-height: 40px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); font-size: 13px; }
+.staff-list { display: flex; flex-direction: column; gap: 8px; }
+.staff-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.staff-row input { min-height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 12.5px; }
+.staff-row .in-team { flex: 1 1 110px; }
+.staff-row .in-name { flex: 1 1 110px; }
+.staff-row .who { font-size: 11px; color: var(--muted); flex: 1 1 100%; }
+.backup-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.help-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+.kv { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 10px; font-size: 12.5px; }
+.kv dt { font-weight: 800; color: var(--muted); }
+.kv dd { margin: 0; min-width: 0; }
+.src-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.src-btns .btn { text-decoration: none; }
+.note-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.note-list li { position: relative; padding-left: 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.note-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+.sheet-box { padding: 16px 18px; border-radius: 14px; border: 1px dashed #9DBBF0; background: #F5F9FF; }
+
+/* ---------- Error view ---------- */
+.error-view { padding: 22px 20px; }
+.error-view h2 { font-size: 18px; margin-bottom: 8px; }
+.error-view p { font-size: 13px; color: var(--ink-2); margin-bottom: 8px; line-height: 1.65; }
+.error-view code { font-family: var(--mono); background: #EEF4FC; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+
+/* ---------- Footer ---------- */
+.site-foot { background: var(--navy); color: #C8D6EA; padding: 22px 0 26px; margin-top: 20px; }
+.site-foot .wrap { display: flex; flex-direction: column; gap: 8px; }
+.foot-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #fff; font-size: 14px; }
+.foot-brand img { height: 28px; width: auto; }
+.foot-line { font-size: 12.5px; color: #A9C0DE; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 2px; }
+.foot-link { display: inline-flex; gap: 6px; align-items: baseline; font-size: 12.5px; font-weight: 700; color: #DCE9FF; text-decoration: none; background: none; border: 0; padding: 4px 0; }
+.foot-link span { color: #8FB0D8; font-weight: 600; font-size: 12px; }
+.foot-link:hover { color: #fff; text-decoration: underline; }
+.foot-copy { font-size: 11.5px; color: #8EA6C4; line-height: 1.6; margin-top: 4px; }
+
+/* ---------- Toast ---------- */
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); max-width: min(92vw, 460px); background: var(--navy); color: #fff; border-radius: 12px; padding: 11px 15px; font-size: 12.5px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 60; text-align: center; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.toast .sub { display: block; font-weight: 600; font-size: 11.5px; color: #B8CDEB; margin-top: 2px; }
+
+/* ---------- Print report ---------- */
+#printReport { display: none; }
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body { background: #fff; }
+  body > *:not(#printReport) { display: none !important; }
+  #printReport { display: block !important; color: #000; font-size: 10px; }
+  #printReport h1 { font-size: 16px; margin-bottom: 2px; }
+  #printReport .pr-sub { font-size: 10px; color: #333; margin-bottom: 8px; }
+  #printReport .pr-kpi { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+  #printReport .pr-kpi span { border: 1px solid #999; border-radius: 4px; padding: 3px 7px; font-weight: 700; }
+  #printReport table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  #printReport th, #printReport td { border: 1px solid #888; padding: 3px 4px; font-size: 8.6px; vertical-align: top; text-align: left; }
+  #printReport th { background: #E8EEF7; }
+  #printReport .pr-sec { margin-top: 10px; font-size: 11px; font-weight: 800; }
+  #printReport .pr-staff { width: auto; min-width: 60%; }
+  /* v2.1 자체평가 체크리스트 인쇄 */
+  #printReport .pr-ck-item { font-size: 8.4px; line-height: 1.5; padding: 1px 0; }
+  #printReport .pr-ck-item.is-off { color: #555; }
+  #printReport .pr-box { font-weight: 800; }
+  #printReport .pr-req { color: #B91C1C; font-weight: 800; }
+  #printReport .pr-code { font-weight: 800; white-space: nowrap; }
+  #printReport .pr-new { color: #B91C1C; font-size: 7.5px; border: 1px solid #B91C1C; border-radius: 3px; padding: 0 2px; }
+  #printReport .pr-ck-meta { font-size: 7.8px; color: #444; margin-top: 2px; }
+  #printReport .pr-score { font-weight: 800; white-space: nowrap; }
+}
+
+/* ---------- v2 additions (체크리스트·자동배점·영역아코디언·비교카드) ---------- */
+.head-lead-sub { font-size: 12.5px; color: #B9D2F5; }
+.new-badge { display: inline-flex; align-items: center; justify-content: center; padding: 2px 7px; border-radius: 999px; background: #EF4444; color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; margin-right: 5px; vertical-align: 2px; white-space: nowrap; flex: none; }
+.score-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 11px; border-radius: 999px; border: 1.5px solid #C7D8F5; background: #F3F8FF; color: #1D4ED8; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.score-chip.is-none { border-color: var(--line); background: #fff; color: var(--muted); }
+.score-chip.is-manual { border-color: #D9C8FF; background: #F6F1FF; color: var(--violet); }
+.score-chip.is-changed { animation: scoreFlash 1.2s ease; }
+.score-chip .arrow { opacity: .7; font-weight: 700; }
+@keyframes scoreFlash { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, .45); background: #FDE68A; } 30% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(37, 99, 235, .18); background: #FDE68A; } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); } }
+.pt-btn.is-open { background: #DCE9FF; }
+
+.eval-block { border: 1.5px solid #BBD3F5; background: #F8FBFF; border-radius: 12px; padding: 12px 13px; margin-bottom: 12px; }
+.eval-block h4 { font-size: 12.5px; font-weight: 800; color: #1D4ED8; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+.eval-block h4 .sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+.eval-intro { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 7px; }
+.eval-items { display: flex; flex-direction: column; gap: 5px; }
+.eval-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; line-height: 1.5; font-size: 12.5px; }
+.eval-item:hover { border-color: #9DBBF0; }
+.eval-item input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--blue); cursor: pointer; }
+.eval-item .ci { flex: none; font-weight: 800; color: var(--blue); font-size: 13px; min-width: 18px; }
+.eval-item .ct { flex: 1 1 auto; min-width: 0; color: var(--ink-2); }
+.eval-item.is-on { background: #EEF5FF; border-color: #9DBBF0; }
+.eval-item.is-on .ct { color: var(--ink); font-weight: 700; }
+.req-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-size: 10.5px; font-weight: 800; border: 1px solid #F3B4B0; margin-left: 5px; white-space: nowrap; }
+.eval-empty { font-size: 12px; color: var(--muted); padding: 4px 0; }
+
+.eval-result { margin-top: 11px; border-top: 1px dashed #BBD3F5; padding-top: 10px; }
+.eval-result-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+.eval-result-main .lab { font-weight: 800; color: var(--muted); }
+.score-strong { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--blue); }
+.score-strong.is-none { color: var(--muted); font-size: 15px; }
+.score-strong.is-manual { color: var(--violet); }
+.score-trans { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: #FEF3C7; color: #8A5A00; font-weight: 800; font-size: 11.5px; border: 1px solid #FCD34D; animation: transPop .9s ease; }
+.score-trans[hidden] { display: none; }
+@keyframes transPop { 0% { transform: scale(.85); opacity: .2; } 45% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); } }
+.eval-meta { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.55; }
+.eval-meta b.ok { color: var(--green); }
+.eval-meta b.warn { color: var(--red); }
+.auto-flag { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.auto-flag.is-auto { background: var(--green-soft); color: #067A55; }
+.ovr-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 8px; }
+.ovr-row .ovr-lab { font-size: 11px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+.ovr-btn { min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 11.5px; font-weight: 800; color: var(--ink-2); }
+.ovr-btn:hover { border-color: #9DBBF0; color: var(--blue); }
+.ovr-btn.is-on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.ovr-btn.is-reset { border-style: dashed; color: var(--muted); }
+.ovr-btn small { font-weight: 700; opacity: .8; }
+.sync-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+.area-acc { border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+.area-acc + .area-acc { margin-top: 8px; }
+.area-toggle { display: block; width: 100%; text-align: left; border: 0; background: #fff; padding: 10px 11px 9px; cursor: pointer; }
+.area-toggle:hover { background: #F5F9FF; }
+.area-toggle .top { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+.area-toggle .top .nm b { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 11px; margin-right: 6px; vertical-align: 1px; }
+.area-toggle .top .val { color: var(--blue); font-weight: 800; }
+.area-toggle .cnt { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 6px; }
+.area-toggle .cnt .open-hint { color: var(--blue); white-space: nowrap; }
+.area-ind-wrap { padding: 2px 10px 10px; background: #F8FBFF; border-top: 1px dashed var(--line); overflow-x: auto; }
+.area-ind-table { width: 100%; border-collapse: collapse; min-width: 540px; }
+.area-ind-table th { text-align: left; font-size: 10.5px; color: var(--muted); font-weight: 800; padding: 8px 6px 5px; white-space: nowrap; }
+.area-ind-table td { font-size: 11.5px; padding: 7px 6px; border-top: 1px solid var(--line-2); vertical-align: middle; }
+.area-ind-table tr[data-act] { cursor: pointer; }
+.area-ind-table tr[data-act]:hover td { background: #EEF5FF; }
+.area-ind-table .ic { font-family: var(--mono); font-weight: 800; color: var(--navy); white-space: nowrap; }
+.area-ind-table .inm { font-weight: 700; color: var(--ink); }
+.area-ind-table .num { text-align: right; white-space: nowrap; }
+.area-ind-table .sc { font-weight: 800; color: var(--blue); white-space: nowrap; }
+.area-ind-table .sc.is-none { color: var(--muted); font-weight: 600; }
+
+.compare-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 10px; }
+@media (max-width: 760px) { .compare-grid { grid-template-columns: minmax(0, 1fr); } }
+.cmp-col { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 15px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+.cmp-col.cmp-now { border-color: #BBD3F5; background: #F8FBFF; }
+.cmp-col.cmp-team { border-color: #BFE6D5; background: #F4FBF8; }
+.cmp-kicker { font-size: 11px; font-weight: 800; letter-spacing: .02em; color: var(--blue); }
+.cmp-team .cmp-kicker { color: #067A55; }
+.cmp-col h4 { font-size: 15px; font-weight: 800; }
+.cmp-col ul { margin: 0; padding-left: 17px; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+.cmp-col .src-btns { margin-top: auto; }
+.f-priority.p2 select { border-color: #BFD6F6; color: #1D4ED8; }
+.f-priority.p3 select { border-color: #CBD5E1; color: #64748B; }
+.mini-note { font-size: 11px; color: var(--muted); margin-top: 10px; }
+
+/* ---------- v2.1 additions (자체평가 체크리스트 전용 탭) ---------- */
+.tab .n.ratio { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--blue-soft); color: #1D4ED8; margin-left: 5px; opacity: 1; }
+.tab[aria-selected="true"] .n.ratio { background: var(--blue); color: #fff; }
+
+.ck-summary { padding: 14px 16px; border-radius: 14px; margin-bottom: 12px; }
+.ck-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ck-stat { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #F8FBFF; min-width: 0; }
+.ck-stat .k { display: block; font-size: 11px; font-weight: 800; color: var(--muted); }
+.ck-stat b { display: block; font-size: 19px; font-weight: 800; color: var(--blue); letter-spacing: -.02em; line-height: 1.3; margin-top: 2px; }
+.ck-stat.ck-grade b { font-size: 16px; color: #067A55; }
+.ck-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 12px; }
+.ck-tools label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 800; color: var(--muted); flex: 1 1 150px; min-width: 0; }
+.ck-tools select { min-height: 38px; padding: 0 9px; border-radius: 9px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; width: 100%; }
+.ck-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.ck-shown { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 10px; }
+.ck-shown b { color: var(--blue); }
+
+.ck-list { display: flex; flex-direction: column; gap: 10px; }
+.ck-card { border: 1.5px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.ck-card.is-done { border-color: #BFE6D5; }
+.ck-card.is-reqmiss { border-color: #F3B4B0; }
+.ck-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 12px; background: #FAFCFF; border-bottom: 1px solid var(--line-2); }
+.ck-card.is-collapsed .ck-head { border-bottom: 0; }
+.ck-toggle { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; text-align: left; border: 0; background: transparent; padding: 2px 0; min-width: 0; min-height: 34px; }
+.ck-toggle .ind-title { font-size: 14.5px; }
+.ck-toggle .chev { flex: none; font-size: 11px; font-weight: 800; color: var(--blue); white-space: nowrap; margin-left: auto; }
+.ck-head .score-chip { pointer-events: none; }
+.ck-body { padding: 10px 12px 12px; }
+.ck-body[hidden] { display: none !important; }
+.ck-foot { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.ck-foot .ovr-row { margin-top: 0; }
+.ck-count { font-size: 12px; font-weight: 700; color: var(--ink-2); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.ck-count b { color: var(--blue); }
+.ck-count b.ok { color: var(--green); }
+.ck-count b.warn { color: var(--red); }
+.ck-count .auto-flag { margin-left: 2px; }
+.ck-scoreline { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 6px; }
+.ck-scoreline .lab { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.ck-scoreline .score-strong { font-size: 16px; }
+.ck-scoreline .eval-meta { margin-top: 0; }
+.ck-empty { padding: 22px; text-align: center; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .ck-stats { grid-template-columns: minmax(0, 1fr); }
+  .ck-stat b { font-size: 17px; }
+  .ck-tools label { flex: 1 1 100%; }
+  .ck-actions { margin-left: 0; width: 100%; }
+  .ck-actions .btn { flex: 1 1 auto; }
+  .ck-toggle { flex-basis: 100%; }
+  .ck-head .score-chip { margin-left: auto; }
+}
+
+</style>
+</head>
+<body>
+<nav class="hub-nav" aria-label="업무도구 허브">
+  <div class="wrap hub-nav-in">
+    <a class="hub-link" href="../index.html">호봉표·내 월급 계산기</a>
+    <a class="hub-link is-on" href="./" aria-current="page">사회복지 시설평가</a>
+    <button type="button" class="mail-chip hub-mail" data-copy-mail="tuntunhan84@gmail.com" aria-label="메일 문의 — 이메일 주소(tuntunhan84@gmail.com) 복사">메일 문의</button>
+  </div>
+</nav>
+
+<header class="app-head">
+  <div class="wrap head-in">
+    <div class="brand">
+      <img class="brand-logo" src="../logo-mark.png" alt="" width="47" height="40">
+      <div>
+        <span class="brand-kicker">정시퇴근노트 <span class="sep">|</span> 튼튼샘 · 업무도구 02</span>
+        <h1 class="app-title"><span class="t-main">사회복지 시설평가 대시보드</span> <span class="t-sep" aria-hidden="true">|</span> <span class="t-sub">직원 업무분장 · 자체평가 체크리스트</span></h1>
+      </div>
+    </div>
+    <p class="head-lead head-lead-sub">2027 중앙 3종 · 서울 5종 · 경기 3종(11종) <strong>공식 지표 원문</strong> 기반</p>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div id="bootMsg" class="card boot">불러오는 중…</div>
+  <section id="viewHome" class="view" hidden aria-label="시설 선택"></section>
+  <section id="viewFacility" class="view" hidden aria-label="시설 대시보드"></section>
+  <section id="viewError" class="view card error-view" hidden></section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-brand"><img src="../logo-mark.png" alt="" width="33" height="28"><span>정시퇴근노트 | 튼튼샘</span></div>
+    <p class="foot-line">우리 기관 업무를 아는 자동화 파트너</p>
+    <div class="foot-links">
+      <a class="foot-link" href="https://www.instagram.com/tuntun.note/" target="_blank" rel="noopener noreferrer">인스타그램<span>@tuntun.note</span></a>
+      <a class="foot-link" href="https://blog.naver.com/tuntun-note" target="_blank" rel="noopener noreferrer">네이버 블로그<span>blog.naver.com/tuntun-note</span></a>
+      <button type="button" class="foot-link" data-copy-mail="tuntunhan84@gmail.com">메일<span>tuntunhan84@gmail.com</span></button>
+    </div>
+    <p class="foot-copy">평가지표 원문 저작권은 중앙사회서비스원·서울시복지재단 등 각 공식 기관에 있으며, 정확한 기준은 원문을 확인하세요.<br>입력한 업무분장·진행 정보는 이 브라우저(localStorage)에만 저장되며 어디에도 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printReport" aria-hidden="true"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     0) 상수 & 도우미
+     ============================================================ */
+  var STORE_PREFIX = 'tuntun.eval2027.v1.';
+  var STATUS = [
+    { id: 'todo', label: '미착수' },
+    { id: 'prep', label: '준비중' },
+    { id: 'evidence', label: '증빙완료' },
+    { id: 'checked', label: '자체점검완료' },
+    { id: 'na', label: '해당없음' }
+  ];
+  var STATUS_LABEL = {}; STATUS.forEach(function (s) { STATUS_LABEL[s.id] = s.label; });
+  var PRIORITY = ['P0', 'P1', 'P2', 'P3'];
+  var PRIORITY_LABEL = { P0: '긴급', P1: '중요', P2: '보통', P3: '나중' };
+  function prLabel(p) { return PRIORITY_LABEL[p] || ''; }
+  function fmtNum(n) { var v = Math.round(Number(n) * 10) / 10; return isFinite(v) ? String(v) : ''; }
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return ymd(new Date()); }
+  function parseYmd(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s));
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function daysFromToday(s) {
+    var d = parseYmd(s); if (!d) return null;
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    return Math.round((d.getTime() - t.getTime()) / 86400000);
+  }
+  function ddayInfo(due, status) {
+    if (!due) return null;
+    var n = daysFromToday(due);
+    if (n === null) return null;
+    if (status === 'checked' || status === 'na') return { text: '완료', cls: 'done', n: n };
+    if (n < 0) return { text: 'D+' + (-n) + ' 지연', cls: 'late', n: n };
+    if (n === 0) return { text: 'D-Day', cls: 'soon', n: n };
+    if (n <= 7) return { text: 'D-' + n, cls: 'soon', n: n };
+    return { text: 'D-' + n, cls: '', n: n };
+  }
+  function ddaySpan(due, status) {
+    var info = ddayInfo(due, status);
+    if (!info) return '<span class="dday" data-dday hidden></span>';
+    return '<span class="dday ' + info.cls + '" data-dday>' + esc(info.text) + '</span>';
+  }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function clampPct(v) { return Math.max(0, Math.min(100, Math.round(num(v)))); }
+  function uidSafe(s) { return String(s).replace(/[^0-9A-Za-z가-힣_-]/g, '_'); }
+  function nowTime() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg, sub) {
+    toastEl.innerHTML = esc(msg) + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '');
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, sub ? 3600 : 2400);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta); return ok;
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-copy-mail]') : null;
+    if (!el) return;
+    e.preventDefault();
+    var addr = el.getAttribute('data-copy-mail');
+    copyText(addr).then(function (ok) {
+      if (ok) toast(addr + ' 복사됐어요', '메일 앱에서 붙여넣으면 바로 보내실 수 있어요');
+      else toast(addr, '주소를 길게 눌러 복사해 주세요');
+    });
+  });
+
+  /* ============================================================
+     1) App state
+     ============================================================ */
+  var App = {
+    manifest: null,
+    fac: null,        // facility data JSON
+    fid: null,
+    tab: 'summary',
+    state: null,      // per-facility editable state
+    savedAt: null,
+    filter: { authority: 'all' },
+    tf: { area: '', status: '', priority: '', assignee: '', q: '' },
+    ckf: { area: '', status: 'all' }, // v2.1 자체평가 체크리스트 필터
+    ckCollapsed: {},  // v2.1 uid -> bool (기본: 모두 펼침)
+    expanded: {},     // uid -> bool (detail accordion)
+    openAreas: {}     // area code -> bool (summary area accordion)
+  };
+
+  function defaultState() { return { v: 2, staff: [], rows: {} }; }
+  function storageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function storageSet(key, val) { try { localStorage.setItem(key, val); return true; } catch (e) { return false; } }
+  function storageRemove(key) { try { localStorage.removeItem(key); return true; } catch (e) { return false; } }
+
+  function loadState(fid) {
+    var raw = storageGet(STORE_PREFIX + fid);
+    if (!raw) return defaultState();
+    try {
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return defaultState();
+      return {
+        v: 2,
+        staff: Array.isArray(o.staff) ? o.staff.filter(function (s) { return s && s.id; }) : [],
+        rows: (o.rows && typeof o.rows === 'object') ? o.rows : {}
+      };
+    } catch (e) { return defaultState(); }
+  }
+  function saveState(silent) {
+    if (!App.fid || !App.state) return;
+    storageSet(STORE_PREFIX + App.fid, JSON.stringify(App.state));
+    App.savedAt = new Date();
+    var el = $('#savedAt'); if (el) el.textContent = '저장됨 ' + nowTime();
+    if (!silent) { /* silent by default */ }
+  }
+  function rowOf(uid) {
+    if (!App.state.rows[uid]) App.state.rows[uid] = {};
+    return App.state.rows[uid];
+  }
+  function staffById(id) {
+    var arr = App.state.staff || [];
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function staffLabel(s) { return (s.team ? s.team + ' · ' : '') + s.name; }
+
+  /* ---------- v2: 평가내용 체크 · 자동 배점 계산 ---------- */
+  function indByUid(uid) {
+    var arr = (App.fac && App.fac.indicators) || [];
+    for (var i = 0; i < arr.length; i++) if (arr[i].uid === uid) return arr[i];
+    return null;
+  }
+  function gradeOptions(ind) {
+    var sc = ind.scoring || {};
+    if (sc.grades && sc.grades.length) return sc.grades;
+    if (sc.tiers && sc.tiers.length) {
+      var out = [];
+      sc.tiers.forEach(function (t) { if (out.indexOf(t.grade) < 0) out.push(t.grade); });
+      if (out.length) return out;
+    }
+    return (App.fac && App.fac.scaleType === 'grade') ? ['충실', '보통', '보완'] : ['탁월', '우수', '양호', '미흡', '매우미흡'];
+  }
+  function gradePoints(ind, grade) {
+    var sc = ind.scoring || {};
+    if (!sc.tiers) return null;
+    for (var i = 0; i < sc.tiers.length; i++) {
+      if (sc.tiers[i].grade === grade && sc.tiers[i].points != null) return sc.tiers[i].points;
+    }
+    return null;
+  }
+  function checkStats(ind) {
+    var r = (App.state && App.state.rows[ind.uid]) || {};
+    var checks = r.checks || {};
+    var items = ind.evalItems || [];
+    var cnt = 0, reqTotal = 0, reqChecked = 0;
+    items.forEach(function (it) {
+      var on = !!checks[it.id];
+      if (on) cnt++;
+      if (it.required) { reqTotal++; if (on) reqChecked++; }
+    });
+    return { checked: cnt, total: items.length, reqTotal: reqTotal, reqChecked: reqChecked, reqOK: reqChecked === reqTotal };
+  }
+  function matchTier(tiers, cnt, reqOK) {
+    for (var i = 0; i < tiers.length; i++) {
+      var t = tiers[i];
+      if (t.missingRequired) {
+        if (!reqOK) return t;                       // 필수항목 미충족 → 이 등급
+        if (t.max == null || cnt <= t.max) return t; // 또는 개수 이하
+        continue;
+      }
+      if (t.requiredAll && !reqOK) continue;
+      if (t.min != null && cnt < t.min) continue;
+      if (t.max != null && cnt > t.max) continue;
+      return t;
+    }
+    return tiers.length ? tiers[tiers.length - 1] : null;
+  }
+  function evalScore(ind) {
+    var r = (App.state && App.state.rows[ind.uid]) || {};
+    var cs = checkStats(ind);
+    var sc = ind.scoring || {};
+    var res = {
+      checked: cs.checked, total: cs.total, reqTotal: cs.reqTotal, reqChecked: cs.reqChecked, reqOK: cs.reqOK,
+      grade: null, points: null, assessed: false, manual: false, auto: !!sc.auto, hasTiers: !!(sc.tiers && sc.tiers.length)
+    };
+    if (r.scoreManual && r.score) {
+      res.grade = r.score; res.points = gradePoints(ind, r.score);
+      res.assessed = true; res.manual = true; res.auto = false;
+      return res;
+    }
+    if (!sc.auto || !sc.tiers || !sc.tiers.length || !cs.total || cs.checked === 0) return res;
+    var t = matchTier(sc.tiers, cs.checked, cs.reqOK);
+    if (t) { res.grade = t.grade; res.points = t.points; res.assessed = true; }
+    return res;
+  }
+  function scoreLabel(res) {
+    if (!res.assessed) return '';
+    if (res.points != null) return fmtNum(res.points) + '점 ' + res.grade;
+    return res.grade;
+  }
+  function scorePlaceholder(ind) {
+    var sc = ind.scoring || {};
+    if (sc.auto && (ind.evalItems || []).length) return '미체크';
+    return '직접 선택';
+  }
+  function evalTotals() {
+    var list = mainIndicators();
+    var t = { inds: list.length, evalItems: 0, checked: 0, auto: 0, manual: 0, assessed: 0,
+              earned: 0, denomAll: 0, bonusEarned: 0, gradeCounts: {}, noPointsManual: 0 };
+    list.forEach(function (ind) {
+      var cs = checkStats(ind);
+      t.evalItems += cs.total; t.checked += cs.checked;
+      if (ind.scoring && ind.scoring.auto) t.auto++; else t.manual++;
+      if (!ind.bonus && !ind.unscored && ind.points != null) t.denomAll += ind.points;
+      var res = evalScore(ind);
+      if (res.assessed) {
+        t.assessed++;
+        var g = res.grade || '';
+        t.gradeCounts[g] = (t.gradeCounts[g] || 0) + 1;
+        if (ind.bonus) { if (res.points != null) t.bonusEarned += res.points; }
+        else if (ind.points != null) {
+          if (res.points != null) t.earned += res.points; else t.noPointsManual++;
+        }
+      }
+    });
+    return t;
+  }
+  function scoreChipHTML(ind) {
+    var res = evalScore(ind);
+    var label = res.assessed ? scoreLabel(res) : scorePlaceholder(ind);
+    var cls = !res.assessed ? ' is-none' : (res.manual ? ' is-manual' : '');
+    return '<span class="score-chip' + cls + '" data-score-chip title="예상 자체평가">' + (res.assessed ? '예상 ' : '') + esc(label) + '</span>';
+  }
+
+  /* ============================================================
+     2) Data loading & routing
+     ============================================================ */
+  function loadJSON(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + url);
+      return r.json();
+    });
+  }
+
+  function boot() {
+    loadJSON('data/manifest.json').then(function (m) {
+      App.manifest = m;
+      route();
+    }).catch(function (err) {
+      $('#bootMsg').hidden = true;
+      showError(err);
+    });
+  }
+
+  function showError(err) {
+    var v = $('#viewError'); v.hidden = false;
+    $('#viewHome').hidden = true; $('#viewFacility').hidden = true;
+    var fileMode = location.protocol === 'file:';
+    v.innerHTML =
+      '<h2>데이터 파일을 불러오지 못했습니다</h2>' +
+      (fileMode
+        ? '<p>지금은 <code>file://</code>로 파일을 직접 열었습니다. 브라우저 보안 설정 때문에 이 상태에서는 <code>data/manifest.json</code>을 읽을 수 없어요.</p>'
+        : '<p>서버 응답을 확인해 주세요. (' + esc(err && err.message || '오류') + ')</p>') +
+      '<p><b>방법 1 · 로컬 간이 서버로 열기</b><br>터미널에서 이 폴더(<code>tuntun-hub-v3</code>)로 이동한 뒤 <code>python3 -m http.server 8000</code> 실행 → <code>http://localhost:8000/eval/</code> 접속</p>' +
+      '<p><b>방법 2 · GitHub Pages</b><br><code>https://tuntun-note.github.io/eval/</code> 주소로 열기</p>' +
+      '<p><b>방법 3 · 파일 그대로 더블클릭해서 쓰고 싶다면</b> — 로컬 서버 없이도 쓸 수 있게, <code>data.js</code> 파일로 감싼 배포본이 필요합니다. 메일로 문의해 주세요.</p>' +
+      '<div class="src-btns"><button type="button" class="btn primary" data-copy-mail="tuntunhan84@gmail.com">메일 문의 (tuntunhan84@gmail.com)</button></div>';
+  }
+
+  function route() {
+    var h = location.hash || '#/';
+    var m = /^#\/f\/([^\/]+)(?:\/([a-z]+))?/.exec(h);
+    if (m) {
+      var fid = decodeURIComponent(m[1]);
+      var tab = m[2] || 'summary';
+      if (['summary', 'table', 'checklist', 'staff', 'admin', 'sources'].indexOf(tab) < 0) tab = 'summary';
+      openFacility(fid, tab);
+    } else {
+      App.fid = null; App.fac = null; App.state = null;
+      renderHome();
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  function openFacility(fid, tab) {
+    var meta = (App.manifest.facilities || []).filter(function (f) { return f.id === fid && f.status === 'open'; })[0];
+    if (!meta) { location.hash = '#/'; return; }
+    if (App.fid === fid && App.fac && App.tab === tab) { /* already open: just render */ }
+    App.tab = tab;
+    if (App.fid !== fid || !App.fac) {
+      loadJSON(meta.data).then(function (fac) {
+        App.fid = fid; App.fac = fac;
+        App.state = loadState(fid);
+        App.tf = { area: '', status: '', priority: '', assignee: '', q: '' };
+        App.ckf = { area: '', status: 'all' };
+        App.ckCollapsed = {};
+        App.expanded = {};
+        App.openAreas = {};
+        App.savedAt = null;
+        renderFacility();
+      }).catch(function (err) {
+        $('#bootMsg').hidden = true;
+        showError(err);
+      });
+    } else {
+      renderFacility();
+    }
+  }
+  function goTab(tab) {
+    location.hash = '#/f/' + encodeURIComponent(App.fid) + '/' + tab;
+  }
+
+  /* ============================================================
+     3) Derived stats
+     ============================================================ */
+  function mainIndicators() {
+    return App.fac.indicators.filter(function (i) { return !i.preliminary; });
+  }
+  function computeStats() {
+    var list = mainIndicators();
+    var counts = { todo: 0, prep: 0, evidence: 0, checked: 0, na: 0 };
+    var sum = 0, denom = 0, pointsDone = 0, totalPoints = 0;
+    list.forEach(function (ind) {
+      var r = App.state.rows[ind.uid] || {};
+      var st = r.status || 'todo';
+      if (!counts.hasOwnProperty(st)) st = 'todo';
+      counts[st]++;
+      if (ind.points != null && !ind.bonus) totalPoints += ind.points;
+      if (st !== 'na') {
+        sum += clampPct(r.progress); denom++;
+        if (st === 'checked' && ind.points != null) pointsDone += ind.points;
+      }
+    });
+    var pct = denom ? Math.round(sum / denom) : 0;
+    return { list: list, counts: counts, pct: pct, denom: denom, total: list.length, pointsDone: pointsDone, totalPoints: totalPoints };
+  }
+  function areaStats() {
+    return App.fac.areas.map(function (a) {
+      var inds = mainIndicators().filter(function (i) { return i.area === a.code; });
+      var sum = 0, denom = 0, evalCount = 0, assessed = 0;
+      inds.forEach(function (ind) {
+        evalCount += (ind.evalItems || []).length;
+        if (evalScore(ind).assessed) assessed++;
+        var r = App.state.rows[ind.uid] || {};
+        if ((r.status || 'todo') === 'na') return;
+        sum += clampPct(r.progress); denom++;
+      });
+      return { area: a, inds: inds, count: inds.length, evalCount: evalCount, assessed: assessed, pct: denom ? Math.round(sum / denom) : 0, denom: denom };
+    });
+  }
+  function dueAlerts() {
+    var out = [];
+    mainIndicators().forEach(function (ind) {
+      var r = App.state.rows[ind.uid] || {};
+      if (!r.due) return;
+      if ((r.status || 'todo') === 'checked' || r.status === 'na') return;
+      var info = ddayInfo(r.due, r.status);
+      if (info && info.n <= 7) out.push({ ind: ind, r: r, info: info });
+    });
+    out.sort(function (a, b) { return a.info.n - b.info.n; });
+    return out;
+  }
+  function staffStats() {
+    var groups = {};
+    function ensure(key) { if (!groups[key]) groups[key] = { key: key, staff: null, count: 0, points: 0, counts: { todo: 0, prep: 0, evidence: 0, checked: 0, na: 0 }, sum: 0, denom: 0, inds: [] }; return groups[key]; }
+    (App.state.staff || []).forEach(function (s) { ensure(s.id).staff = s; });
+    mainIndicators().forEach(function (ind) {
+      var r = App.state.rows[ind.uid] || {};
+      var key = r.assignee && staffById(r.assignee) ? r.assignee : '__none';
+      var g = ensure(key);
+      g.count++; g.inds.push(ind);
+      if (ind.points != null && !ind.bonus) g.points += ind.points;
+      var st = r.status || 'todo'; if (!g.counts.hasOwnProperty(st)) st = 'todo';
+      g.counts[st]++;
+      if (st !== 'na') { g.sum += clampPct(r.progress); g.denom++; }
+    });
+    var arr = Object.keys(groups).map(function (k) { var g = groups[k]; g.pct = g.denom ? Math.round(g.sum / g.denom) : 0; return g; });
+    var staffOrder = (App.state.staff || []).map(function (s) { return s.id; });
+    arr.sort(function (a, b) {
+      if (a.key === '__none') return 1; if (b.key === '__none') return -1;
+      return staffOrder.indexOf(a.key) - staffOrder.indexOf(b.key);
+    });
+    return arr;
+  }
+
+  /* ============================================================
+     4) Home (facility select) render
+     ============================================================ */
+  function facilityProgress(fid) {
+    var meta = (App.manifest.facilities || []).filter(function (f) { return f.id === fid; })[0];
+    if (!meta || meta.status !== 'open') return null;
+    // weight-free: compute from localStorage; needs indicator list to exclude preliminary -> use blockCount - preliminary unknown -> use saved rows only
+    var st = loadState(fid);
+    var rows = st.rows || {};
+    var keys = Object.keys(rows);
+    if (!keys.length) return 0;
+    // progress pct = average progress over saved rows (unsaved rows are 0) -> scale by total blocks
+    var sum = 0, denom = 0;
+    keys.forEach(function (k) { var r = rows[k]; if ((r.status || 'todo') === 'na') return; sum += clampPct(r.progress); denom++; });
+    var total = meta.scoredBlocks || meta.blockCount || 1;
+    if (!denom) return 0;
+    return Math.max(0, Math.min(100, Math.round(sum / total)));
+  }
+
+  function renderHome() {
+    $('#bootMsg').hidden = true;
+    $('#viewError').hidden = true;
+    $('#viewFacility').hidden = true;
+    var v = $('#viewHome'); v.hidden = false;
+    var m = App.manifest;
+    var facs = m.facilities || [];
+    var auth = App.filter.authority || 'all';
+    var auths = [{ id: 'all', name: '전체' }].concat(m.authorities || []);
+    var openAll = facs.filter(function (f) { return f.status === 'open'; });
+    var comingAll = facs.filter(function (f) { return f.status !== 'open'; });
+    var openList = openAll.filter(function (f) { return auth === 'all' || f.authority === auth; });
+    var comingList = comingAll.filter(function (f) { return auth === 'all' || f.authority === auth; });
+
+    function authCount(id) { return id === 'all' ? openAll.length : openAll.filter(function (f) { return f.authority === id; }).length; }
+
+    var tabs = auths.map(function (a) {
+      return '<button type="button" class="auth-tab' + (a.id === auth ? ' is-on' : '') + '" data-act="auth" data-auth="' + esc(a.id) + '" aria-pressed="' + (a.id === auth) + '">' + esc(a.name) + '<span class="n">' + authCount(a.id) + '</span></button>';
+    }).join('');
+
+    function openCard(f) {
+      var pct = facilityProgress(f.id);
+      var corr = f.corrigendumApplied ? '<span class="badge corr">정오표 반영</span>' : '<span class="badge corr no">정오표 없음</span>';
+      return '<article class="fcard card fcard-open" tabindex="0" role="link" data-act="open-fac" data-fid="' + esc(f.id) + '" aria-label="' + esc(f.name) + ' 대시보드 열기">' +
+        '<div class="fcard-top"><span class="badge year">' + esc(f.yearBadge || f.year) + '</span><span class="badge auth">' + esc(f.authorityName) + '</span>' + corr + '</div>' +
+        '<h3><span class="auth-pre">' + esc(f.authorityName) + ' · ' + esc(f.year) + '</span>' + esc(f.name) + '</h3>' +
+        '<p class="fcard-date">' + esc(f.badge) + '</p>' +
+        '<p class="meta"><strong>' + esc(f.indicatorCountLabel) + '</strong> · ' + esc(f.scaleLabel) + '</p>' +
+        '<div class="fcard-prog"><div class="row"><span>내 저장 진행률</span><b>' + pct + '%</b></div><div class="bar thin"><i style="width:' + pct + '%"></i></div></div>' +
+        '<span class="cta">대시보드 열기 →</span>' +
+        '</article>';
+    }
+    function comingCard(f) {
+      var yb = f.yearBadge || '';
+      var cls = yb.indexOf('2028') >= 0 ? ' year-2028' : (yb.indexOf('지난') >= 0 ? ' year-old' : '');
+      return '<article class="fcard card fcard-coming" data-coming="' + esc(f.id) + '">' +
+        '<div class="fcard-top"><span class="badge year' + cls + '">' + esc(yb) + '</span><span class="badge auth">' + esc(f.authorityName) + '</span><span class="badge coming">준비 중</span></div>' +
+        '<h3>' + esc(f.name) + '</h3>' +
+        '<p class="meta">' + esc(f.note || '') + '</p>' +
+        (f.version ? '<p class="meta"><strong>' + esc(f.version) + '</strong></p>' : '') +
+        '<div class="cta-line"><a class="src-btn" href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(f.sourceLabel || '공식 원문 보기') + ' ↗</a></div>' +
+        '</article>';
+    }
+
+    // coming groups
+    var groups = [
+      { id: 'gg27', title: '경기형 2027 · 공식 자료실(로그인 후 다운로드)', list: comingList.filter(function (f) { return f.authority === 'gg' && f.yearBadge === '2027'; }) },
+      { id: 'y2028', title: '2028 예고', list: comingList.filter(function (f) { return String(f.yearBadge).indexOf('2028') >= 0; }) },
+      { id: 'old', title: '지난 최신판 (2026 · 2025)', list: comingList.filter(function (f) { return String(f.yearBadge).indexOf('지난') >= 0; }) }
+    ];
+    var comingHTML = groups.filter(function (g) { return g.list.length; }).map(function (g) {
+      return '<div class="sec-title" data-group="' + g.id + '">' + esc(g.title) + ' <span class="cnt">' + g.list.length + '종</span></div>' +
+        '<div class="card-grid">' + g.list.map(comingCard).join('') + '</div>';
+    }).join('');
+
+    v.innerHTML =
+      '<div class="home-head"><div><h2>시설 선택</h2><p>' + esc(m.app) + ' · 기준일 ' + esc(m.updatedAt) + ' · ' + esc(m.counts ? m.counts.open : openAll.length) + '종 오픈, ' + esc(m.counts ? m.counts.coming : comingAll.length) + '종 준비 중</p></div></div>' +
+      '<div class="auth-tabs" role="group" aria-label="발행 기관 필터">' + tabs + '</div>' +
+      '<div class="sec-title">지금 바로 쓸 수 있는 시설 <span class="cnt">' + openList.length + '종 · 공식 PDF 원문 추출</span></div>' +
+      '<div class="card-grid" id="openGrid">' + (openList.length ? openList.map(openCard).join('') : '<p class="empty-line">해당 기관의 오픈 시설이 없습니다.</p>') + '</div>' +
+      '<div class="sec-title">준비 중 · 공식 원문 링크 <span class="cnt">' + comingList.length + '종</span></div>' +
+      (comingHTML || '<p class="empty-line">해당 기관의 준비 중 시설이 없습니다.</p>') +
+      '<div class="sec-title">안내</div>' +
+      '<div class="card panel"><ul class="note-list">' + (m.notices || []).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+
+    // events
+    v.querySelectorAll('.auth-tab').forEach(function (b) {
+      b.addEventListener('click', function () { App.filter.authority = b.getAttribute('data-auth'); renderHome(); });
+    });
+    v.querySelectorAll('[data-act="open-fac"]').forEach(function (c) {
+      function open() { location.hash = '#/f/' + encodeURIComponent(c.getAttribute('data-fid')) + '/summary'; }
+      c.addEventListener('click', open);
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+  }
+
+  /* ============================================================
+     5) Facility view render
+     ============================================================ */
+  function renderFacility() {
+    $('#bootMsg').hidden = true;
+    $('#viewHome').hidden = true;
+    $('#viewError').hidden = true;
+    var v = $('#viewFacility'); v.hidden = false;
+    var f = App.fac;
+    var stats = computeStats();
+
+    var openAll = App.manifest.facilities.filter(function (x) { return x.status === 'open'; });
+    var opts = openAll.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === f.id ? ' selected' : '') + '>' + esc(x.authorityName) + ' · ' + esc(x.name) + '</option>'; }).join('');
+
+    var chips = '';
+    chips += '<span class="badge auth">' + esc(f.authorityName) + '</span>';
+    chips += '<span class="badge year">' + esc(f.year) + '</span>';
+    chips += '<span class="badge corr' + (f.corrigendumApplied ? '' : ' no') + '">' + esc(f.corrigendumBadge) + '</span>';
+    chips += '<span class="badge">' + esc(f.indicatorCountLabel || '') + '</span>';
+    chips += '<span class="badge">' + esc(f.scaleLabel) + '</span>';
+    if (f.counts.bonus) chips += '<span class="badge bonus">가점 ' + f.counts.bonus + '개</span>';
+    if (f.counts.unscored) chips += '<span class="badge prelim">미배점 ' + f.counts.unscored + '개</span>';
+    if (f.counts.preliminary) chips += '<span class="badge prelim">예비지표 ' + f.counts.preliminary + '개(점수 미반영)</span>';
+
+    var ckTot = evalTotals();
+    var tabs = [
+      { id: 'summary', label: '요약 대시보드' },
+      { id: 'table', label: '지표·업무분장표', n: stats.total },
+      { id: 'checklist', label: '자체평가 체크리스트', n: ckTot.checked + '/' + ckTot.evalItems, cls: ' ratio' },
+      { id: 'staff', label: '담당자별 현황' },
+      { id: 'admin', label: '우리 기관·백업 관리' },
+      { id: 'sources', label: '공식 원문·구글 시트 안내' }
+    ].map(function (t) {
+      return '<button type="button" role="tab" class="tab" id="tab-' + t.id + '" data-tab="' + t.id + '" aria-selected="' + (App.tab === t.id) + '" aria-controls="panel-' + t.id + '">' + esc(t.label) + (t.n != null ? '<span class="n' + (t.cls || '') + '">' + esc(t.n) + '</span>' : '') + '</button>';
+    }).join('');
+
+    v.innerHTML =
+      '<div class="fac-top">' +
+        '<a class="back-link" href="#/">← 시설 목록</a>' +
+        '<div class="fac-switch-wrap"><label for="facilitySwitch" class="sr-only">시설 바꾸기</label>' +
+        '<select id="facilitySwitch" class="fac-switch" aria-label="시설 바꾸기">' + opts + '</select></div>' +
+      '</div>' +
+      '<div class="card fac-card">' +
+        '<div class="fac-head">' +
+          '<div><h2 class="fac-title" id="facTitle">' + esc(f.name) + '</h2>' +
+            '<div class="fac-chips">' + chips + '</div>' +
+            '<p class="fac-meta">평가기간 <b>' + esc(f.evaluationPeriod || '-') + '</b> · 버전 <b>' + esc(f.version) + '</b> · 기준일 <b>' + esc(f.basisDate) + '</b></p>' +
+            '<p class="fac-meta">공식 표기: ' + esc(f.officialCountLabel || '-') + ' · 내 저장 <span id="savedAt">' + (App.savedAt ? '저장됨 ' + nowTime() : '저장 대기') + '</span></p>' +
+          '</div>' +
+          '<div class="fac-prog-box"><div class="lab"><span>전체 진행률</span><b id="facProgPct">' + stats.pct + '%</b></div><div class="bar"><i id="facProgBar" style="width:' + stats.pct + '%"></i></div>' +
+            '<div class="fac-meta" style="margin-top:6px">미착수 ' + stats.counts.todo + ' · 진행중 ' + (stats.counts.prep + stats.counts.evidence) + ' · 완료 ' + stats.counts.checked + ' · 해당없음 ' + stats.counts.na + '</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tabs" role="tablist" aria-label="시설 대시보드 탭">' + tabs + '</div>' +
+      '<div id="tabPanel" role="tabpanel" aria-labelledby="tab-' + App.tab + '"></div>';
+
+    $$('.tab', v).forEach(function (b) { b.addEventListener('click', function () { goTab(b.getAttribute('data-tab')); }); });
+    var sw = $('#facilitySwitch', v);
+    sw.addEventListener('change', function () { location.hash = '#/f/' + encodeURIComponent(sw.value) + '/summary'; });
+
+    renderTab();
+  }
+
+  function renderTab() {
+    var panel = $('#tabPanel');
+    if (!panel) return;
+    if (App.tab === 'summary') { panel.innerHTML = summaryHTML(); bindSummary(); }
+    else if (App.tab === 'table') { renderTable(); }
+    else if (App.tab === 'checklist') { renderChecklist(); }
+    else if (App.tab === 'staff') { panel.innerHTML = staffHTML(); }
+    else if (App.tab === 'admin') { renderAdmin(); }
+    else { panel.innerHTML = sourcesHTML(); bindSources(); }
+  }
+
+  function refreshTabBadge() {
+    var el = $('#tab-checklist .n');
+    if (!el || !App.fac) return;
+    var t = evalTotals();
+    el.textContent = t.checked + '/' + t.evalItems;
+  }
+
+  function refreshHeaderProgress() {
+    var s = computeStats();
+    var p = $('#facProgPct'), b = $('#facProgBar');
+    if (p) p.textContent = s.pct + '%';
+    if (b) b.style.width = s.pct + '%';
+    refreshTabBadge();
+  }
+
+  /* ---------- summary ---------- */
+  function summaryHTML() {
+    var s = computeStats();
+    var alerts = dueAlerts();
+    var areas = areaStats();
+    var tot = evalTotals();
+    var gradeMode = App.fac.scaleType === 'grade';
+    var tiles = STATUS.map(function (st) {
+      return '<button type="button" class="status-tile s-' + st.id + '" data-act="filter-status" data-status="' + st.id + '"><div class="n">' + s.counts[st.id] + '</div><div class="l">' + st.label + '</div></button>';
+    }).join('');
+    var alertHTML = alerts.length ? alerts.slice(0, 8).map(function (a) {
+      var r = a.r;
+      var who = r.assignee && staffById(r.assignee) ? staffLabel(staffById(r.assignee)) : '담당자 미배정';
+      return '<button type="button" class="alert-item" data-act="goto-ind" data-uid="' + esc(a.ind.uid) + '">' +
+        '<span class="code">' + esc(a.ind.code) + '</span><span class="t">' + esc(a.ind.title) + '</span>' +
+        '<span class="who">' + esc(who) + ' · 종료 ' + esc(r.due) + '</span><span class="dday ' + a.info.cls + '">' + esc(a.info.text) + '</span></button>';
+    }).join('') + (alerts.length > 8 ? '<p class="empty-line">외 ' + (alerts.length - 8) + '건 더 있음 — 업무분장표에서 종료일을 확인하세요.</p>' : '')
+      : '<p class="empty-line">마감이 임박(D-7 이하)했거나 지연된 지표가 없습니다. 종료일을 입력하면 여기에 자동으로 모입니다.</p>';
+
+    var areaHTML = areas.map(function (a) {
+      var open = !!App.openAreas[a.area.code];
+      var rowsHTML = a.inds.length ? a.inds.map(function (ind) {
+        var res = evalScore(ind);
+        var lbl = res.assessed ? scoreLabel(res) : scorePlaceholder(ind);
+        var pts = ind.points != null ? (ind.points + '점') : (ind.unscored ? '미배점' : (ind.preliminary ? '예비' : (App.fac.scaleType === 'grade' ? '등급제' : '-')));
+        return '<tr data-act="goto-ind" data-uid="' + esc(ind.uid) + '" tabindex="0">' +
+          '<td class="ic">' + esc(ind.code) + '</td>' +
+          '<td class="inm">' + (ind.isNew ? '<span class="new-badge">신규</span>' : '') + esc(ind.title) + '</td>' +
+          '<td class="num">' + (ind.evalItems || []).length + '개</td>' +
+          '<td class="num">' + esc(pts) + '</td>' +
+          '<td class="sc' + (res.assessed ? '' : ' is-none') + '">' + esc(lbl) + '</td></tr>';
+      }).join('') : '<tr><td colspan="5" class="empty-line">이 영역에 표시할 지표가 없습니다.</td></tr>';
+      return '<div class="area-acc">' +
+        '<button type="button" class="area-toggle" data-act="toggle-area" data-area="' + esc(a.area.code) + '" aria-expanded="' + open + '">' +
+          '<div class="top"><span class="nm"><b>' + esc(a.area.code) + '</b>' + esc(a.area.name) + '</span><span class="val">' + a.pct + '%</span></div>' +
+          '<div class="bar thin"><i style="width:' + a.pct + '%"></i></div>' +
+          '<div class="cnt"><span>지표 ' + a.count + '개 · 평가내용 ' + a.evalCount + '개' +
+            (a.area.points != null ? ' · ' + a.area.points + '점' : (a.area.weightPct != null ? ' · 영역 배점 ' + a.area.weightPct + '%' : '')) +
+            (a.denom ? '' : ' · 해당없음/예비') + '</span><span class="open-hint">' + (open ? '접기 ▴' : '지표별 보기 ▾') + '</span></div>' +
+        '</button>' +
+        '<div class="area-ind-wrap"' + (open ? '' : ' hidden') + '>' +
+          '<table class="area-ind-table"><thead><tr><th>지표코드</th><th>지표명</th><th class="num">평가내용</th><th class="num">배점</th><th>현재 자체점수/등급</th></tr></thead>' +
+          '<tbody>' + rowsHTML + '</tbody></table>' +
+        '</div></div>';
+    }).join('');
+
+    var p0 = mainIndicators().filter(function (i) { var r = App.state.rows[i.uid] || {}; return !r.status || r.status === 'todo'; }).filter(function (i) { var r = App.state.rows[i.uid] || {}; return (r.priority || '') === 'P0'; }).length;
+
+    var scoreKpi;
+    if (gradeMode) {
+      var gc = tot.gradeCounts;
+      scoreKpi = '<div class="card kpi k-green" data-kpi="score"><div class="k">자체평가 등급 집계</div>' +
+        '<div class="v" style="font-size:19px;letter-spacing:-.02em">충실 ' + (gc['충실'] || 0) + ' · 보통 ' + (gc['보통'] || 0) + ' · 보완 ' + (gc['보완'] || 0) + '</div>' +
+        '<div class="sub">평가한 지표 ' + tot.assessed + ' / ' + tot.inds + '개' + (gc['충족'] || gc['미충족'] ? ' · 충족 ' + (gc['충족'] || 0) + '·미충족 ' + (gc['미충족'] || 0) : '') + '</div></div>';
+    } else {
+      var denomLabel = (App.fac.counts && App.fac.counts.totalPoints != null) ? ('/ ' + fmtNum(App.fac.counts.totalPoints) + '점') : ('/ ' + fmtNum(tot.denomAll) + '점');
+      scoreKpi = '<div class="card kpi k-green" data-kpi="score"><div class="k">자체평가 예상 총점</div>' +
+        '<div class="v">' + fmtNum(tot.earned) + '<small>' + denomLabel + '</small></div>' +
+        '<div class="sub">평가한 지표 ' + tot.assessed + ' / ' + tot.inds + '개' +
+          (tot.bonusEarned ? ' · 가점 +' + fmtNum(tot.bonusEarned) + '점' : '') +
+          (tot.noPointsManual ? ' · 직접 선택 ' + tot.noPointsManual + '개는 점수 미반영' : '') +
+          ((App.fac.counts && App.fac.counts.totalPoints == null) ? ' · 원문 문항배점 합 기준' : '') + '</div></div>';
+    }
+
+    return '' +
+      '<div class="kpis">' +
+        '<div class="card kpi k-blue"><div class="k">전체 진행률</div><div class="v">' + s.pct + '<small>%</small></div><div class="bar thin" style="margin-top:8px"><i style="width:' + s.pct + '%"></i></div></div>' +
+        '<div class="card kpi" data-kpi="items"><div class="k">전체 지표 수 · 평가내용</div><div class="v">' + tot.inds + '<small>개 지표</small></div><div class="sub">평가내용 체크 <b>' + tot.checked + '</b> / ' + tot.evalItems + '개 · ' + esc(App.fac.indicatorCountLabel || '') + '</div></div>' +
+        scoreKpi +
+        '<div class="card kpi k-amber"><div class="k">마감 임박 · 지연</div><div class="v">' + alerts.length + '<small>건</small></div><div class="sub">D-7 이하 또는 지연 (완료 제외)</div></div>' +
+        '<div class="card kpi k-red" data-kpi="urgent"><div class="k">긴급 미착수</div><div class="v">' + p0 + '<small>건</small></div><div class="sub">긴급인데 아직 시작 전</div></div>' +
+      '</div>' +
+      '<div class="sum-grid">' +
+        '<div class="card panel"><h3>상태별 현황 <span class="hint">눌러서 업무분장표로 바로 이동</span></h3><div class="status-tiles">' + tiles + '</div>' +
+          '<div class="quick-row"><button type="button" class="btn primary" data-act="p0-todo">긴급 미착수만 보기 →</button><button type="button" class="btn" data-act="due-filter">마감 임박·지연 보기 →</button><button type="button" class="btn" data-act="reset-filter">필터 해제</button></div></div>' +
+        '<div class="card panel"><h3>마감 임박 · 지연 알림 <span class="hint">종료일 기준 · D-7 이하</span></h3><div class="alert-list">' + alertHTML + '</div></div>' +
+        '<div class="card panel"><h3>영역별 진행률 <span class="hint">영역을 눌러 지표별 자체점수까지 확인 · ' + esc((App.fac.counts && App.fac.counts.weights) ? '영역 배점비율 기준' : (App.fac.scaleType === 'grade' ? '등급제' : '배점 합계 기준')) + '</span></h3><div class="area-list">' + areaHTML + '</div></div>' +
+        '<div class="card panel"><h3>이 시설 자료 요약</h3>' +
+          '<dl class="kv"><dt>기관</dt><dd>' + esc(App.fac.authorityName) + '</dd><dt>기준일</dt><dd>' + esc(App.fac.basisDate) + '</dd>' +
+          '<dt>버전</dt><dd>' + esc(App.fac.version) + '</dd><dt>평가기간</dt><dd>' + esc(App.fac.evaluationPeriod) + '</dd>' +
+          '<dt>척도</dt><dd>' + esc(App.fac.scaleLabel) + '</dd><dt>공식 표기</dt><dd>' + esc(App.fac.officialCountLabel) + '</dd>' +
+          '<dt>자동 배점</dt><dd>자동 계산 ' + tot.auto + '개 · 직접 선택 ' + tot.manual + '개</dd></dl>' +
+          '<div class="quick-row"><button type="button" class="btn sm" data-act="go-tab" data-tab="sources">공식 원문 보기 →</button><button type="button" class="btn sm" data-act="go-tab" data-tab="table">업무분장표 열기 →</button></div></div>' +
+      '</div>';
+  }
+
+  function bindSummary() {
+    var panel = $('#tabPanel');
+    $$('[data-act]', panel).forEach(function (el) {
+      el.addEventListener('click', function () {
+        var act = el.getAttribute('data-act');
+        if (act === 'filter-status') {
+          App.tf = { area: '', status: el.getAttribute('data-status'), priority: '', assignee: '', q: '' };
+          goTab('table');
+        } else if (act === 'p0-todo') {
+          App.tf = { area: '', status: 'todo', priority: 'P0', assignee: '', q: '' };
+          goTab('table');
+        } else if (act === 'due-filter') {
+          App.tf = { area: '', status: '', priority: '', assignee: '', q: '' };
+          App.tf.dueSoon = true;
+          goTab('table');
+        } else if (act === 'reset-filter') {
+          App.tf = { area: '', status: '', priority: '', assignee: '', q: '' };
+          goTab('table');
+        } else if (act === 'goto-ind') {
+          App.tf = { area: '', status: '', priority: '', assignee: '', q: '' };
+          App.expanded[el.getAttribute('data-uid')] = true;
+          App.pendingScroll = el.getAttribute('data-uid');
+          goTab('table');
+        } else if (act === 'go-tab') {
+          goTab(el.getAttribute('data-tab'));
+        } else if (act === 'toggle-area') {
+          var code = el.getAttribute('data-area');
+          App.openAreas[code] = !App.openAreas[code];
+          panel.innerHTML = summaryHTML();
+          bindSummary();
+        }
+      });
+    });
+    $$('.area-ind-table tr[data-act]', panel).forEach(function (tr) {
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tr.click(); } });
+    });
+  }
+
+  /* ============================================================
+     6) Table (지표·업무분장표)
+     ============================================================ */
+  function filteredIndicators() {
+    var q = (App.tf.q || '').trim().toLowerCase();
+    return App.fac.indicators.filter(function (ind) {
+      var r = App.state.rows[ind.uid] || {};
+      if (App.tf.area && ind.area !== App.tf.area) return false;
+      if (App.tf.status && (r.status || 'todo') !== App.tf.status) return false;
+      if (App.tf.priority && (r.priority || '') !== App.tf.priority) return false;
+      if (App.tf.assignee) {
+        if (App.tf.assignee === '__none') { if (r.assignee) return false; }
+        else if (r.assignee !== App.tf.assignee) return false;
+      }
+      if (App.tf.dueSoon) {
+        if (!r.due) return false;
+        if ((r.status || 'todo') === 'checked' || r.status === 'na') return false;
+        var info = ddayInfo(r.due, r.status);
+        if (!info || info.n > 7) return false;
+      }
+      if (q) {
+        var hay = [ind.code, ind.title, r.todo || '', r.memo || '', r.team || ''].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function evalResultInnerHTML(ind, res) {
+    var sc = ind.scoring || {};
+    var label = res.assessed ? scoreLabel(res) : scorePlaceholder(ind);
+    var cls = !res.assessed ? ' is-none' : (res.manual ? ' is-manual' : '');
+    var gradeOpts = gradeOptions(ind);
+    var ovr = gradeOpts.map(function (g) {
+      var gp = gradePoints(ind, g);
+      var on = res.manual && res.grade === g;
+      return '<button type="button" class="ovr-btn' + (on ? ' is-on' : '') + '" data-act="pick-grade" data-grade="' + esc(g) + '" aria-pressed="' + on + '">' + esc(g) + (gp != null ? ' <small>' + fmtNum(gp) + '점</small>' : '') + '</button>';
+    }).join('');
+    var flag = sc.auto ? '<span class="auto-flag is-auto">자동 계산</span>' : '<span class="auto-flag">자동 추정</span>';
+    var meta = '체크 ' + res.checked + ' / ' + res.total + ' 항목';
+    if (res.reqTotal) {
+      if (res.checked === 0) meta += ' · 필수 ' + res.reqTotal + '개 항목 포함';
+      else meta += ' · 필수 ' + (res.reqOK
+        ? '<b class="ok">' + res.reqChecked + '/' + res.reqTotal + ' 충족</b>'
+        : '<b class="warn">' + res.reqChecked + '/' + res.reqTotal + ' 미충족(점수 하향)</b>');
+    }
+    if (!res.manual && sc.reason) meta += ' · ' + esc(sc.reason);
+    if (res.manual) meta += ' · 직접 선택한 등급이 적용됐어요.';
+    return '<div class="eval-result-main"><span class="lab">예상 자체평가</span><b class="score-strong' + cls + '" data-score-strong>' + esc(label) + '</b>' + flag + '<span class="score-trans" data-trans hidden></span></div>' +
+      '<div class="eval-meta" data-eval-meta>' + meta + '</div>' +
+      '<div class="ovr-row"><span class="ovr-lab">직접 선택</span>' + ovr +
+        (res.manual ? '<button type="button" class="ovr-btn is-reset" data-act="clear-grade">자동 계산으로 되돌리기</button>' : '') + '</div>' +
+      '<div class="sync-row"><button type="button" class="btn sm" data-act="sync-progress">체크 비율로 진행률 반영</button>' +
+        '<span class="eval-meta" style="margin-top:0" data-sync-note>' + ((App.state.rows[ind.uid] || {}).progressAuto ? '체크할 때마다 진행률이 자동으로 함께 바뀌어요' : '진행률은 위 칸에서 직접 입력해도 돼요') + '</span></div>';
+  }
+
+  function evalChecklistHTML(ind) {
+    var r = App.state.rows[ind.uid] || {};
+    var cs = checkStats(ind);
+    var res = evalScore(ind);
+    var items = ind.evalItems || [];
+    var itemsHTML = items.length ? items.map(function (it) {
+      var on = !!(r.checks && r.checks[it.id]);
+      return '<label class="eval-item' + (on ? ' is-on' : '') + '"><input type="checkbox" data-check="' + esc(it.id) + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="ci">' + esc(it.id) + '</span><span class="ct">' + esc(it.text) + (it.required ? '<span class="req-badge">필수</span>' : '') + '</span></label>';
+    }).join('') : '<p class="eval-empty">원문에 번호로 나뉜 평가내용 항목이 없어요. 아래 배점기준 원문을 보고 등급을 직접 선택해 주세요.</p>';
+    var intro = ind.evalIntro ? '<p class="eval-intro">' + esc(ind.evalIntro) + '</p>' : '';
+    return '<div class="eval-block" data-eval-block>' +
+      '<h4>평가내용 체크리스트 <span class="sub" data-check-count>체크 ' + cs.checked + ' / ' + cs.total + (cs.reqTotal ? ' · 필수 ' + cs.reqChecked + '/' + cs.reqTotal : '') + '</span></h4>' +
+      intro + '<div class="eval-items">' + itemsHTML + '</div>' +
+      '<div class="eval-result" data-result>' + evalResultInnerHTML(ind, res) + '</div>' +
+      '</div>';
+  }
+
+  function indicatorDetailHTML(ind) {
+    var secs = [];
+    if (ind.purpose) secs.push('<div class="dsec"><h4>평가목적</h4><p class="pre">' + esc(ind.purpose) + '</p></div>');
+    if (ind.content) secs.push('<div class="dsec"><h4>세부 평가내용 (원문)</h4><p class="pre">' + esc(ind.content) + '</p></div>');
+    if (ind.criteria) secs.push('<div class="dsec"><h4>' + (App.fac.scaleType === 'grade' ? '평가척도 및 적용기준 (원문)' : '배점기준 (원문)') + '</h4><p class="pre">' + esc(ind.criteria) + '</p></div>');
+    if (ind.period) secs.push('<div class="dsec"><h4>평가기간</h4><p class="pre">' + esc(ind.period) + '</p></div>');
+    if (ind.refs) secs.push('<div class="dsec"><h4>관련근거 및 자료</h4><p class="pre">' + esc(ind.refs) + '</p></div>');
+    if (ind.note) secs.push('<div class="dsec"><h4>참고</h4><p class="pre">' + esc(ind.note) + '</p></div>');
+    var method = ind.method ? '<details class="dsub"><summary>평가방법 원문 보기 (' + ind.method.length.toLocaleString('ko-KR') + '자)</summary><div class="pre">' + esc(ind.method) + '</div></details>' : '';
+    return evalChecklistHTML(ind) + '<div class="row-detail-grid"><div>' + secs.join('') + '</div><div>' + method + '</div></div>';
+  }
+
+  function rowHTML(ind) {
+    var r = App.state.rows[ind.uid] || {};
+    var st = r.status || 'todo';
+    var pr = r.priority || '';
+    var dday = ddaySpan(r.due, st);
+    var opened = !!App.expanded[ind.uid];
+    var chips = '';
+    if (ind.common) chips += '<span class="tag">' + esc(ind.common) + '</span>';
+    if (ind.esg) chips += '<span class="tag esg">ESG</span>';
+    if (ind.bonus) chips += '<span class="tag bonus">가점</span>';
+    if (ind.preliminary) chips += '<span class="tag prelim">예비지표 · 점수 미반영</span>';
+    if (ind.unscored) chips += '<span class="tag prelim">미배점 지표</span>';
+    if (ind.count > 1) chips += '<span class="tag multi">사업 ' + ind.count + '개 제출</span>';
+    var pointText = ind.points != null ? (ind.points + '점') : (ind.unscored ? '미배점' : (ind.preliminary ? '예비' : '등급제'));
+    var staffOpts = '<option value="">미배정</option>' + (App.state.staff || []).map(function (s) {
+      return '<option value="' + esc(s.id) + '"' + (r.assignee === s.id ? ' selected' : '') + '>' + esc(staffLabel(s)) + '</option>';
+    }).join('');
+    var statusOpts = STATUS.map(function (s) { return '<option value="' + s.id + '"' + (st === s.id ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('');
+    var prOpts = '<option value="">선택</option>' + PRIORITY.map(function (p) { return '<option value="' + p + '"' + (pr === p ? ' selected' : '') + '>' + esc(PRIORITY_LABEL[p]) + '</option>'; }).join('');
+    var teamList = (App.state.staff || []).map(function (s) { return s.team; }).filter(function (t, i, arr) { return t && arr.indexOf(t) === i; });
+    var dlId = 'dlTeams';
+
+    return '<article class="ind' + (st === 'na' ? ' is-na' : '') + (st === 'checked' ? ' is-checked' : '') + '" data-uid="' + esc(ind.uid) + '" id="ind-' + uidSafe(ind.uid) + '">' +
+      '<div class="ind-head">' +
+        '<span class="code' + (ind.preliminary ? ' prelim' : '') + '">' + esc(ind.code) + '</span>' +
+        '<h3 class="ind-title">' + (ind.isNew ? '<span class="new-badge">신규</span>' : '') + esc(ind.title) + '</h3>' + chips +
+        scoreChipHTML(ind) +
+        '<button type="button" class="pt-btn' + (opened ? ' is-open' : '') + '" data-act="toggle-detail" aria-expanded="' + opened + '">' + esc(pointText) + ' <small>체크·기준 ▾</small></button>' +
+      '</div>' +
+      '<div class="ind-grid">' +
+        '<label class="f wide"><span>해야할일</span><input type="text" data-field="todo" value="' + esc(r.todo || '') + '" placeholder="예: 2026년 회의록·결과보고서 취합"></label>' +
+        '<label class="f f-priority ' + (pr ? pr.toLowerCase() : '') + '"><span>우선순위</span><select data-field="priority">' + prOpts + '</select></label>' +
+        '<label class="f"><span>담당팀</span><input type="text" data-field="team" list="' + dlId + '" value="' + esc(r.team || '') + '" placeholder="예: 사례관리팀"></label>' +
+        '<label class="f"><span>담당자</span><select data-field="assignee">' + staffOpts + '</select></label>' +
+        '<label class="f f-status-' + st + '"><span>상태</span><select data-field="status">' + statusOpts + '</select></label>' +
+        '<label class="f prog-f"><span>진행률 (%)</span><input type="number" data-field="progress" min="0" max="100" step="5" inputmode="numeric" value="' + esc(r.progress != null ? r.progress : '') + '" placeholder="0"></label>' +
+        '<label class="f"><span>시작일</span><input type="date" data-field="start" value="' + esc(r.start || '') + '"></label>' +
+        '<label class="f"><span>종료일</span><input type="date" data-field="due" value="' + esc(r.due || '') + '">' + dday + '</label>' +
+        '<label class="f wide"><span>증빙 파일 링크</span><input type="text" data-field="evidence" value="' + esc(r.evidence || '') + '" placeholder="드라이브·파일 링크"></label>' +
+        '<label class="f wide"><span>메모</span><input type="text" data-field="memo" value="' + esc(r.memo || '') + '" placeholder="담당자·마감 관련 메모"></label>' +
+      '</div>' +
+      '<datalist id="' + dlId + '">' + teamList.map(function (t) { return '<option value="' + esc(t) + '"></option>'; }).join('') + '</datalist>' +
+      '<div class="ind-detail" data-detail ' + (opened ? '' : 'hidden') + '>' + indicatorDetailHTML(ind) + '</div>' +
+      '</article>';
+  }
+
+  function renderTable() {
+    var panel = $('#tabPanel');
+    var list = filteredIndicators();
+    var areas = App.fac.areas;
+    var inds = App.fac.indicators;
+    var areaOpts = '<option value="">전체 영역</option>' + areas.map(function (a) { return '<option value="' + esc(a.code) + '"' + (App.tf.area === a.code ? ' selected' : '') + '>' + esc(a.code + ' · ' + a.name) + '</option>'; }).join('');
+    var statusOpts = '<option value="">전체 상태</option>' + STATUS.map(function (s) { return '<option value="' + s.id + '"' + (App.tf.status === s.id ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('');
+    var prOpts = '<option value="">전체 우선순위</option>' + PRIORITY.map(function (p) { return '<option value="' + p + '"' + (App.tf.priority === p ? ' selected' : '') + '>' + esc(PRIORITY_LABEL[p]) + '</option>'; }).join('') + '<option value="none"' + (App.tf.priority === 'none' ? ' selected' : '') + '>미지정</option>';
+    var asOpts = '<option value="">담당자 전체</option><option value="__none"' + (App.tf.assignee === '__none' ? ' selected' : '') + '>미배정</option>' + (App.state.staff || []).map(function (s) { return '<option value="' + esc(s.id) + '"' + (App.tf.assignee === s.id ? ' selected' : '') + '>' + esc(staffLabel(s)) + '</option>'; }).join('');
+
+    panel.innerHTML =
+      '<div class="card filterbar" role="search">' +
+        '<label>영역<select id="fArea">' + areaOpts + '</select></label>' +
+        '<label>상태<select id="fStatus">' + statusOpts + '</select></label>' +
+        '<label>우선순위<select id="fPriority">' + prOpts + '</select></label>' +
+        '<label>담당자<select id="fAssignee">' + asOpts + '</select></label>' +
+        '<label class="grow">검색<input type="search" id="fQ" value="' + esc(App.tf.q) + '" placeholder="지표명·해야할일·메모 검색"></label>' +
+        '<button type="button" class="btn sm" id="fReset">필터 초기화</button>' +
+      '</div>' +
+      '<div class="filter-count"><span>표시 <b>' + list.length + '</b> / 전체 ' + inds.length + '개 항목' + (App.tf.dueSoon ? ' · <b>마감 임박·지연만</b>' : '') + '</span><span>변경 내용은 자동 저장됩니다 · 담당자 목록은 <b>우리 기관·백업 관리</b> 탭에서 추가</span></div>' +
+      '<div class="ind-list" id="indList">' + (list.length ? list.map(rowHTML).join('') : '<div class="card panel empty-line">조건에 맞는 지표가 없습니다. 필터를 초기화해 보세요.</div>') + '</div>';
+
+    // filter events
+    $('#fArea', panel).addEventListener('change', function (e) { App.tf.area = e.target.value; renderTable(); });
+    $('#fStatus', panel).addEventListener('change', function (e) { App.tf.status = e.target.value; renderTable(); });
+    $('#fPriority', panel).addEventListener('change', function (e) { App.tf.priority = e.target.value; renderTable(); });
+    $('#fAssignee', panel).addEventListener('change', function (e) { App.tf.assignee = e.target.value; renderTable(); });
+    var qTimer = null;
+    $('#fQ', panel).addEventListener('input', function (e) {
+      clearTimeout(qTimer); var val = e.target.value;
+      qTimer = setTimeout(function () { App.tf.q = val; var pos = e.target.selectionStart; renderTable(); var q2 = $('#fQ'); if (q2) { q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (err) {} } }, 250);
+    });
+    $('#fReset', panel).addEventListener('click', function () { App.tf = { area: '', status: '', priority: '', assignee: '', q: '' }; renderTable(); });
+
+    bindRows(panel);
+    if (App.pendingScroll) {
+      var target = document.getElementById('ind-' + uidSafe(App.pendingScroll));
+      App.pendingScroll = null;
+      if (target) {
+        setTimeout(function () {
+          try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { target.scrollIntoView(); }
+          target.classList.add('is-flash');
+          setTimeout(function () { target.classList.remove('is-flash'); }, 1600);
+        }, 30);
+      }
+    }
+  }
+
+  function bindRows(panel) {
+    if (!panel._delegated) {
+      panel._delegated = true;
+      panel.addEventListener('click', function (e) {
+        if (!e.target.closest) return;
+        var btn = e.target.closest('[data-act="toggle-detail"]');
+        if (btn) {
+          var row = btn.closest('.ind');
+          var uid = row.getAttribute('data-uid');
+          var d = row.querySelector('[data-detail]');
+          var opening = d.hidden;
+          d.hidden = !opening;
+          App.expanded[uid] = opening;
+          btn.setAttribute('aria-expanded', String(opening));
+          btn.classList.toggle('is-open', opening);
+          return;
+        }
+        var pg = e.target.closest('[data-act="pick-grade"]');
+        if (pg) {
+          var rowG = pg.closest('.ind');
+          if (rowG) pickGrade(rowG, pg.getAttribute('data-grade'));
+          return;
+        }
+        var cg = e.target.closest('[data-act="clear-grade"]');
+        if (cg) {
+          var rowC = cg.closest('.ind');
+          if (rowC) clearGrade(rowC);
+          return;
+        }
+        var sp = e.target.closest('[data-act="sync-progress"]');
+        if (sp) {
+          var rowS = sp.closest('.ind');
+          if (rowS) syncProgress(rowS);
+        }
+      });
+      panel.addEventListener('input', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-check')) return;
+        onRowField(e);
+      });
+      panel.addEventListener('change', function (e) { onRowField(e); });
+    }
+  }
+
+  function scoreSnapshot(ind) {
+    var res = evalScore(ind);
+    return { assessed: res.assessed, label: res.assessed ? scoreLabel(res) : '' };
+  }
+
+  function applyScoreChange(row, ind, prev) {
+    var res = evalScore(ind);
+    var newLabel = res.assessed ? scoreLabel(res) : scorePlaceholder(ind);
+    var changed = !!(res.assessed && prev && prev.assessed && prev.label !== newLabel);
+    var chip = row.querySelector('[data-score-chip]');
+    if (chip) {
+      chip.className = 'score-chip' + (!res.assessed ? ' is-none' : (res.manual ? ' is-manual' : ''));
+      if (changed) {
+        chip.innerHTML = '<span class="arrow">' + esc(prev.label) + ' →</span> ' + esc(newLabel);
+        chip.classList.remove('is-changed');
+        void chip.offsetWidth;
+        chip.classList.add('is-changed');
+        (function (c, txt) {
+          setTimeout(function () {
+            if (c.isConnected && c.classList.contains('is-changed')) {
+              c.classList.remove('is-changed');
+              c.textContent = (txt.assessed ? '예상 ' : '') + txt.label;
+            }
+          }, 6000);
+        })(chip, { assessed: res.assessed, label: newLabel });
+      } else {
+        chip.textContent = (res.assessed ? '예상 ' : '') + newLabel;
+      }
+    }
+    var block = row.querySelector('[data-eval-block]');
+    if (block) {
+      var resultEl = block.querySelector('[data-result]');
+      if (resultEl) {
+        resultEl.innerHTML = evalResultInnerHTML(ind, res);
+        if (changed) {
+          var tr = resultEl.querySelector('[data-trans]');
+          if (tr) { tr.hidden = false; tr.textContent = prev.label + ' → ' + newLabel; }
+        }
+      }
+      var cs = checkStats(ind);
+      var cc = block.querySelector('[data-check-count]');
+      if (cc) cc.textContent = '체크 ' + cs.checked + ' / ' + cs.total + (cs.reqTotal ? ' · 필수 ' + cs.reqChecked + '/' + cs.reqTotal : '');
+      var syncNote = block.querySelector('[data-sync-note]');
+      if (syncNote) syncNote.textContent = (App.state.rows[ind.uid] || {}).progressAuto ? '체크할 때마다 진행률이 자동으로 함께 바뀌어요' : '진행률은 위 칸에서 직접 입력해도 돼요';
+    }
+  }
+
+  function pickGrade(row, grade) {
+    var ind = indByUid(row.getAttribute('data-uid')); if (!ind) return;
+    var prev = scoreSnapshot(ind);
+    var r = rowOf(ind.uid);
+    r.scoreManual = true; r.score = grade;
+    saveState(true);
+    applyScoreChange(row, ind, prev);
+  }
+  function clearGrade(row) {
+    var ind = indByUid(row.getAttribute('data-uid')); if (!ind) return;
+    var prev = scoreSnapshot(ind);
+    var r = rowOf(ind.uid);
+    r.scoreManual = false; r.score = '';
+    saveState(true);
+    applyScoreChange(row, ind, prev);
+  }
+  function syncProgress(row) {
+    var ind = indByUid(row.getAttribute('data-uid')); if (!ind) return;
+    var cs = checkStats(ind);
+    var pct = cs.total ? Math.round(cs.checked / cs.total * 100) : 0;
+    var r = rowOf(ind.uid);
+    r.progress = pct; r.progressAuto = true;
+    var input = row.querySelector('[data-field="progress"]');
+    if (input) input.value = pct;
+    saveState(true);
+    refreshHeaderProgress();
+    var block = row.querySelector('[data-eval-block]');
+    if (block) {
+      var old = block.querySelector('.sync-row');
+      if (old) old.outerHTML = '<div class="sync-row"><button type="button" class="btn sm" data-act="sync-progress">체크 비율로 진행률 반영</button><span class="eval-meta" style="margin-top:0" data-sync-note>체크할 때마다 진행률이 자동으로 함께 바뀌어요</span></div>';
+    }
+    toast('체크 비율로 진행률을 반영했어요', '진행률 ' + pct + '% · 이제 체크할 때마다 함께 바뀌어요');
+  }
+
+  function onRowField(e) {
+    var el = e.target;
+    if (!el || !el.getAttribute) return;
+    var checkId = el.getAttribute('data-check');
+    if (checkId) {
+      var rowC = el.closest('.ind'); if (!rowC) return;
+      var uidC = rowC.getAttribute('data-uid');
+      var indC = indByUid(uidC); if (!indC) return;
+      var prev = scoreSnapshot(indC);
+      var rC = rowOf(uidC);
+      rC.checks = rC.checks || {};
+      if (el.checked) rC.checks[checkId] = true; else delete rC.checks[checkId];
+      var lab = el.closest('.eval-item'); if (lab) lab.classList.toggle('is-on', el.checked);
+      if (rC.progressAuto) {
+        var csC = checkStats(indC);
+        var pctC = csC.total ? Math.round(csC.checked / csC.total * 100) : 0;
+        rC.progress = pctC;
+        var pi = rowC.querySelector('[data-field="progress"]'); if (pi) pi.value = pctC;
+      }
+      saveState(true);
+      refreshHeaderProgress();
+      applyScoreChange(rowC, indC, prev);
+      return;
+    }
+    var field = el.getAttribute('data-field');
+    if (!field) return;
+    var row = el.closest('.ind');
+    if (!row) return;
+    var uid = row.getAttribute('data-uid');
+    var r = rowOf(uid);
+    var val = el.value;
+    if (field === 'progress') {
+      val = val === '' ? '' : clampPct(val);
+      r.progressAuto = false;
+      var sn = row.querySelector('[data-sync-note]'); if (sn) sn.textContent = '진행률은 위 칸에서 직접 입력해도 돼요';
+    }
+    r[field] = val;
+    if (field === 'status') {
+      row.classList.toggle('is-na', val === 'na');
+      row.classList.toggle('is-checked', val === 'checked');
+      var fld = el.closest('.f');
+      if (fld) { fld.className = 'f f-status-' + val; }
+    }
+    if (field === 'priority') {
+      var pf = el.closest('.f');
+      if (pf) pf.className = 'f f-priority' + (val ? ' ' + val.toLowerCase() : '');
+    }
+    if (field === 'due' || field === 'status') {
+      var holder = row.querySelector('.f [data-dday]');
+      if (holder) {
+        var info = ddayInfo(r.due, r.status || 'todo');
+        holder.className = 'dday' + (info && info.cls ? ' ' + info.cls : '');
+        holder.textContent = info ? info.text : '';
+        holder.hidden = !info;
+      }
+    }
+    saveState(true);
+    refreshHeaderProgress();
+  }
+
+  /* ============================================================
+     6-2) v2.1 자체평가 체크리스트 전용 탭 (#/f/{id}/checklist)
+     - App.state.rows[uid].checks · scoreManual 상태를 그대로 공유
+     - 업무분장 입력칸(해야할일·우선순위·담당팀·담당자·종료일·증빙·메모)은 표시하지 않음
+     ============================================================ */
+  function checklistFiltered() {
+    var f = App.ckf || { area: '', status: 'all' };
+    return mainIndicators().filter(function (ind) {
+      if (f.area && ind.area !== f.area) return false;
+      var res = evalScore(ind);
+      if (f.status === 'unassessed') { if (res.assessed) return false; }
+      else if (f.status === 'done') { if (!res.assessed) return false; }
+      else if (f.status === 'reqmiss') {
+        if (!(res.reqTotal > 0 && res.reqChecked < res.reqTotal && res.checked > 0)) return false;
+      }
+      return true;
+    });
+  }
+  function ckIsReqMiss(ind) {
+    var cs = checkStats(ind);
+    return !!(cs.reqTotal > 0 && cs.reqChecked < cs.reqTotal && cs.checked > 0);
+  }
+  function ckScoreDenom(t) {
+    return (App.fac.counts && App.fac.counts.totalPoints != null) ? App.fac.counts.totalPoints : t.denomAll;
+  }
+  function ckSummaryStatsHTML() {
+    var t = evalTotals();
+    var gradeMode = App.fac.scaleType === 'grade';
+    var scoreStat;
+    if (gradeMode) {
+      var gc = t.gradeCounts || {};
+      scoreStat = '<div class="ck-stat ck-grade"><span class="k">등급 집계:</span><b data-ck-sum-score>충실 ' + (gc['충실'] || 0) + ' · 보통 ' + (gc['보통'] || 0) + ' · 보완 ' + (gc['보완'] || 0) + '</b></div>';
+    } else {
+      scoreStat = '<div class="ck-stat"><span class="k">예상 총점:</span><b data-ck-sum-score>' + fmtNum(t.earned) + ' / ' + fmtNum(ckScoreDenom(t)) + '점</b></div>';
+    }
+    return '<div class="ck-stats">' +
+      '<div class="ck-stat"><span class="k">체크 진행:</span><b data-ck-sum-check>' + t.checked + ' / ' + t.evalItems + '개</b></div>' +
+      scoreStat +
+      '<div class="ck-stat"><span class="k">평가 완료 지표:</span><b data-ck-sum-done>' + t.assessed + ' / ' + t.inds + '개</b></div>' +
+    '</div>';
+  }
+  function refreshChecklistSummary() {
+    var box = $('#ckSummary');
+    if (!box || !App.fac) return;
+    var t = evalTotals();
+    function set(sel, txt) { var el = $(sel, box); if (el) el.textContent = txt; }
+    set('[data-ck-sum-check]', t.checked + ' / ' + t.evalItems + '개');
+    set('[data-ck-sum-done]', t.assessed + ' / ' + t.inds + '개');
+    if (App.fac.scaleType === 'grade') {
+      var gc = t.gradeCounts || {};
+      set('[data-ck-sum-score]', '충실 ' + (gc['충실'] || 0) + ' · 보통 ' + (gc['보통'] || 0) + ' · 보완 ' + (gc['보완'] || 0));
+    } else {
+      set('[data-ck-sum-score]', fmtNum(t.earned) + ' / ' + fmtNum(ckScoreDenom(t)) + '점');
+    }
+  }
+
+  function ckResultHTML(ind, res) {
+    var sc = ind.scoring || {};
+    var flag = sc.auto ? '<span class="auto-flag is-auto">자동 계산</span>' : '<span class="auto-flag">자동 추정</span>';
+    var reqTxt = '';
+    if (res.reqTotal) {
+      if (res.reqOK) reqTxt = ' · 필수 <b class="ok">' + res.reqChecked + '/' + res.reqTotal + ' 충족</b>';
+      else reqTxt = ' · 필수 <b class="warn">' + res.reqChecked + '/' + res.reqTotal + ' 미충족' + (res.checked > 0 ? ' (점수 하향)' : '') + '</b>';
+    }
+    var gradeOpts = gradeOptions(ind);
+    var ovr = gradeOpts.map(function (g) {
+      var gp = gradePoints(ind, g);
+      var on = res.manual && res.grade === g;
+      return '<button type="button" class="ovr-btn' + (on ? ' is-on' : '') + '" data-act="ck-pick-grade" data-grade="' + esc(g) + '" aria-pressed="' + on + '">' + esc(g) + (gp != null ? ' <small>' + fmtNum(gp) + '점</small>' : '') + '</button>';
+    }).join('');
+    var label = res.assessed ? scoreLabel(res) : scorePlaceholder(ind);
+    var cls = !res.assessed ? ' is-none' : (res.manual ? ' is-manual' : '');
+    var meta = '';
+    if (res.manual) meta = '직접 선택한 등급이 적용됐어요.';
+    else if (sc.reason) meta = esc(sc.reason);
+    return '<div class="ck-foot-info">' +
+        '<div class="ck-count" data-check-count>체크 <b>' + res.checked + '</b> / ' + res.total + reqTxt + ' ' + flag + '</div>' +
+        '<div class="ck-scoreline"><span class="lab">예상 자체평가</span><b class="score-strong' + cls + '" data-score-strong>' + esc(label) + '</b><span class="score-trans" data-trans hidden></span>' +
+          '<span class="eval-meta" data-ck-meta>' + meta + '</span></div>' +
+      '</div>' +
+      '<div class="ovr-row" data-ovr-row><span class="ovr-lab">직접 선택</span>' + ovr +
+        (res.manual ? '<button type="button" class="ovr-btn is-reset" data-act="ck-clear-grade">자동 계산으로 되돌리기</button>' : '') +
+      '</div>';
+  }
+
+  function checklistCardHTML(ind) {
+    var r = App.state.rows[ind.uid] || {};
+    var res = evalScore(ind);
+    var collapsed = !!App.ckCollapsed[ind.uid];
+    var items = ind.evalItems || [];
+    var itemsHTML = items.length ? items.map(function (it) {
+      var on = !!(r.checks && r.checks[it.id]);
+      return '<label class="eval-item' + (on ? ' is-on' : '') + '"><input type="checkbox" data-ck-check="' + esc(it.id) + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="ci">' + esc(it.id) + '</span><span class="ct">' + esc(it.text) + (it.required ? '<span class="req-badge">필수</span>' : '') + '</span></label>';
+    }).join('') : '<p class="eval-empty">원문에 번호로 나뉜 평가내용 항목이 없어요. 아래에서 등급을 직접 선택해 주세요.</p>';
+    var label = res.assessed ? scoreLabel(res) : scorePlaceholder(ind);
+    var cls = !res.assessed ? ' is-none' : (res.manual ? ' is-manual' : '');
+    var cardCls = 'ck-card' + (res.assessed ? ' is-done' : '') + (ckIsReqMiss(ind) ? ' is-reqmiss' : '') + (collapsed ? ' is-collapsed' : '');
+    return '<article class="' + cardCls + '" data-uid="' + esc(ind.uid) + '" id="ck-' + uidSafe(ind.uid) + '">' +
+      '<div class="ck-head">' +
+        '<button type="button" class="ck-toggle" data-act="ck-toggle" aria-expanded="' + !collapsed + '">' +
+          '<span class="code">' + esc(ind.code) + '</span>' +
+          '<span class="ind-title">' + (ind.isNew ? '<span class="new-badge">신규</span>' : '') + esc(ind.title) + '</span>' +
+          '<span class="chev">' + (collapsed ? '펼치기 ▾' : '접기 ▴') + '</span>' +
+        '</button>' +
+        '<span class="score-chip' + cls + '" data-score-chip title="예상 자체평가">' + (res.assessed ? '예상 ' : '') + esc(label) + '</span>' +
+      '</div>' +
+      '<div class="ck-body" data-ck-body' + (collapsed ? ' hidden' : '') + '>' +
+        '<div class="eval-items">' + itemsHTML + '</div>' +
+        '<div class="ck-foot" data-ck-result>' + ckResultHTML(ind, res) + '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function updateCkToggleAllLabel() {
+    var btn = $('#ckToggleAll');
+    if (!btn) return;
+    var list = checklistFiltered();
+    var allExpanded = list.every(function (ind) { return !App.ckCollapsed[ind.uid]; });
+    btn.textContent = allExpanded ? '전체 접기 ▴' : '전체 펼치기 ▾';
+  }
+
+  function renderChecklist() {
+    var panel = $('#tabPanel');
+    if (!panel) return;
+    var f = App.ckf || { area: '', status: 'all' };
+    App.ckf = f;
+    var areas = App.fac.areas || [];
+    var areaOpts = '<option value="">전체</option>' + areas.map(function (a) {
+      return '<option value="' + esc(a.code) + '"' + (f.area === a.code ? ' selected' : '') + '>' + esc(a.code + ' · ' + a.name) + '</option>';
+    }).join('');
+    var statusDefs = [['all', '전체'], ['unassessed', '미평가'], ['done', '평가완료'], ['reqmiss', '필수 미충족!']];
+    var statusOpts = statusDefs.map(function (s) {
+      return '<option value="' + s[0] + '"' + (f.status === s[0] ? ' selected' : '') + '>' + s[1] + '</option>';
+    }).join('');
+    var list = checklistFiltered();
+    var total = mainIndicators().length;
+    var allExpanded = list.every(function (ind) { return !App.ckCollapsed[ind.uid]; });
+    panel.innerHTML =
+      '<div class="card ck-summary" id="ckSummary">' + ckSummaryStatsHTML() +
+        '<div class="ck-tools">' +
+          '<label>영역<select id="ckArea" aria-label="영역 필터">' + areaOpts + '</select></label>' +
+          '<label>상태<select id="ckStatus" aria-label="상태 필터">' + statusOpts + '</select></label>' +
+          '<div class="ck-actions">' +
+            '<button type="button" class="btn sm" id="ckToggleAll" data-act="ck-toggle-all" title="전체 펼치기 / 접기">' + (allExpanded ? '전체 접기 ▴' : '전체 펼치기 ▾') + '</button>' +
+            '<button type="button" class="btn sm" data-act="ck-print">자체평가표 인쇄</button>' +
+            '<button type="button" class="btn sm primary" data-act="ck-csv">자체평가 결과 CSV 저장</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="ck-shown">표시 <b>' + list.length + '</b> / 전체 ' + total + '개 지표 · 체크와 등급은 자동 저장되며 <b>지표·업무분장표</b>·<b>요약 대시보드</b>와 실시간으로 똑같이 반영됩니다.</p>' +
+      '</div>' +
+      '<div class="ck-list" id="ckList">' + (list.length ? list.map(checklistCardHTML).join('') : '<div class="card panel ck-empty">조건에 맞는 지표가 없습니다. 필터를 바꿔 보세요.</div>') + '</div>';
+    $('#ckArea', panel).addEventListener('change', function (e) { App.ckf.area = e.target.value; renderChecklist(); });
+    $('#ckStatus', panel).addEventListener('change', function (e) { App.ckf.status = e.target.value; renderChecklist(); });
+    bindChecklist(panel);
+  }
+
+  function bindChecklist(panel) {
+    if (panel._ckDelegated) return;
+    panel._ckDelegated = true;
+    panel.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var tg = e.target.closest('[data-act="ck-toggle"]');
+      if (tg) {
+        var card = tg.closest('.ck-card');
+        if (!card) return;
+        var uid = card.getAttribute('data-uid');
+        var body = card.querySelector('[data-ck-body]');
+        var opening = body.hidden;
+        body.hidden = !opening;
+        App.ckCollapsed[uid] = !opening;
+        card.classList.toggle('is-collapsed', !opening);
+        tg.setAttribute('aria-expanded', String(opening));
+        var chev = tg.querySelector('.chev');
+        if (chev) chev.textContent = opening ? '접기 ▴' : '펼치기 ▾';
+        updateCkToggleAllLabel();
+        return;
+      }
+      var all = e.target.closest('[data-act="ck-toggle-all"]');
+      if (all) {
+        var list = checklistFiltered();
+        var allExpanded = list.every(function (ind) { return !App.ckCollapsed[ind.uid]; });
+        list.forEach(function (ind) {
+          if (allExpanded) App.ckCollapsed[ind.uid] = true; else delete App.ckCollapsed[ind.uid];
+        });
+        renderChecklist();
+        return;
+      }
+      var pg = e.target.closest('[data-act="ck-pick-grade"]');
+      if (pg) { var cardG = pg.closest('.ck-card'); if (cardG) ckPickGrade(cardG, pg.getAttribute('data-grade')); return; }
+      var cg = e.target.closest('[data-act="ck-clear-grade"]');
+      if (cg) { var cardC = cg.closest('.ck-card'); if (cardC) ckClearGrade(cardC); return; }
+      var pr = e.target.closest('[data-act="ck-print"]');
+      if (pr) { doChecklistPrint(); return; }
+      var cv = e.target.closest('[data-act="ck-csv"]');
+      if (cv) { exportChecklistCSV(); return; }
+    });
+    panel.addEventListener('change', function (e) {
+      var el = e.target;
+      if (!el || !el.getAttribute) return;
+      var checkId = el.getAttribute('data-ck-check');
+      if (!checkId) return;
+      var card = el.closest('.ck-card');
+      if (!card) return;
+      var uid = card.getAttribute('data-uid');
+      var ind = indByUid(uid);
+      if (!ind) return;
+      var prev = scoreSnapshot(ind);
+      var r = rowOf(uid);
+      r.checks = r.checks || {};
+      if (el.checked) r.checks[checkId] = true; else delete r.checks[checkId];
+      var lab = el.closest('.eval-item');
+      if (lab) lab.classList.toggle('is-on', el.checked);
+      if (r.progressAuto) {
+        var cs = checkStats(ind);
+        r.progress = cs.total ? Math.round(cs.checked / cs.total * 100) : 0;
+      }
+      saveState(true);
+      refreshHeaderProgress();
+      applyChecklistChange(card, ind, prev);
+    });
+  }
+
+  function applyChecklistChange(card, ind, prev) {
+    var res = evalScore(ind);
+    var newLabel = res.assessed ? scoreLabel(res) : scorePlaceholder(ind);
+    var changed = !!(res.assessed && prev && prev.assessed && prev.label !== newLabel);
+    var chip = card.querySelector('[data-score-chip]');
+    if (chip) {
+      chip.className = 'score-chip' + (!res.assessed ? ' is-none' : (res.manual ? ' is-manual' : ''));
+      if (changed) {
+        chip.innerHTML = '<span class="arrow">' + esc(prev.label) + ' →</span> ' + esc(newLabel);
+        chip.classList.remove('is-changed');
+        void chip.offsetWidth;
+        chip.classList.add('is-changed');
+        (function (c, txt) {
+          setTimeout(function () {
+            if (c.isConnected && c.classList.contains('is-changed')) {
+              c.classList.remove('is-changed');
+              c.textContent = (txt.assessed ? '예상 ' : '') + txt.label;
+            }
+          }, 6000);
+        })(chip, { assessed: res.assessed, label: newLabel });
+      } else {
+        chip.textContent = (res.assessed ? '예상 ' : '') + newLabel;
+      }
+    }
+    var foot = card.querySelector('[data-ck-result]');
+    if (foot) {
+      foot.innerHTML = ckResultHTML(ind, res);
+      if (changed) {
+        var tr = foot.querySelector('[data-trans]');
+        if (tr) { tr.hidden = false; tr.textContent = prev.label + ' → ' + newLabel; }
+      }
+    }
+    card.classList.toggle('is-done', !!res.assessed);
+    card.classList.toggle('is-reqmiss', ckIsReqMiss(ind));
+    refreshChecklistSummary();
+  }
+
+  function ckPickGrade(card, grade) {
+    var ind = indByUid(card.getAttribute('data-uid')); if (!ind) return;
+    var prev = scoreSnapshot(ind);
+    var r = rowOf(ind.uid);
+    r.scoreManual = true; r.score = grade;
+    saveState(true);
+    applyChecklistChange(card, ind, prev);
+  }
+  function ckClearGrade(card) {
+    var ind = indByUid(card.getAttribute('data-uid')); if (!ind) return;
+    var prev = scoreSnapshot(ind);
+    var r = rowOf(ind.uid);
+    r.scoreManual = false; r.score = '';
+    saveState(true);
+    applyChecklistChange(card, ind, prev);
+  }
+
+  /* ---------- v2.1 자체평가 결과 CSV ---------- */
+  function checklistCsvRows() {
+    var head = ['지표코드', '지표명', '영역', '체크수/전체', '필수충족여부', '예상점수', '등급'];
+    var rows = [head];
+    var areaName = {};
+    (App.fac.areas || []).forEach(function (a) { areaName[a.code] = a.name; });
+    mainIndicators().forEach(function (ind) {
+      var res = evalScore(ind);
+      var cs = checkStats(ind);
+      var reqTxt = cs.reqTotal === 0 ? '해당없음' : (cs.reqOK ? '충족' : '미충족');
+      rows.push([
+        ind.code,
+        ind.title + (ind.bonus ? ' (가점)' : ''),
+        ind.area + (areaName[ind.area] ? ' · ' + areaName[ind.area] : ''),
+        cs.checked + '/' + cs.total,
+        reqTxt,
+        res.assessed && res.points != null ? res.points : '',
+        res.assessed && res.grade ? res.grade : ''
+      ]);
+    });
+    return rows;
+  }
+  function exportChecklistCSV() {
+    var rows = checklistCsvRows();
+    var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    downloadBlob('tuntun-eval-' + App.fid + '-자체평가-' + todayStr().replace(/-/g, '') + '.csv', blob);
+    toast('자체평가 결과 CSV를 내보냈습니다', 'UTF-8 BOM 포함 · ' + (rows.length - 1) + '행');
+  }
+
+  /* ---------- v2.1 자체평가표 인쇄 (@media print) ---------- */
+  function buildChecklistPrintReport() {
+    var f = App.fac;
+    var t = evalTotals();
+    var gradeMode = f.scaleType === 'grade';
+    var list = checklistFiltered();
+    var areaName = {};
+    (f.areas || []).forEach(function (a) { areaName[a.code] = a.name; });
+    var scoreStat = gradeMode
+      ? '<span>등급 집계: 충실 ' + (t.gradeCounts['충실'] || 0) + ' · 보통 ' + (t.gradeCounts['보통'] || 0) + ' · 보완 ' + (t.gradeCounts['보완'] || 0) + '</span>'
+      : '<span>예상 총점: ' + fmtNum(t.earned) + ' / ' + fmtNum(ckScoreDenom(t)) + '점</span>';
+    var filterNote = '';
+    if (App.ckf.area) filterNote += '영역 ' + App.ckf.area + (areaName[App.ckf.area] ? ' · ' + areaName[App.ckf.area] : '');
+    if (App.ckf.status && App.ckf.status !== 'all') {
+      var lbl = { unassessed: '미평가', done: '평가완료', reqmiss: '필수 미충족!' }[App.ckf.status] || App.ckf.status;
+      filterNote += (filterNote ? ' / ' : '') + '상태 ' + lbl;
+    }
+    var rows = list.map(function (ind) {
+      var res = evalScore(ind);
+      var r = App.state.rows[ind.uid] || {};
+      var cs = checkStats(ind);
+      var items = ind.evalItems || [];
+      var itemsHTML = items.length ? items.map(function (it) {
+        var on = !!(r.checks && r.checks[it.id]);
+        return '<div class="pr-ck-item' + (on ? '' : ' is-off') + '"><span class="pr-box">' + (on ? '☑' : '☐') + '</span> ' + esc(it.id) + ' ' + esc(it.text) + (it.required ? ' <span class="pr-req">[필수]</span>' : '') + '</div>';
+      }).join('') : '<div class="pr-ck-item is-off">번호로 나뉜 평가내용 항목 없음 — 등급 직접 선택</div>';
+      var scoreTxt = res.assessed ? scoreLabel(res) : '미평가';
+      return '<tr>' +
+        '<td class="pr-code">' + esc(ind.code) + (ind.isNew ? ' <b class="pr-new">신규</b>' : '') + '</td>' +
+        '<td>' + esc(ind.title) + '<div class="pr-ck-meta">체크 ' + cs.checked + ' / ' + cs.total + (cs.reqTotal ? ' · 필수 ' + cs.reqChecked + '/' + cs.reqTotal + (cs.reqOK ? ' 충족' : ' 미충족') : '') + '</div></td>' +
+        '<td class="pr-score">' + esc(scoreTxt) + '</td>' +
+        '<td>' + itemsHTML + '</td>' +
+      '</tr>';
+    }).join('');
+    return '<h1>' + esc(f.name) + ' · 자체평가 체크리스트</h1>' +
+      '<p class="pr-sub">' + esc(f.authorityName) + ' · ' + esc(f.version) + ' · 기준일 ' + esc(f.basisDate) + ' · 출력일 ' + esc(todayStr()) + ' · ' + esc(App.manifest.brand || '정시퇴근노트') + (filterNote ? ' · 필터: ' + esc(filterNote) : '') + '</p>' +
+      '<div class="pr-kpi"><span>체크 진행: ' + t.checked + ' / ' + t.evalItems + '개</span>' + scoreStat + '<span>평가 완료 지표: ' + t.assessed + ' / ' + t.inds + '개</span></div>' +
+      '<table><thead><tr><th style="width:7%">지표코드</th><th style="width:22%">지표명</th><th style="width:11%">예상 점수/등급</th><th>평가내용 체크리스트</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="4">조건에 맞는 지표가 없습니다.</td></tr>') + '</tbody></table>';
+  }
+  function doChecklistPrint() {
+    $('#printReport').innerHTML = buildChecklistPrintReport();
+    setTimeout(function () { window.print(); }, 30);
+  }
+
+  /* ============================================================
+     7) Staff view
+     ============================================================ */
+  function staffHTML() {
+    var groups = staffStats();
+    var hasStaff = (App.state.staff || []).length > 0;
+    var cards = groups.map(function (g) {
+      var name = g.staff ? g.staff.name : '담당자 미배정';
+      var team = g.staff ? g.staff.team : '아직 담당자가 지정되지 않은 지표';
+      var c = g.counts;
+      return '<article class="card staff-card" data-staff="' + esc(g.key) + '">' +
+        '<h3>' + esc(name) + ' <span class="team">' + esc(team) + '</span></h3>' +
+        '<div class="nums"><span>맡은 지표 <b>' + g.count + '</b>개</span><span>맡은 배점 <b>' + (App.fac.scaleType === 'grade' ? '-' : g.points) + '</b>점</span></div>' +
+        '<div class="staff-mini"><span>미착수 ' + c.todo + '</span><span class="m-prep">준비중 ' + c.prep + '</span><span class="m-evidence">증빙완료 ' + c.evidence + '</span><span class="m-checked">자체점검완료 ' + c.checked + '</span>' + (c.na ? '<span>해당없음 ' + c.na + '</span>' : '') + '</div>' +
+        '<div class="pct"><span>완료율</span><b>' + g.pct + '%</b></div>' +
+        '<div class="bar green thin"><i style="width:' + g.pct + '%"></i></div>' +
+        '<p class="assigned">' + (g.inds.length ? g.inds.slice(0, 12).map(function (i) { return esc(i.code); }).join(' · ') + (g.inds.length > 12 ? ' 외 ' + (g.inds.length - 12) + '개' : '') : '배정된 지표가 없습니다') + '</p>' +
+        '</article>';
+    }).join('');
+
+    return '<div class="card panel" style="margin-bottom:12px"><h3>담당자별 현황 <span class="hint">팀 회의에 띄워 놓고 보기 좋아요 · 인쇄(Ctrl+P)도 지원</span></h3>' +
+      (hasStaff ? '' : '<p class="empty-line">아직 등록한 직원이 없습니다. <b>우리 기관·백업 관리</b> 탭에서 직원을 추가한 뒤, 업무분장표에서 담당자를 배정하세요.</p>') +
+      '<div class="quick-row"><button type="button" class="btn sm" data-act="go-admin">직원 등록하러 가기 →</button><button type="button" class="btn sm" data-act="do-print">팀 회의용 인쇄 리포트</button></div></div>' +
+      '<div class="staff-grid">' + cards + '</div>' +
+      '<p class="empty-line" style="margin-top:10px">완료율 = 맡은 지표의 진행률 평균(「해당없음」 제외).</p>';
+  }
+
+  /* ============================================================
+     8) Admin (우리 기관 · backup)
+     ============================================================ */
+  function renderAdmin() {
+    var panel = $('#tabPanel');
+    var staff = App.state.staff || [];
+    var staffRows = staff.length ? staff.map(function (s) {
+      return '<div class="staff-row" data-sid="' + esc(s.id) + '">' +
+        '<input class="in-team" type="text" value="' + esc(s.team || '') + '" placeholder="팀명" aria-label="팀명">' +
+        '<input class="in-name" type="text" value="' + esc(s.name || '') + '" placeholder="이름" aria-label="이름">' +
+        '<button type="button" class="btn sm danger" data-act="del-staff" data-sid="' + esc(s.id) + '">삭제</button>' +
+        '<span class="who">담당 지표 ' + mainIndicators().filter(function (i) { return (App.state.rows[i.uid] || {}).assignee === s.id; }).length + '개</span>' +
+        '</div>';
+    }).join('') : '<p class="empty-line">등록된 직원이 없습니다. 팀명과 이름을 입력해 추가하세요.</p>';
+
+    panel.innerHTML =
+      '<div class="admin-grid">' +
+        '<div class="card panel"><h3>우리 기관 직원 <span class="hint">팀명 + 이름 자유 입력 · 변경 즉시 저장</span></h3>' +
+          '<form class="staff-form" id="staffForm" autocomplete="off">' +
+            '<label>팀명<input type="text" id="newTeam" placeholder="예: 사례관리팀" maxlength="30"></label>' +
+            '<label>이름<input type="text" id="newName" placeholder="예: 김복지" maxlength="20"></label>' +
+            '<button type="submit" class="btn primary" id="addStaffBtn">직원 추가</button>' +
+          '</form>' +
+          '<div class="staff-list" id="staffList">' + staffRows + '</div>' +
+          '<p class="empty-line" style="margin-top:10px">이 직원 목록은 이 시설의 업무분장표 「담당자」 드롭다운에 바로 나타납니다. 시설마다 따로 저장됩니다.</p>' +
+        '</div>' +
+        '<div class="card panel"><h3>내 작업 저장 · 보관 <span class="hint">다른 PC·동료와 이어서 하기</span></h3>' +
+          '<p style="font-size:13px;color:var(--ink-2);line-height:1.7;margin-bottom:12px">지금까지 체크한 내용과 담당자 배정을 내 컴퓨터에 파일로 보관해요. 다른 PC에서 이어서 하거나 동료에게 전달할 때 이 파일을 보내고 ‘저장한 파일 불러오기’를 누르면 돼요.</p>' +
+          '<div class="backup-btns">' +
+            '<button type="button" class="btn primary" id="btnExportJson">내 작업 저장하기 (파일 보관)</button>' +
+            '<label class="btn" for="importFile" style="cursor:pointer">저장한 파일 불러오기</label>' +
+            '<input type="file" id="importFile" accept=".json,application/json" style="position:absolute;left:-999px" tabindex="-1">' +
+            '<button type="button" class="btn" id="btnExportCsv">엑셀(CSV)로 내보내기</button>' +
+            '<button type="button" class="btn" id="btnPrint">팀 회의용 인쇄 리포트</button>' +
+            '<button type="button" class="btn danger" id="btnReset">이 시설 입력 초기화</button>' +
+          '</div>' +
+          '<ul class="help-list" style="margin-top:12px">' +
+            '<li>체크한 평가내용·직접 고른 등급·진행률·담당자 배정이 모두 <b>이 브라우저</b>에 자동 저장됩니다. 서버로 보내지 않습니다.</li>' +
+            '<li>시설마다 따로 저장되어, 다른 시설을 열어도 서로 영향을 주지 않습니다.</li>' +
+            '<li>다른 PC에서 이어서 하거나 동료에게 넘길 때는 <b>내 작업 저장하기</b>로 파일을 보관해 보내 주세요. 받은 사람은 <b>저장한 파일 불러오기</b>를 누르면 돼요.</li>' +
+            '<li>엑셀(CSV)로 내보내면 한글 깨짐이 없도록 저장됩니다.</li>' +
+            '<li>인쇄 리포트는 A4 가로용으로 최적화되어 있습니다(팀 회의 배포용).</li>' +
+          '</ul>' +
+          '<p class="empty-line">저장 상태: <span id="adminSaved">' + (App.savedAt ? '저장됨 ' + nowTime() : '아직 저장된 입력 없음') + '</span></p>' +
+          '<p class="mini-note">참고: 저장 파일의 확장자는 .json 이에요.</p>' +
+        '</div>' +
+      '</div>';
+
+    // staff add
+    $('#staffForm', panel).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var team = $('#newTeam', panel).value.trim();
+      var name = $('#newName', panel).value.trim();
+      if (!name) { toast('이름을 입력해 주세요'); $('#newName', panel).focus(); return; }
+      var id = 's' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
+      App.state.staff.push({ id: id, team: team, name: name });
+      saveState(); renderAdmin();
+      toast('직원을 추가했습니다', staffLabel({ team: team, name: name }));
+      var nn = $('#newName'); if (nn) nn.focus();
+    });
+    // staff edit / delete
+    $$('.staff-row', panel).forEach(function (row) {
+      var sid = row.getAttribute('data-sid');
+      var t = row.querySelector('.in-team'), n = row.querySelector('.in-name');
+      function upd() {
+        var s = staffById(sid); if (!s) return;
+        s.team = t.value.trim(); s.name = n.value.trim();
+        if (!s.name) s.name = '(이름 없음)';
+        saveState();
+      }
+      t.addEventListener('change', function () { upd(); toast('직원 정보를 수정했습니다'); });
+      n.addEventListener('change', function () { upd(); toast('직원 정보를 수정했습니다'); });
+      row.querySelector('[data-act="del-staff"]').addEventListener('click', function () {
+        if (!confirm("'" + (staffById(sid) ? staffLabel(staffById(sid)) : '') + "' 직원을 삭제할까요?\n배정된 지표는 '미배정'으로 바뀝니다.")) return;
+        App.state.staff = App.state.staff.filter(function (s) { return s.id !== sid; });
+        Object.keys(App.state.rows).forEach(function (uid) { if (App.state.rows[uid].assignee === sid) App.state.rows[uid].assignee = ''; });
+        saveState(); renderAdmin(); toast('직원을 삭제했습니다');
+      });
+    });
+    // export json
+    $('#btnExportJson', panel).addEventListener('click', exportJSON);
+    // import
+    $('#importFile', panel).addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var obj = JSON.parse(String(reader.result || ''));
+          var st = obj && obj.state ? obj.state : obj;
+          if (!st || typeof st !== 'object' || !st.rows || typeof st.rows !== 'object') throw new Error('저장한 파일 형식이 아니에요');
+          var message = '저장한 파일을 불러오면 지금 입력된 내용이 파일 내용으로 바뀝니다.\n계속할까요?';
+          if (obj && obj.facility && obj.facility.id && obj.facility.id !== App.fid) message = '이 파일은 다른 시설(' + (obj.facility.name || obj.facility.id) + ')에서 저장한 것입니다.\n그래도 이 시설로 불러올까요?';
+          if (!confirm(message)) return;
+          App.state = { v: 2, staff: Array.isArray(st.staff) ? st.staff : [], rows: (st.rows && typeof st.rows === 'object') ? st.rows : {} };
+          saveState(); renderFacility(); toast('저장한 파일을 불러왔어요', '직원 ' + App.state.staff.length + '명 · 지표 ' + Object.keys(App.state.rows).length + '개 입력');
+        } catch (err) {
+          alert('불러오지 못했어요: ' + (err && err.message ? err.message : '파일을 확인해 주세요'));
+        }
+      };
+      reader.readAsText(f, 'utf-8');
+      e.target.value = '';
+    });
+    $('#btnExportCsv', panel).addEventListener('click', exportCSV);
+    $('#btnPrint', panel).addEventListener('click', doPrint);
+    $('#btnReset', panel).addEventListener('click', function () {
+      if (!confirm('[' + App.fac.name + '] 이 시설의 입력(체크·직원·업무분장·메모)을 모두 지울까요?\n되돌릴 수 없습니다. 먼저 ‘내 작업 저장하기’로 파일을 보관해 두세요.')) return;
+      storageRemove(STORE_PREFIX + App.fid);
+      App.state = defaultState(); App.savedAt = null;
+      saveState(); renderFacility(); toast('이 시설 입력을 초기화했습니다');
+    });
+  }
+
+  function downloadBlob(name, blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+  }
+  function backupJSON() {
+    return {
+      app: 'tuntun-eval-dashboard',
+      schema: 'eval-backup/2',
+      exportedAt: new Date().toISOString(),
+      facility: { id: App.fid, name: App.fac.name, year: App.fac.year, authority: App.fac.authority },
+      state: { v: 2, staff: App.state.staff || [], rows: App.state.rows || {} }
+    };
+  }
+  function exportJSON() {
+    var data = backupJSON();
+    var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+    downloadBlob('tuntun-eval-' + App.fid + '-save-' + todayStr().replace(/-/g, '') + '.json', blob);
+    toast('내 작업을 파일로 저장했어요', '브라우저 다운로드 폴더에 보관됐어요 · 체크·등급·담당자 배정 포함');
+  }
+  function csvCell(v) {
+    var s = v == null ? '' : String(v);
+    if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function csvRows() {
+    var head = ['영역', '영역명', '코드', '지표명', '배점', '해야할일', '우선순위', '담당팀', '담당자', '상태', '진행률(%)', '시작일', '종료일', 'D-day', '증빙 파일 링크', '메모'];
+    var rows = [head];
+    App.fac.indicators.forEach(function (ind) {
+      var r = App.state.rows[ind.uid] || {};
+      var st = r.status || 'todo';
+      var info = ddayInfo(r.due, st);
+      var assignee = r.assignee && staffById(r.assignee) ? staffLabel(staffById(r.assignee)) : '';
+      rows.push([
+        ind.area, (App.fac.areas.filter(function (a) { return a.code === ind.area; })[0] || {}).name || '',
+        ind.code, ind.title + (ind.preliminary ? ' (예비지표)' : '') + (ind.bonus ? ' (가점)' : ''),
+        ind.points != null ? ind.points : (ind.unscored ? '미배점' : ''), r.todo || '', prLabel(r.priority) || '', r.team || '', assignee,
+        STATUS_LABEL[st] || st, r.progress != null ? r.progress : '', r.start || '', r.due || '',
+        info ? info.text : '', r.evidence || '', r.memo || ''
+      ]);
+    });
+    return rows;
+  }
+  function exportCSV() {
+    var rows = csvRows();
+    var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    downloadBlob('tuntun-eval-' + App.fid + '-업무분장표-' + todayStr().replace(/-/g, '') + '.csv', blob);
+    toast('CSV(엑셀)를 내보냈습니다', 'UTF-8 BOM 포함 · ' + (rows.length - 1) + '행');
+  }
+
+  /* ---------- print report ---------- */
+  function buildPrintReport() {
+    var s = computeStats();
+    var f = App.fac;
+    var staff = staffStats();
+    var rows = f.indicators.map(function (ind) {
+      var r = App.state.rows[ind.uid] || {};
+      var st = r.status || 'todo';
+      var info = ddayInfo(r.due, st);
+      var assignee = r.assignee && staffById(r.assignee) ? staffLabel(staffById(r.assignee)) : '-';
+      return '<tr>' +
+        '<td>' + esc(ind.code) + '</td>' +
+        '<td>' + esc(ind.title) + '</td>' +
+        '<td>' + esc(ind.points != null ? ind.points + '점' : (ind.unscored ? '미배점' : (ind.preliminary ? '예비' : '등급'))) + '</td>' +
+        '<td>' + esc(prLabel(r.priority) || '-') + '</td>' +
+        '<td>' + esc(assignee) + '</td>' +
+        '<td>' + esc(STATUS_LABEL[st] || st) + '</td>' +
+        '<td>' + esc(r.progress != null && r.progress !== '' ? r.progress + '%' : '-') + '</td>' +
+        '<td>' + esc(r.start ? r.start + ' ~ ' + (r.due || '') : '') + (info ? ' (' + esc(info.text) + ')' : '') + '</td>' +
+        '<td>' + esc(r.todo || '') + '</td>' +
+        '<td>' + esc(r.memo || '') + '</td>' +
+        '</tr>';
+    }).join('');
+    var staffRows = staff.map(function (g) {
+      var nm = g.staff ? staffLabel(g.staff) : '미배정';
+      return '<tr><td>' + esc(nm) + '</td><td>' + g.count + '</td><td>' + (f.scaleType === 'grade' ? '-' : g.points) + '</td><td>' + g.counts.todo + '</td><td>' + g.counts.prep + '</td><td>' + g.counts.evidence + '</td><td>' + g.counts.checked + '</td><td>' + g.pct + '%</td></tr>';
+    }).join('');
+
+    return '<h1>' + esc(f.name) + ' · 평가 업무분장표</h1>' +
+      '<p class="pr-sub">' + esc(f.authorityName) + ' · ' + esc(f.version) + ' · 기준일 ' + esc(f.basisDate) + ' · 출력일 ' + esc(todayStr()) + ' · ' + esc(App.manifest.brand) + '</p>' +
+      '<div class="pr-kpi"><span>전체 진행률 ' + s.pct + '%</span><span>미착수 ' + s.counts.todo + '</span><span>준비중 ' + s.counts.prep + '</span><span>증빙완료 ' + s.counts.evidence + '</span><span>자체점검완료 ' + s.counts.checked + '</span><span>해당없음 ' + s.counts.na + '</span></div>' +
+      '<table><thead><tr><th>코드</th><th>지표명</th><th>배점</th><th>우선순위</th><th>담당자</th><th>상태</th><th>진행률</th><th>기간</th><th>해야할일</th><th>메모</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="pr-sec">담당자별 현황</div>' +
+      '<table class="pr-staff"><thead><tr><th>담당자</th><th>지표수</th><th>배점</th><th>미착수</th><th>준비중</th><th>증빙완료</th><th>자체점검완료</th><th>완료율</th></tr></thead><tbody>' + staffRows + '</tbody></table>';
+  }
+  function doPrint() {
+    $('#printReport').innerHTML = buildPrintReport();
+    setTimeout(function () { window.print(); }, 30);
+  }
+
+  /* ============================================================
+     9) Sources tab
+     ============================================================ */
+  function sourcesHTML() {
+    var f = App.fac; var s = f.source || {};
+    var btns = '';
+    if (s.pdfUrl) btns += '<a class="btn primary" href="' + esc(s.pdfUrl) + '" target="_blank" rel="noopener noreferrer">공식 최신 확정판 PDF 열기 ↗</a>';
+    if (s.corrigendaUrl) btns += '<a class="btn" href="' + esc(s.corrigendaUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(s.corrigendaName ? (/정오표/.test(s.corrigendaName) ? '정오표 PDF' : '질의응답 PDF') : '정오표·부속 PDF') + ' ↗</a>';
+    if (s.pageUrl) btns += '<a class="btn' + (s.pdfUrl ? '' : ' primary') + '" href="' + esc(s.pageUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(s.pageLabel || '공식 게시글 (출처)') + ' ↗</a>';
+    var notes = (f.notes || []).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
+    return '' +
+      '<div class="card panel"><h3>공식 원문 · 최신 확정판 <span class="hint">' + esc(f.authorityName) + ' 게시</span></h3>' +
+        '<dl class="kv">' +
+          '<dt>자료명</dt><dd>' + esc(s.title || f.fullName) + '</dd>' +
+          '<dt>파일명</dt><dd>' + esc(s.pdfName || '-') + '</dd>' +
+          '<dt>게시일</dt><dd>' + esc(s.postedDate || f.basisDate) + '</dd>' +
+          '<dt>버전</dt><dd>' + esc(f.version) + ' · ' + esc(f.corrigendumBadge) + '</dd>' +
+          '<dt>평가기간</dt><dd>' + esc(f.evaluationPeriod) + '</dd>' +
+          '<dt>지표 수</dt><dd>' + esc(f.indicatorCountLabel || '') + ' (공식 표기: ' + esc(f.officialCountLabel || '-') + ')</dd>' +
+          (s.pdfNote ? '<dt>PDF 받는 곳</dt><dd>' + esc(s.pdfNote) + '</dd>' : '') +
+          (s.note ? '<dt>참고</dt><dd>' + esc(s.note) + '</dd>' : '') +
+        '</dl>' +
+        '<div class="src-btns">' + btns + '</div>' +
+      '</div>' +
+      '<div class="card panel" style="margin-top:14px"><h3>이 시설 지표 읽는 법 · 원문 메모</h3><ul class="note-list">' + notes + '</ul></div>' +
+      '<div class="card panel sheet-box" style="margin-top:14px" data-compare-card><h3>여러 명이 실시간으로 함께 편집하려면? <span class="hint">두 가지 방식 비교</span></h3>' +
+        '<div class="compare-grid">' +
+          '<div class="cmp-col cmp-now" data-cmp="now">' +
+            '<div class="cmp-kicker">지금 보시는 웹페이지</div>' +
+            '<h4>혼자 · 담당자용</h4>' +
+            '<ul>' +
+              '<li>회원가입 없이 바로 체크 → <b>지금 쓰는 내 PC·브라우저에 자동 저장</b></li>' +
+              '<li>다른 동료에게 넘길 땐: 4번 탭 <b>내 작업 저장하기</b> 파일 전달 → 동료가 <b>저장한 파일 불러오기</b></li>' +
+            '</ul>' +
+            '<div class="src-btns"><button type="button" class="btn sm" data-act="go-tab" data-tab="admin">내 작업 저장하는 곳으로 →</button></div>' +
+          '</div>' +
+          '<div class="cmp-col cmp-team" data-cmp="team">' +
+            '<div class="cmp-kicker">구글 시트 실시간 협업</div>' +
+            '<h4>여러 팀원 동시 입력용</h4>' +
+            '<ul>' +
+              '<li>기관 <b>무료 Google 계정</b> 시트로 만들어 팀원들이 동시에 실시간 입력·취합하는 방식</li>' +
+              '<li>기관별 양식 세팅·강의·컨설팅이 필요하시면 아래 <b>메일 문의</b> 또는 <b>네이버 블로그</b> 참고!</li>' +
+            '</ul>' +
+            '<div class="src-btns"><button type="button" class="btn primary" data-copy-mail="tuntunhan84@gmail.com">메일 문의 · tuntunhan84@gmail.com</button><a class="btn" href="https://blog.naver.com/tuntun-note" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+  function bindSources() {
+    var panel = $('#tabPanel');
+    $$('[data-act="go-tab"]', panel).forEach(function (el) {
+      el.addEventListener('click', function () { goTab(el.getAttribute('data-tab')); });
+    });
+  }
+
+  /* ============================================================
+     10) global delegated actions (staff tab buttons etc.)
+     ============================================================ */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    if (act === 'go-admin') { goTab('admin'); }
+    else if (act === 'do-print') { doPrint(); }
+  });
+
+  // keyboard: Esc → back to home
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && App.fid) { location.hash = '#/'; } });
+
+  boot();
+})();
+</script>
+</body>
+</html>
