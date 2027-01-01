@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122850">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="2027 사회복지 직원 교육 대시보드 | 법정의무교육 · 직종별 보수교육 · 직원 역량강화. 정시퇴근노트 업무도구 05. 시설유형별 법정의무교육 자동 세팅, 직원별 이수 매트릭스, 직무교육 이력·교육비, 평가지표 B8·D1 예상 등급, 무료 공공 수강처 안내. 모든 입력은 이 기기 브라우저에만 저장됩니다.">
+<title>사회복지 직원 교육 대시보드 | 법정의무 · 직종별 보수 · 역량강화 · 정시퇴근노트</title>
+<style>
+/* ============================================================
+   정시퇴근노트 · 업무도구 05 | 사회복지 직원 교육 대시보드
+   Self-contained: external fonts / scripts / images = 0
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+[hidden] { display: none !important; }
+
+:root {
+  color-scheme: light;
+  --navy: #122850;
+  --navy-2: #1C3B6E;
+  --blue: #2563EB;
+  --blue-ink: #1D4ED8;
+  --blue-soft: #E8F0FE;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --card-2: #F3F6FB;
+  --line: #E2E8F0;
+  --line-2: #EDF1F6;
+  --ink: #0F1F38;
+  --ink-2: #33455E;
+  --muted: #56667D;
+  --ok: #0F7B4F;
+  --ok-bg: #E6F5EC;
+  --warn: #A24807;
+  --warn-bg: #FEF1E0;
+  --danger: #B42318;
+  --danger-bg: #FDECEA;
+  --teal: #0E6E66;
+  --teal-bg: #E3F3F0;
+  --violet: #5B3FB8;
+  --violet-bg: #EEEAFB;
+  --shadow: 0 1px 2px rgba(18, 40, 80, .05), 0 12px 28px -18px rgba(18, 40, 80, .28);
+  --radius: 16px;
+  --tabbar-h: 60px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --navy: #0E1D36;
+    --navy-2: #1B355F;
+    --blue: #6EA0FF;
+    --blue-ink: #9CC0FF;
+    --blue-soft: #16294A;
+    --bg: #0A1424;
+    --card: #111F36;
+    --card-2: #16263F;
+    --line: #253A58;
+    --line-2: #1B2E49;
+    --ink: #E9EFF9;
+    --ink-2: #C6D2E4;
+    --muted: #9FB1C9;
+    --ok: #7BD8A8;
+    --ok-bg: #123326;
+    --warn: #FFC17A;
+    --warn-bg: #3A2A12;
+    --danger: #FF9C92;
+    --danger-bg: #3B1A18;
+    --teal: #6FD6C9;
+    --teal-bg: #0F302E;
+    --violet: #C3B1FF;
+    --violet-bg: #251F45;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 30px -18px rgba(0, 0, 0, .7);
+  }
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+a { color: var(--blue-ink); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: 14px; padding-right: 14px; }
+
+/* ---------- Header (02 시설평가 기준) ---------- */
+.site-head {
+  color: #fff;
+  padding: calc(20px + env(safe-area-inset-top)) 0 22px;
+  background:
+    radial-gradient(900px 420px at 92% -30%, rgba(127, 179, 255, .26), transparent 62%),
+    linear-gradient(155deg, #0F294A 0%, var(--navy-2) 55%, var(--navy) 100%);
+}
+.head-in { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-logo { height: 44px; width: auto; flex: none; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .28)); }
+.brand-kicker { display: block; font-size: 11.5px; font-weight: 700; color: #B9D2F5; letter-spacing: .01em; }
+.brand-kicker .sep { opacity: .5; margin: 0 2px; }
+.brand > div { min-width: 0; }
+.site-head h1.app-title { margin: 2px 0 0; font-size: clamp(18px, 2.55vw, 27px); font-weight: 900; line-height: 1.24; letter-spacing: -0.02em; -webkit-text-stroke: 0.3px rgba(255,255,255,0.28); }
+.app-title .t-sep { color: rgba(185, 210, 245, .48); font-weight: 500; font-size: .88em; margin: 0 5px; }
+.app-title .t-sub { font-size: .64em; font-weight: 700; color: #CFE0F7; letter-spacing: -.01em; }
+@media (max-width: 720px) {
+  .app-title .t-sep { display: none; }
+  .app-title .t-sub { display: block; margin-top: 1px; }
+}
+.head-meta { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-top: 12px; }
+.head-chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; white-space: nowrap; }
+.head-lead { margin: 0; font-size: 12.5px; color: #C9D9F3; line-height: 1.5; }
+
+/* ---------- Top notice banner ---------- */
+.top-notice { display: flex; gap: 9px; align-items: flex-start; margin: 0 0 10px; padding: 8px 12px; border-radius: 14px; background: var(--warn-bg); border: 1px solid rgba(162, 72, 7, .18); color: var(--ink-2); font-size: 12.5px; line-height: 1.55; }
+.top-notice .tn-ico { flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--warn); color: var(--warn-bg); font-size: 12px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.top-notice b { display: block; margin-bottom: 1px; font-size: 13px; font-weight: 800; color: var(--warn); }
+
+/* ---------- Tab bar (bottom on phone, sticky top on wide) ---------- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -6px 20px -14px rgba(18, 40, 80, .35);
+}
+.tabbar button {
+  appearance: none; border: 0; background: transparent; color: var(--muted);
+  min-height: var(--tabbar-h); padding: 7px 2px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 11px; font-weight: 600; letter-spacing: -0.03em; cursor: pointer;
+  position: relative; -webkit-tap-highlight-color: transparent;
+}
+.tabbar button svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar button[aria-selected="true"] { color: var(--blue-ink); }
+.tabbar button[aria-selected="true"]::before {
+  content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 3px; border-radius: 0 0 3px 3px; background: var(--blue);
+}
+.tabbar button:active { background: var(--card-2); }
+
+main.wrap { padding-top: 14px; padding-bottom: calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) {
+  .tabbar {
+    position: sticky; top: 0; bottom: auto;
+    display: flex; justify-content: flex-start; gap: 6px;
+    padding: 8px max(14px, calc((100% - 1040px) / 2 + 14px)); border-top: 0; border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px -16px rgba(18, 40, 80, .45);
+  }
+  .tabbar button { flex-direction: row; min-height: 44px; padding: 8px 16px; border-radius: 999px; font-size: 13.5px; gap: 7px; }
+  .tabbar button svg { width: 18px; height: 18px; }
+  .tabbar button:hover { background: var(--card-2); color: var(--ink); }
+  .tabbar button[aria-selected="true"],
+  .tabbar button[aria-selected="true"]:hover { background: #122850; color: #ffffff; box-shadow: 0 4px 12px -6px rgba(18, 40, 80, .7); }
+  .tabbar button[aria-selected="true"]::before { display: none; }
+  main.wrap { padding-bottom: 48px; }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 14px; margin-bottom: 10px; min-width: 0;
+}
+.card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.card-head h2, .card h2.card-h { margin: 0; font-size: 16.5px; letter-spacing: -0.02em; }
+.card-head h2 .muted { font-size: 12px; font-weight: 500; }
+.chip-soft { font-size: 11px; font-weight: 600; color: var(--blue-ink); background: var(--blue-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.empty { margin: 8px 0; color: var(--muted); font-size: 13px; }
+.panel-badge { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.panel-badge .pb-note { font-size: 12px; color: var(--muted); }
+
+/* ---------- Form ---------- */
+.field { display: block; min-width: 0; margin-bottom: 10px; }
+.lbl { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+input[type="date"], input[type="number"], input[type="text"], input[type="month"], select, textarea {
+  width: 100%; min-height: 44px; padding: 9px 11px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink);
+  font-size: 15px;
+}
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+select { appearance: none; -webkit-appearance: none; padding-right: 32px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+textarea { resize: vertical; }
+.inputwrap { position: relative; display: block; }
+.inputwrap input { padding-right: 36px; }
+.inputwrap em { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 12.5px; color: var(--muted); pointer-events: none; }
+.formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+@media (min-width: 720px) { .formgrid { grid-template-columns: repeat(4, 1fr); } }
+.formgrid .span2 { grid-column: span 2; }
+.formgrid .span4 { grid-column: 1 / -1; }
+@media (max-width: 520px) { .formgrid .span2 { grid-column: 1 / -1; } }
+
+.check { display: flex; align-items: flex-start; gap: 10px; padding: 7px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; margin-top: 10px; }
+.check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue); flex: none; }
+.check small { display: block; font-weight: 500; font-size: 11.5px; color: var(--muted); }
+.evid-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.evid-group label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.evid-group input { width: 18px; height: 18px; accent-color: var(--blue); margin: 0; flex: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  min-height: 44px; padding: 9px 13px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; line-height: 1.25; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.primary { color: #08121F; } }
+.btn.navy { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--danger); border-color: var(--danger); background: var(--danger-bg); }
+.btn.sm { min-height: 40px; padding: 6px 10px; font-size: 12.5px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Badges ---------- */
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; line-height: 1.35; }
+.badge-blue { background: var(--blue-soft); color: var(--blue-ink); }
+.badge-ok { background: var(--ok-bg); color: var(--ok); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-gray { background: var(--card-2); color: var(--muted); border: 1px solid var(--line); }
+.badge-teal { background: var(--teal-bg); color: var(--teal); }
+.badge-violet { background: var(--violet-bg); color: var(--violet); }
+
+/* ---------- Tab 1 hero / KPI ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hero-label { font-size: 12.5px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hero-num { display: flex; align-items: baseline; gap: 4px; line-height: 1.15; margin-top: 2px; }
+.hero-num strong { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 34px; font-weight: 700; letter-spacing: -0.04em; color: var(--navy); }
+@media (prefers-color-scheme: dark) { .hero-num strong { color: #BBD5FF; } }
+.hero-num span { font-size: 17px; font-weight: 700; color: var(--ink-2); }
+.hero-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+.hero-sub b { color: var(--ink-2); font-weight: 700; }
+.dday-box { flex: none; text-align: center; padding: 8px 12px; border-radius: 12px; background: var(--blue-soft); min-width: 104px; }
+.dday-box .dl { display: block; font-size: 11px; font-weight: 700; color: var(--blue-ink); }
+.dday-box strong { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; letter-spacing: -0.03em; color: var(--navy); line-height: 1.25; }
+@media (prefers-color-scheme: dark) { .dday-box strong { color: #D6E5FF; } }
+.dday-box .dd { display: block; font-size: 11px; color: var(--muted); }
+.gauge { height: 10px; border-radius: 999px; background: var(--line-2); overflow: hidden; margin-top: 6px; border: 1px solid var(--line); }
+.gauge > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3B82F6, #2563EB); min-width: 2px; transition: width .25s ease; }
+.gauge.warn > span { background: linear-gradient(90deg, #F59E0B, #D97706); }
+.gauge.danger > span { background: linear-gradient(90deg, #EF4444, #B91C1C); }
+
+.kpi4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+@media (min-width: 720px) { .kpi4 { grid-template-columns: repeat(3, 1fr); } }
+.kpi { background: var(--card-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 7px 10px; min-width: 0; }
+.kpi.wide { grid-column: 1 / -1; }
+@media (min-width: 720px) { .kpi.wide { grid-column: auto; } }
+.kpi > span { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.kpi strong { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 20px; letter-spacing: -0.03em; color: var(--ink); line-height: 1.3; }
+.kpi strong em { font-style: normal; font-size: 12px; font-weight: 700; font-family: 'Pretendard', sans-serif; margin-left: 2px; color: var(--ink-2); }
+.kpi small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.4; margin-top: 1px; font-family: 'Pretendard', sans-serif; font-weight: 500; }
+.kpi.warnk { background: var(--warn-bg); border-color: transparent; }
+.kpi.warnk strong, .kpi.warnk > span, .kpi.warnk small { color: var(--warn); }
+.kpi.okk strong { color: var(--ok); }
+
+/* B8 / D1 grade boxes */
+.grade-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 900px) { .grade-row { grid-template-columns: repeat(3, 1fr); } }
+.gbox { border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: var(--card-2); min-width: 0; display: flex; flex-direction: column; }
+.gbox h3 { margin: 0 0 3px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.gbox .gval { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.25; }
+.gbox .gval em { font-style: normal; font-size: 12px; font-family: 'Pretendard', sans-serif; color: var(--ink-2); margin-left: 2px; }
+.gbox .glabel { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.gbadge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-top: 8px; align-self: flex-start; }
+.gbadge.g10 { background: var(--ok-bg); color: var(--ok); }
+.gbadge.g08 { background: var(--teal-bg); color: var(--teal); }
+.gbadge.g06 { background: var(--blue-soft); color: var(--blue-ink); }
+.gbadge.g04 { background: var(--warn-bg); color: var(--warn); }
+.gbadge.g00 { background: var(--danger-bg); color: var(--danger); }
+.gscale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 10px; }
+.gscale span { height: 6px; border-radius: 3px; background: var(--line); }
+.gscale span.on { background: var(--blue); }
+.ggap { font-size: 11.5px; color: var(--ink-2); margin-top: 8px; line-height: 1.5; }
+.ggap b { color: var(--blue-ink); }
+.refnote { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; line-height: 1.55; }
+
+/* D-day */
+.dday-list { list-style: none; margin: 0; padding: 0; }
+.dday-item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-top: 1px dashed var(--line); }
+.dday-item:first-child { border-top: 0; padding-top: 2px; }
+.dday-date { flex: none; width: 78px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.dday-main { flex: 1; min-width: 0; }
+.dday-main b { display: block; font-size: 13.5px; line-height: 1.35; }
+.dday-main em { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.dday-badge { flex: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.dday-badge.soon { background: var(--warn-bg); color: var(--warn); }
+.dday-badge.far { background: var(--blue-soft); color: var(--blue-ink); }
+.dday-badge.past { background: var(--card-2); color: var(--muted); border: 1px solid var(--line); }
+
+/* ---------- Tab 2 matrix ---------- */
+.mat-ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+@media (min-width: 720px) { .mat-ctl { grid-template-columns: 250px 150px 1fr; } }
+.mat-ctl .field { margin-bottom: 0; }
+.mat-ctl .hint { margin: 0 0 4px; }
+.badges-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.badges-row .badge { white-space: normal; border-radius: 12px; line-height: 1.4; max-width: 100%; text-align: left; }
+table.mtbl th, table.mtbl td { padding: 6px 5px; font-size: 12px; white-space: nowrap; }
+table.mtbl th.rowh { background: var(--card); min-width: 150px; max-width: 190px; white-space: normal; text-align: left; vertical-align: middle; }
+table.mtbl thead th.rowh { background: var(--card-2); min-width: 150px; text-align: left; }
+table.mtbl tbody th.rowh { position: static; left: auto; border-right: 0; z-index: auto; }
+table.mtbl th.applycol, table.mtbl td.applycol { position: sticky; left: 0; z-index: 1; background: var(--card); border-right: 1px solid var(--line); min-width: 100px; width: 100px; padding: 4px 5px; text-align: center; }
+table.mtbl thead th.applycol { z-index: 2; background: var(--card-2); vertical-align: middle; }
+.applysel { appearance: none; -webkit-appearance: none; width: 100%; min-height: 40px; padding: 4px 22px 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%; background-size: 5px 5px, 5px 5px; }
+.applysel[data-ap="필수"] { background-color: var(--blue-soft); color: var(--blue-ink); border-color: transparent; }
+.applysel[data-ap="해당시"] { background-color: var(--teal-bg); color: var(--teal); border-color: transparent; }
+.applysel[data-ap="지침"] { background-color: var(--violet-bg); color: var(--violet); border-color: transparent; }
+.applysel[data-ap="권장"] { background-color: var(--card-2); color: var(--ink-2); }
+.applysel[data-ap="해당없음"] { background-color: var(--card-2); color: var(--muted); }
+table.mtbl tr.na td.applycol { opacity: .75; }
+table.mtbl th.rowh b { display: block; font-weight: 700; line-height: 1.35; }
+table.mtbl th.rowh em { display: block; font-style: normal; font-size: 10.5px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+table.mtbl tr.na th.rowh, table.mtbl tr.na td { color: var(--muted); }
+table.mtbl tr.na td .mcell { opacity: .55; }
+table.mtbl tr.na th.rowh b { color: var(--muted); }
+.empcol b { display: block; font-size: 12px; }
+.empcol em { display: block; font-style: normal; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+.empcol .ebadges { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; margin-top: 3px; }
+.mcell-wrap { display: flex; gap: 3px; align-items: center; justify-content: center; }
+.mcell { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 8px; min-height: 40px; padding: 4px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; min-width: 64px; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.mcell[data-state="plan"] { background: var(--blue-soft); border-color: transparent; color: var(--blue-ink); }
+.mcell[data-state="done"] { background: var(--ok-bg); border-color: transparent; color: var(--ok); }
+.mcell[data-state="exempt"], .mcell[data-state="auto-exempt"] { background: var(--card-2); border-style: dashed; color: var(--muted); }
+.mcell[data-state="na"] { opacity: .4; cursor: default; }
+.warndot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); margin-left: 3px; vertical-align: 1px; }
+.mmore { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--muted); min-height: 40px; min-width: 34px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; padding: 0 6px; }
+.mmore:hover { background: var(--card-2); }
+
+/* ---------- Tables ---------- */
+.scrollx { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+table.tbl { border-collapse: collapse; width: 100%; font-size: 12.5px; background: var(--card); }
+table.tbl th, table.tbl td { padding: 8px 9px; border-bottom: 1px solid var(--line-2); text-align: center; white-space: nowrap; }
+table.tbl thead th { background: var(--card-2); font-size: 11.5px; color: var(--ink-2); font-weight: 700; position: sticky; top: 0; }
+table.tbl tbody th, table.tbl tfoot th { text-align: left; }
+table.tbl tbody th { position: sticky; left: 0; background: var(--card); z-index: 1; border-right: 1px solid var(--line); min-width: 92px; text-align: left; }
+table.tbl thead th.sticky { position: sticky; left: 0; z-index: 2; text-align: left; border-right: 1px solid var(--line); min-width: 92px; }
+table.tbl tfoot th { position: sticky; left: 0; background: var(--card-2); z-index: 1; border-right: 1px solid var(--line); }
+table.tbl tfoot td { background: var(--card-2); font-weight: 700; }
+table.tbl td b { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+table.tbl td.num { font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: right; }
+table.tbl td.dim { color: var(--muted); }
+
+/* static source tables & staff tables */
+table.stbl th, table.stbl td { white-space: normal; text-align: left; vertical-align: top; padding: 9px 10px; }
+table.stbl thead th { white-space: nowrap; }
+table.stbl tbody th { position: static; border-right: 0; min-width: 0; background: transparent; }
+table.stbl td.acts { white-space: nowrap; }
+#recTable th, #recTable td { white-space: nowrap; }
+#recTable td:nth-child(6) { white-space: normal; min-width: 210px; }
+#recTable td.evcell { white-space: normal; min-width: 130px; }
+#empTotals th, #empTotals td { white-space: nowrap; }
+#staffTable th, #staffTable td { white-space: nowrap; }
+.src-title { font-size: 13.5px; font-weight: 800; display: block; line-height: 1.35; }
+.src-sub { font-size: 11.5px; color: var(--muted); display: block; margin-top: 1px; }
+.src-link-cell a { display: inline-block; font-size: 11.5px; color: var(--blue-ink); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; line-height: 1.4; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.src-bad { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; line-height: 1.4; }
+.src-bad.free { background: var(--blue-soft); color: var(--blue-ink); }
+.src-bad.paid { background: var(--violet-bg); color: var(--violet); }
+.src-bad.cert { background: var(--ok-bg); color: var(--ok); }
+.src-bad.nocert { background: var(--warn-bg); color: var(--warn); }
+.region { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.region.limited { background: var(--warn-bg); border-color: transparent; color: var(--warn); }
+
+.stg { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.stg.s0 { background: var(--card-2); color: var(--muted); border: 1px solid var(--line); }
+.stg.s1 { background: var(--blue-soft); color: var(--blue-ink); }
+.stg.s2 { background: var(--teal-bg); color: var(--teal); }
+.stg.s3 { background: var(--violet-bg); color: var(--violet); }
+.stg.s4 { background: var(--ok-bg); color: var(--ok); }
+.stg.s5 { background: var(--danger-bg); color: var(--danger); }
+
+.delbtn { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--danger); min-height: 40px; min-width: 40px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; padding: 4px 8px; }
+.editbtn { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--blue-ink); min-height: 40px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; padding: 4px 10px; }
+.tblfoot { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+.infobox { padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
+.infobox h3 { margin: 0 0 6px; font-size: 13px; }
+.infobox ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.infobox li { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.infobox a { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+.privacy-note { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; padding: 9px 11px; border-radius: 10px; background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 600; line-height: 1.5; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btnrow .btn { flex: 1 1 auto; }
+.filebtn { position: relative; overflow: hidden; }
+.filebtn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 100px; }
+
+/* ---------- Modal info / detail ---------- */
+.modal-info { display: grid; grid-template-columns: 84px 1fr; gap: 5px 8px; font-size: 12.5px; margin: 8px 0 0; padding: 10px 11px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line-2); }
+.modal-info dt { color: var(--muted); font-weight: 700; }
+.modal-info dd { margin: 0; color: var(--ink-2); line-height: 1.5; }
+.modal-sec { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.modal-sec h3 { margin: 0 0 6px; font-size: 13px; color: var(--ink-2); }
+.modal-sec p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+.paste-area { width: 100%; min-height: 132px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 13px; line-height: 1.6; white-space: pre; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.paste-tbl { font-size: 11.5px; }
+.paste-tbl th, .paste-tbl td { white-space: normal; overflow-wrap: anywhere; padding: 6px 5px; vertical-align: top; text-align: left; }
+.paste-tbl thead th { position: static; }
+.paste-tbl td.err { color: var(--danger); font-weight: 700; }
+.paste-tbl tr.rowerr td { background: var(--danger-bg); }
+.paste-tbl td.ok { color: var(--ok); font-weight: 700; }
+@media (min-width: 720px) { .modal-card.wide { max-width: 780px; } }
+
+/* ---------- Toast & modal ---------- */
+#toast {
+  position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 18px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 14px); z-index: 90;
+  background: #0F1F38; color: #fff; font-size: 13px; font-weight: 600;
+  padding: 10px 16px; border-radius: 999px; max-width: calc(100vw - 32px);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .6); text-align: center;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 900px) { #toast { bottom: 28px; } }
+
+.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; }
+@media (min-width: 720px) { .modal { align-items: center; } }
+.modal-back { position: absolute; inset: 0; background: rgba(8, 16, 32, .55); }
+.modal-card {
+  position: relative; z-index: 1; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+  background: var(--card); border-radius: 18px 18px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 40px -10px rgba(0, 0, 0, .5);
+}
+@media (min-width: 720px) { .modal-card { border-radius: 18px; padding-bottom: 16px; } }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.modal-head h2 { margin: 0; font-size: 16.5px; letter-spacing: -0.02em; }
+.modal-head .x { appearance: none; border: 0; background: var(--card-2); color: var(--ink-2); width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; line-height: 1; flex: none; }
+.modal-body p { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin: 4px 0 10px; }
+.modal-body p.warnline { color: var(--warn); font-weight: 600; }
+.modal-actions { display: flex; gap: 8px; margin-top: 12px; }
+.modal-actions .btn { flex: 1; }
+.ntabs { display: flex; gap: 6px; margin-bottom: 8px; }
+textarea.nta { width: 100%; min-height: 300px; font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; background: var(--card-2); font-family: 'Pretendard', -apple-system, sans-serif; }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Footer (1호 디자인 그대로) ---------- */
+.site-foot { margin-top: 22px; padding: 28px 0 calc(30px + env(safe-area-inset-bottom)); background: #0A1C34; color: #fff; }
+.foot-brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; }
+.foot-logo { height: 28px; width: auto; display: block; flex: none; }
+.foot-line { margin: 6px 0 0; font-size: 13px; color: #C6D9F1; line-height: 1.6; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 14px; }
+.foot-links a, .foot-links button.foot-link {
+  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-height: 44px; padding: 7px 14px; border-radius: 12px; line-height: 1.25;
+  border: 1px solid rgba(127, 179, 255, .35); color: #DCE9FF; text-decoration: none; font-size: 13px; font-weight: 700;
+  background: transparent; cursor: pointer; text-align: left;
+}
+.foot-links a:hover, .foot-links button.foot-link:hover { background: rgba(127, 179, 255, .14); }
+.fl-name { font-size: 13px; font-weight: 800; color: #E8F1FF; }
+.fl-id { font-size: 11.5px; font-weight: 600; color: rgba(198, 217, 242, .78); }
+.foot-src { margin: 14px 0 0; font-size: 12.5px; line-height: 1.7; color: #C6D9F1; }
+.foot-src a { color: #DCE9FF; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(127, 179, 255, .5); }
+.foot-src a:hover { color: #fff; }
+.foot-src .sep { color: rgba(198, 217, 242, .45); margin: 0 4px; }
+.foot-help { margin: 10px 0 0; font-size: 12.5px; color: #C6D9F1; line-height: 1.6; }
+.foot-help a { color: #DCE9FF; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(127, 179, 255, .5); }
+.foot-help a:hover { color: #fff; }
+.foot-copy { margin: 14px 0 0; font-size: 11.5px; color: rgba(198, 217, 242, .62); }
+.foot-link:focus-visible { outline: 2px solid #FFD87A; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+/* ===== 정시퇴근노트 공통: 2열 통일 푸터 (v5) ===== */
+.tt-foot { background: #0A1C34; color: #fff; padding: 26px 0 calc(28px + env(safe-area-inset-bottom)); margin-top: 22px; }
+.tt-foot .ttf-in { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.ttf-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 20px 28px; align-items: start; }
+@media (max-width: 820px) { .ttf-grid { grid-template-columns: minmax(0, 1fr); } }
+.ttf-left { min-width: 0; }
+.ttf-brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; color: #fff; }
+.ttf-logo { height: 28px; width: auto; display: block; flex: none; }
+.ttf-line { margin: 6px 0 0; font-size: 13px; color: #C6D9F1; line-height: 1.6; }
+.ttf-links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 14px; }
+.ttf-link { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; min-height: 44px; padding: 7px 14px; border-radius: 12px; line-height: 1.25; border: 1px solid rgba(127, 179, 255, .35); color: #DCE9FF; text-decoration: none; font-size: 13px; font-weight: 700; background: transparent; cursor: pointer; text-align: left; -webkit-appearance: none; appearance: none; }
+.ttf-link:hover { background: rgba(127, 179, 255, .14); }
+.ttf-name { font-size: 13px; font-weight: 800; color: #E8F1FF; }
+.ttf-id { font-size: 11.5px; font-weight: 600; color: rgba(198, 217, 242, .78); }
+.ttf-src { margin: 14px 0 0; font-size: 12.5px; line-height: 1.7; color: #C6D9F1; }
+.ttf-src a { color: #DCE9FF; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(127, 179, 255, .5); }
+.ttf-src a:hover { color: #fff; }
+.ttf-src .sep { color: rgba(198, 217, 242, .45); margin: 0 4px; }
+.ttf-copy { margin: 12px 0 0; font-size: 11.5px; color: rgba(198, 217, 242, .62); }
+.ttf-card { background: rgba(127, 179, 255, .10); border: 1px solid rgba(127, 179, 255, .26); border-radius: 16px; padding: 16px 16px 15px; min-width: 0; }
+.ttf-card-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+.ttf-card-desc { margin: 6px 0 12px; font-size: 12.5px; line-height: 1.6; color: #C6D9F1; }
+.ttf-card-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 44px; padding: 9px 14px; border-radius: 12px; background: #2563EB; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; text-align: center; }
+.ttf-card-btn:hover { background: #1D4ED8; color: #fff; }
+@media print { .tt-nav, .tt-foot { display: none !important; } }
+
+/* ---------- v3: 헤더 강조 칩 · 3탭 예산 카드 · 교육 담당자용 ---------- */
+.head-hook { margin: 7px 0 0; }
+.hook-chip { display: inline-block; max-width: 100%; font-size: 12px; font-weight: 700; letter-spacing: -.01em; line-height: 1.45; color: #E4F0FF; background: rgba(127, 179, 255, .14); border: 1px solid rgba(127, 179, 255, .34); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+@media (max-width: 520px) { .hook-chip { white-space: normal; border-radius: 14px; } }
+.budget-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 720px) { .budget-grid { grid-template-columns: 1.1fr 1fr 1fr; align-items: start; } }
+.budget-grid .field { margin-bottom: 0; }
+.budget-grid .kpi { min-width: 0; }
+.budget-grid .kpi > span { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.budget-grid .kpi > span .muted { font-weight: 600; }
+.budget-rate { margin-top: 12px; }
+.budget-rate-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.budget-rate-head strong { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 18px; letter-spacing: -.02em; color: var(--ink); }
+#budgetLeftBox.over { background: var(--danger-bg); border-color: transparent; }
+#budgetLeftBox.over > span, #budgetLeftBox.over strong, #budgetLeftBox.over small { color: var(--danger); }
+.budget-total-hint { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 5px; }
+#budgetTotalHint { display: inline; margin-top: 0; }
+.budget-year-link { padding: 0; border: 0; background: none; color: var(--blue-ink); font-size: 11.5px; font-weight: 700; line-height: 1.5; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.budget-year-link:hover { color: var(--blue); }
+.tt-foot .ttf-in { max-width: 1040px; padding-left: 14px; padding-right: 14px; }
+/* ===== 정시퇴근노트 공통: 카테고리 드롭다운 네비게이션 (v5) ===== */
+.tt-nav { position: relative; z-index: 70; background: #0B162C; color: #E7EEFA; border-bottom: 1px solid rgba(127, 179, 255, .16); }
+.tt-nav .tt-nav-in { display: flex; align-items: center; gap: 8px; min-height: 48px; padding-top: 5px; padding-bottom: 5px; width: 100%; max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.tt-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 9px; }
+.tt-logo img { display: block; width: 26px; height: auto; }
+.tt-logo:hover { background: rgba(127, 179, 255, .12); }
+.tt-menu { position: relative; }
+.tt-menu-btn { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #C7D8F2; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s, border-color .15s; }
+.tt-menu-btn:hover { background: rgba(127, 179, 255, .12); color: #fff; }
+.tt-menu-btn.is-on { background: #2563EB; color: #fff; border-color: #2563EB; }
+.tt-menu-btn.is-on:hover, .tt-menu-btn.is-on[aria-expanded="true"] { background: #1D4ED8; color: #fff; border-color: #1D4ED8; }
+.tt-menu-btn[aria-expanded="true"]:not(.is-on) { background: rgba(127, 179, 255, .18); color: #fff; border-color: rgba(127, 179, 255, .42); }
+.tt-caret { display: inline-block; font-size: 10px; line-height: 1; margin-top: 1px; opacity: .85; transition: transform .15s; }
+.tt-menu-btn[aria-expanded="true"] .tt-caret { transform: rotate(180deg); }
+.tt-menu-btn:focus-visible, .tt-logo:focus-visible, .tt-drop-link:focus-visible, .ttf-card-btn:focus-visible, .ttf-link:focus-visible { outline: 2px solid #FFD87A; outline-offset: 2px; }
+.tt-now { margin-left: auto; min-width: 0; font-size: 12px; font-weight: 600; color: #93AFD6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-drop { position: absolute; top: calc(100% + 8px); left: 0; min-width: 196px; padding: 6px; border-radius: 12px; background: var(--card, #fff); color: var(--ink, #0F1F38); border: 1px solid var(--line, #E2E8F0); box-shadow: 0 16px 36px -8px rgba(8, 20, 40, .45); z-index: 80; }
+.tt-drop[hidden] { display: none !important; }
+.tt-drop-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; padding: 8px 11px; border-radius: 9px; text-decoration: none; color: var(--ink, #0F1F38); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.tt-drop-link:hover { background: var(--blue-soft, #E8F0FE); color: var(--blue-ink, #1D4ED8); }
+.tt-drop-link.is-cur { background: var(--blue-soft, #E8F0FE); color: var(--blue-ink, #1D4ED8); }
+.tt-drop-link.is-cur::after { content: "현재"; font-size: 10.5px; font-weight: 700; color: #1D4ED8; background: rgba(37, 99, 235, .12); padding: 2px 6px; border-radius: 999px; }
+@media (max-width: 899px) { .tt-now { display: none; } }
+@media (max-width: 480px) {
+  .tt-nav .tt-nav-in { gap: 4px; min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+  .tt-logo { width: 30px; height: 30px; }
+  .tt-logo img { width: 22px; }
+  .tt-menu-btn { min-height: 34px; padding: 0 10px; font-size: 12px; }
+  .tt-drop { min-width: 176px; }
+}
+
+
+/* v5: 이 페이지 본문 폭에 맞춘 공통 nav·푸터 정렬 */
+.tt-nav .tt-nav-in { max-width: 1040px; padding-left: 14px; padding-right: 14px; }
+.tt-foot .ttf-in { max-width: 1040px; padding-left: 14px; padding-right: 14px; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XM5231BC3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XM5231BC3K');
+</script>
+</head>
+<body>
+
+<nav class="tt-nav" aria-label="업무도구 허브">
+  <div class="tt-nav-in">
+    <a class="tt-logo" href="./" aria-label="정시퇴근노트 홈 (호봉표·월급)"><img src="./logo-mark.png" alt="" width="26" height="22"></a>
+    <div class="tt-menu">
+      <button type="button" class="tt-menu-btn is-on" aria-expanded="false" aria-haspopup="true" aria-controls="ttMenuHr">인사·노무 <span class="tt-caret" aria-hidden="true">▾</span></button>
+      <div class="tt-drop" id="ttMenuHr" hidden>
+        <a class="tt-drop-link" href="./">호봉표·월급</a>
+        <a class="tt-drop-link" href="./leave.html">연차·근태</a>
+        <a class="tt-drop-link is-cur" href="./education.html" aria-current="page">직원 교육</a>
+      </div>
+    </div>
+    <div class="tt-menu">
+      <button type="button" class="tt-menu-btn" aria-expanded="false" aria-haspopup="true" aria-controls="ttMenuAuto">평가·자동화 <span class="tt-caret" aria-hidden="true">▾</span></button>
+      <div class="tt-drop" id="ttMenuAuto" hidden>
+        <a class="tt-drop-link" href="./eval/">시설평가</a>
+        <a class="tt-drop-link" href="./diagnosis.html">자가진단</a>
+      </div>
+    </div>
+    <span class="tt-now">지금 보는 도구 · 직원 교육</span>
+  </div>
+</nav>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <div class="brand">
+      <img class="brand-logo" src="./logo-mark.png" alt="" width="47" height="40">
+      <div>
+        <span class="brand-kicker">정시퇴근노트 <span class="sep">|</span> 튼튼샘 · 업무도구 05</span>
+        <h1 class="app-title"><span class="t-main">사회복지 직원 교육 대시보드</span> <span class="t-sep" aria-hidden="true">|</span> <span class="t-sub">법정의무교육 · 직종별 보수교육 · 직원 역량강화</span></h1>
+        <p class="head-hook"><span class="hook-chip">✨ 법정의무부터 시설평가 직원교육 지표 대조까지 한 번에!</span></p>
+      </div>
+    </div>
+    <div class="head-meta">
+      <span class="head-chip">예시 데이터 = 가상 인물</span>
+      <p class="head-lead">2027년 1월 시행 법령 기준 · 이 기기 브라우저에만 저장 · 외부 전송 없음 · 브라우저 기록을 지우면 함께 사라지므로 백업 파일을 받아 두세요</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" role="tablist" aria-label="화면 전환">
+  <button type="button" role="tab" id="tab-staff" data-tab="staff" aria-selected="true" aria-controls="panel-staff">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.4-3 2.6-4.6 5.5-4.6s5.1 1.6 5.5 4.6"/><path d="M16 5.6a3 3 0 0 1 0 5.8M17.3 14.6c1.9.5 3 1.9 3.2 4.4"/></svg>
+    직원 명단
+  </button>
+  <button type="button" role="tab" id="tab-required" data-tab="required" aria-selected="false" aria-controls="panel-required" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4" width="15" height="16" rx="2.5"/><path d="M8 9.5l1.6 1.6L13 7.9M8 15h8"/></svg>
+    법정·보수 체크
+  </button>
+  <button type="button" role="tab" id="tab-edu" data-tab="edu" aria-selected="false" aria-controls="panel-edu" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 12 5l8.5 4.5L12 14 3.5 9.5Z"/><path d="M7 11.6v4.4c1.4 1.2 3.1 1.8 5 1.8s3.6-.6 5-1.8v-4.4M20.5 9.5v5"/></svg>
+    개인·직무 교육
+  </button>
+  <button type="button" role="tab" id="tab-summary" data-tab="summary" aria-selected="false" aria-controls="panel-summary" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6.5 16V9.5M11 16V5.5M15.5 16v-4.5M20 16V8"/></svg>
+    요약·평가
+  </button>
+  <button type="button" role="tab" id="tab-sources" data-tab="sources" aria-selected="false" aria-controls="panel-sources" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5Z"/></svg>
+    수강처·백업
+  </button>
+</nav>
+
+<main class="wrap">
+
+  <div class="top-notice" id="topNotice" role="note" aria-label="꼭 확인해 주세요">
+    <span class="tn-ico" aria-hidden="true">!</span>
+    <div><b>꼭 확인해 주세요</b>법령·평가지표를 참고해 만든 계산기입니다. 실제 인정 기준과 제출 기한은 소관 부처·지자체·기관 규정에 따라 달라질 수 있으니 최종 확인이 필요합니다. 예시 직원 다섯 명은 모두 가상의 인물이며 실제 기관·개인 정보가 아닙니다.</div>
+  </div>
+
+  <!-- ============ 요약·평가 ============ -->
+  <section id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" hidden>
+    <div class="panel-badge"><span class="chip-soft">교육 담당자용</span><span class="pb-note">교육 현황을 한눈에 보고, 평가지표 B8·D1 예상 등급과 제출 마감을 확인합니다.</span></div>
+
+    <div class="card hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-label">법정교육 이수율 <span class="chip-soft">필수·해당 시 항목</span></div>
+          <div class="hero-num"><strong id="kpiRate">–</strong><span>%</span></div>
+          <div class="hero-sub" id="kpiRateSub">–</div>
+        </div>
+        <div class="dday-box" id="nextDdayBox">
+          <span class="dl">가장 가까운 마감</span>
+          <strong id="nextDdayNum">–</strong>
+          <span class="dd" id="nextDdayLabel">–</span>
+        </div>
+      </div>
+      <div class="gauge" id="rateGauge"><span style="width:0%"></span></div>
+      <label class="check sm" for="chkExclude">
+        <input type="checkbox" id="chkExclude" checked>
+        <span>신규·휴직 직원은 이수율 계산에서 제외
+          <small>휴직자는 신고의무자 교육의 종사자 범위에서 제외(공식 안내) · 신규 입사자는 첫해 별도 관리</small>
+        </span>
+      </label>
+      <div class="kpi4">
+        <div class="kpi">
+          <span>직원 1인당 평균 교육시간</span>
+          <strong id="kpiHours">–</strong>
+          <small id="kpiHoursSub">–</small>
+        </div>
+        <div class="kpi">
+          <span>직원 1인당 평균 교육비</span>
+          <strong id="kpiCost">–</strong>
+          <small id="kpiCostSub">–</small>
+        </div>
+        <div class="kpi wide" id="kpiCertBox">
+          <span>수료증 미확보 알림</span>
+          <strong id="kpiCert">–</strong>
+          <small id="kpiCertSub">–</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="b8Card">
+      <div class="card-head">
+        <h2>평가지표 B8 · D1 예상 등급 <span class="muted">(참고용)</span></h2>
+        <span class="chip-soft">법정·보수 · 개인·직무 실시간 연동</span>
+        <label class="lbl" style="margin-left:auto;display:flex;align-items:center;gap:6px;margin-bottom:0">평가 실적 연도
+          <select id="evalYear" aria-label="평가 실적 연도" style="width:auto;min-height:40px;padding:6px 30px 6px 10px;font-size:13px"></select>
+        </label>
+      </div>
+      <div class="grade-row">
+        <div class="gbox" id="b81Box">
+          <h3>B8-1 교육활동비 · 직원 1인당 연간 교육비</h3>
+          <div class="gval" id="b81Value">–</div>
+          <div class="glabel" id="b81Label">–</div>
+          <span class="gbadge g06" id="b81Badge">–</span>
+          <div class="gscale" id="b81Scale"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="ggap" id="b81Gap">–</div>
+        </div>
+        <div class="gbox" id="b82Box">
+          <h3>B8-2 교육시간 · 직원 1인당 연간 내·외부 총 교육시간</h3>
+          <div class="gval" id="b82Value">–</div>
+          <div class="glabel" id="b82Label">–</div>
+          <span class="gbadge g08" id="b82Badge">–</span>
+          <div class="gscale" id="b82Scale"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="ggap" id="b82Gap">–</div>
+        </div>
+        <div class="gbox" id="d1Box">
+          <h3>D1 개인정보 교육 · 전 직원 이수·수료증</h3>
+          <div class="gval" id="d1Value">–</div>
+          <div class="glabel" id="d1Label">–</div>
+          <span class="gbadge g10" id="d1Badge">–</span>
+          <div class="ggap" id="d1Gap">–</div>
+        </div>
+      </div>
+      <p class="refnote" id="b8Break">–</p>
+      <p class="refnote">참고 기준(중앙 노인복지관 등 예시)이며 시설유형·지자체별 배점이 다를 수 있습니다. <b>B8-1</b>: 1인당 연간 20만 원 초과 탁월(1.0) / 15~20만 원 우수(0.8) / 10~15만 원 양호(0.6) / 5~10만 원 미흡(0.4) / 5만 원 이하 매우미흡(0). <b>B8-2</b>: 1인당 연간 16시간 초과 탁월(1.0) / 10~16시간 우수(0.8) / 5~10시간 양호(0.6) / 1~5시간 미흡(0.4) / 1시간 이하 매우미흡(0). 계산 인원은 퇴사일이 없는 직원(재직·휴직·신입)입니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>연간 제출 마감 D-day</h2>
+        <label class="lbl" style="margin-left:auto;display:flex;align-items:center;gap:6px;margin-bottom:0">연도
+          <select id="ddayYear" aria-label="제출 마감 연도" style="width:auto;min-height:40px;padding:6px 30px 6px 10px;font-size:13px"></select>
+        </label>
+      </div>
+      <ul class="dday-list" id="ddayList"></ul>
+      <p class="refnote">오늘 기준일: <span id="todayLabel" class="mono">–</span> · 제출 기한과 제출처는 기관 유형·지자체에 따라 다를 수 있으니 담당 부서에 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ 법정·보수 체크 ============ -->
+  <section id="panel-required" role="tabpanel" aria-labelledby="tab-required" hidden>
+    <div class="panel-badge"><span class="chip-soft">교육 담당자용</span><span class="pb-note">시설유형을 고르면 이 기관에 필요한 교육과 해당 없는 교육이 자동으로 나뉩니다.</span></div>
+
+    <div class="card">
+      <div class="card-head"><h2>시설유형·규모 설정</h2><span class="chip-soft">자동 세팅</span></div>
+      <div class="mat-ctl">
+        <label class="field"><span class="lbl">시설유형 6종</span><select id="facilityType"></select></label>
+        <label class="field"><span class="lbl">상시 근로자 수</span><div class="inputwrap"><input type="number" id="staffCount" min="1" max="2000" inputmode="numeric"><em>명</em></div></label>
+        <p class="hint" id="facilityHint">–</p>
+      </div>
+      <p class="hint">각 행 맨 왼쪽 <b>적용</b> 칸에서 <b>필수 · 해당 시 · 지침 · 권장 · 해당없음</b>을 직접 바꿀 수 있습니다. 바꾸면 <b>요약·평가</b>의 이수율·대상 건수에 바로 반영되고, 시설유형을 바꾸면 자동 세팅으로 돌아갑니다.</p>
+      <div class="badges-row" id="ruleBadges"></div>
+      <div class="badges-row" id="revBadges">
+        <span class="badge badge-violet">2026.11.27 개정 · 성희롱 예방교육 대상에 법인 대표자·상급자 명시</span>
+        <span class="badge badge-violet">2026.12.31 개정 · 노인학대 신고의무자 교육 모든 기관·시설로 확대</span>
+        <span class="badge badge-violet">2027.1.1 개정 · 어린이안전교육 응급처치 이수자 제외·결과 제출 명시</span>
+        <span class="badge badge-violet">2025.9.30 개정 · 사회복지사 보수교육 면제에 임신·출산·전공자 추가</span>
+        <span class="badge badge-warn">산업안전보건교육(정기·채용·변경) · 사회복지 서비스업(Q87) 제외(별표1 제2호 자목)</span>
+        <span class="badge badge-gray">직장 내 괴롭힘 예방교육 · 법정의무 아님(권장)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>직원 × 교육 이수 매트릭스</h2>
+        <span class="chip-soft">칸을 누르면 미이수 → 예정 → 이수완료 → 면제·제외</span>
+        <div class="lbar-actions" style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn sm" id="addCustomEduBtn">+ 기관 자체 교육 추가</button>
+          <button type="button" class="btn sm primary" id="satisfactionBtn">만족도 조사 8문항 복사</button>
+        </div>
+      </div>
+      <div class="scrollx"><table class="tbl mtbl" id="reqMatrix"></table></div>
+      <p class="hint">· 이수완료인데 수료증 확인이 안 된 칸에는 주황 점(<span class="warndot"></span>)이 붙습니다. · <b>···</b> 버튼을 누르면 이수일·시간·수료증 확인·증빙서류·메모를 적는 상세 창이 열립니다. · <b>근거</b> 버튼을 누르면 근거 법령·과태료·제출 기한을 볼 수 있습니다. · 휴직 직원의 신고의무자 교육은 종사자 범위 제외 안내에 따라 자동으로 '휴직 제외'로 표시됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 개인·직무 교육 ============ -->
+  <section id="panel-edu" role="tabpanel" aria-labelledby="tab-edu" hidden>
+    <div class="panel-badge"><span class="chip-soft">교육 담당자용</span><span class="pb-note">내·외부 직무·보수·법정·신입 교육 이력을 등록하면 요약·평가 탭의 B8 등급이 바로 다시 계산됩니다.</span></div>
+
+    <div class="card">
+      <div class="card-head"><h2>교육 이력 등록</h2><span class="chip-soft">B8-1·B8-2에 실시간 반영</span></div>
+      <form id="recForm" novalidate>
+        <div class="formgrid">
+          <label class="field"><span class="lbl">교육일</span><input type="date" id="recDate"></label>
+          <label class="field"><span class="lbl">내부/외부</span><select id="recKind"><option>내부(집합)</option><option>내부(온라인)</option><option>외부(집합)</option><option>외부(온라인·재택)</option><option>기타(직접 입력)</option></select></label>
+          <label class="field" id="recKindEtcField" hidden><span class="lbl">기타 입력</span><input type="text" id="recKindEtc" placeholder="예: 출장 연수 · 타 기관 합동교육"></label>
+          <label class="field"><span class="lbl">구분</span><select id="recCat"><option>직무</option><option>보수</option><option>법정</option><option>신입</option><option>기타(직접 입력)</option></select></label>
+          <label class="field" id="recCatEtcField" hidden><span class="lbl">구분 직접 입력</span><input type="text" id="recCatEtc" placeholder="예: 어학 · 자격증 취득"></label>
+          <label class="field"><span class="lbl">직원</span><select id="recEmp"></select></label>
+          <label class="field"><span class="lbl">부서 <small class="muted">(직원 선택 시 자동, 발령 시 수정)</small></span><input type="text" id="recDept" placeholder="예: 총무팀"></label>
+          <label class="field"><span class="lbl">문서번호</span><input type="text" id="recDocNo" placeholder="예: EDU-2027-001"></label>
+          <label class="field span2"><span class="lbl">교육명</span><input type="text" id="recTitle" placeholder="예: 사회복지사 보수교육(인권·윤리)"></label>
+          <label class="field"><span class="lbl">신청시간</span><div class="inputwrap"><input type="number" id="recApplyH" min="0" step="0.5" inputmode="decimal" placeholder="0"><em>h</em></div></label>
+          <label class="field"><span class="lbl">실제 이수시간</span><div class="inputwrap"><input type="number" id="recHours" min="0" step="0.5" inputmode="decimal" placeholder="0"><em>h</em></div></label>
+          <label class="field"><span class="lbl">예산항목</span><select id="recBudget"><option>교육비</option><option>보수교육비</option><option>법정의무교육비</option><option>기관운영비</option><option>해당 없음</option></select></label>
+          <label class="field"><span class="lbl">교육비</span><div class="inputwrap"><input type="number" id="recCost" min="0" step="100" inputmode="numeric" placeholder="0"><em>원</em></div></label>
+          <label class="field span2"><span class="lbl">법정·보수 항목 연결 (선택)</span><select id="recLink"><option value="">연결 안 함</option></select></label>
+          <label class="field span2" style="display:flex;align-items:flex-end"><span class="check sm" style="width:100%;margin-top:0"><input type="checkbox" id="recCert"><span>수료증 확인 (수료증·이수증 받음)</span></span></label>
+          <div class="field span4"><span class="lbl">증빙서류 <small class="muted">(받은 것 모두 체크)</small></span>
+            <div class="evid-group" id="recEvid">
+              <label><input type="checkbox" class="recEvidChk" value="수료증">수료증</label>
+              <label><input type="checkbox" class="recEvidChk" value="이수증">이수증</label>
+              <label><input type="checkbox" class="recEvidChk" value="영수증">영수증</label>
+              <label><input type="checkbox" class="recEvidChk" value="교육일지·서명부">교육일지·서명부</label>
+              <label><input type="checkbox" class="recEvidChk" value="기타">기타(직접 입력)</label>
+            </div>
+            <input type="text" id="recEvidEtc" placeholder="기타 증빙서류 직접 입력" style="margin-top:6px" hidden>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+          <button type="submit" class="btn primary" id="recAddBtn">이력 추가</button>
+          <span class="hint" style="margin:12px 0 0" id="recYearHint">–</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>등록된 교육 이력</h2><span class="chip-soft" id="recCountChip">0건</span>
+        <button type="button" class="btn sm" id="csvBtn" style="margin-left:auto">CSV 저장 (UTF-8 BOM)</button>
+      </div>
+      <div class="scrollx"><table class="tbl stbl" id="recTable"></table></div>
+      <p class="hint">CSV는 엑셀에서 한글 깨짐이 없도록 UTF-8 BOM을 붙여 저장합니다. 내려받기는 이 화면 안에서만 이뤄지며 외부로 전송되지 않습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>직원별 총계 요약</h2><span class="chip-soft">자동 합계 · 오류 없는 누적</span></div>
+      <div class="scrollx"><table class="tbl stbl" id="empTotals"></table></div>
+      <p class="hint">각 직원의 전체 교육 이력을 더한 누적 값입니다. 보수교육 여부는 직종(사회복지사 연 8시간, 요양보호사 2년 8시간)에 맞춰 표시합니다.</p>
+    </div>
+
+    <div class="card" id="budgetCard">
+      <div class="card-head"><h2>연간 교육비 예산 · 집행액 · 잔액</h2><span class="chip-soft">평가 실적 연도 자동 연동</span></div>
+      <div class="budget-grid">
+        <div class="field">
+          <label class="lbl" for="budgetTotal">연간 교육비 총 예산</label>
+          <div class="inputwrap"><input type="text" id="budgetTotal" inputmode="numeric" autocomplete="off" placeholder="예: 1,000,000" aria-describedby="budgetTotalHint"><em>원</em></div>
+          <span class="hint budget-total-hint"><span id="budgetTotalHint">–</span><button type="button" class="budget-year-link" id="budgetYearLink">연도 변경: 요약·평가 탭</button></span>
+        </div>
+        <div class="kpi" id="budgetSpentBox">
+          <span>현 집행액 <span class="muted" id="budgetSpentYear">–</span></span>
+          <strong id="budgetSpent">–</strong>
+          <small>3탭 개인·직무 교육 이력의 교육비 합계</small>
+        </div>
+        <div class="kpi" id="budgetLeftBox">
+          <span>남은 잔액 <span class="badge badge-danger" id="budgetOverBadge" hidden>예산 초과!</span></span>
+          <strong id="budgetLeft">–</strong>
+          <small id="budgetLeftSub">–</small>
+        </div>
+      </div>
+      <div class="budget-rate">
+        <div class="budget-rate-head"><span>집행률</span><strong id="budgetRate">–</strong></div>
+        <div class="gauge" id="budgetGauge"><span style="width:0%"></span></div>
+      </div>
+      <p class="hint">* 예산은 이 브라우저에만 저장됩니다. 현 집행액은 [요약·평가] 탭의 실적 연도 기준 자동 합계입니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 직원 명단 ============ -->
+  <section id="panel-staff" role="tabpanel" aria-labelledby="tab-staff">
+    <div class="panel-badge"><span class="chip-soft">교육 담당자용</span><span class="pb-note">직원 명단은 매트릭스·이력·B8 계산의 기준이 됩니다.</span></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>직원 명단</h2><span class="chip-soft" id="staffCountChip">–</span>
+        <div class="lbar-actions" style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn sm primary" id="addStaffBtn">+ 직원 추가</button>
+          <button type="button" class="btn sm" id="pasteBtn">엑셀 명단 복붙 등록</button>
+          <button type="button" class="btn sm danger" id="resetExampleBtn">예시 비우고 새로 시작</button>
+        </div>
+      </div>
+      <div class="scrollx"><table class="tbl stbl" id="staffTable"></table></div>
+      <p class="hint">직종에 따라 받아야 할 보수교육이 자동으로 표시됩니다. 예시 직원 다섯 명(김튼튼·박정시·이퇴근·최복지·정노트)은 모두 가상의 인물이며 기관명은 ○○○복지관입니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 수강처·백업 ============ -->
+  <section id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+    <div class="panel-badge"><span class="chip-soft">무료 공공 수강처와 유료 직종별 보수교육센터를 나눠 안내합니다</span></div>
+
+    <div class="card">
+      <div class="card-head"><h2>무료 공공 온라인 수강처</h2><span class="chip-soft">무료 · 공공 포털</span></div>
+      <div class="scrollx">
+        <table class="tbl stbl" id="freeTable">
+          <thead><tr><th>수강처(운영기관)</th><th>구분</th><th>수료증</th><th>지역 제한</th><th>주요 무료 과정</th><th>공식 주소 · 확인 메모</th></tr></thead>
+          <tbody>
+            <tr data-kind="free">
+              <td><span class="src-title">서울시평생학습포털 SLL</span><span class="src-sub">서울특별시</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>직장 내 성희롱 · 장애인 인식개선(직장 내·사회적) · 장애인학대 신고의무자 · 개인정보보호 · 퇴직연금 · 아동학대 신고의무자 · 노인학대 신고의무자 · 자살예방</td>
+              <td class="src-link-cell"><a href="https://sll.seoul.go.kr" target="_blank" rel="noopener noreferrer">sll.seoul.go.kr</a><span class="src-sub">서울시 외 지역도 회원가입·수강 가능(FAQ) · 아동·노인학대 일부 과정 신청기간 ~2027.12.31.</span></td>
+            </tr>
+            <tr data-kind="free">
+              <td><span class="src-title">경기도평생학습포털 지식 GSEEK</span><span class="src-sub">경기도 · 31개 시군</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>노인학대 신고의무자(전국민·시설종사자·의료인) · 장애인학대 신고의무자 · 아동학대 신고의무자 · 긴급복지 신고의무 · 자살예방</td>
+              <td class="src-link-cell"><a href="https://www.gseek.kr" target="_blank" rel="noopener noreferrer">www.gseek.kr</a><span class="src-sub">온라인 학습은 누구나 무료(수료증은 통합회원 로그인) · 과정명을 포털에서 검색해 수강</span></td>
+            </tr>
+            <tr data-kind="free">
+              <td><span class="src-title">KOHI 의무교육</span><span class="src-sub">한국보건복지인재원</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>노인인권 법정의무교육 「노인인권, 마음의 온도를 더하다」(4시간) · 노인학대 신고의무자교육(1시간) · 긴급복지지원 신고의무 교육</td>
+              <td class="src-link-cell"><a href="https://edu.kohi.or.kr/in/index.do" target="_blank" rel="noopener noreferrer">edu.kohi.or.kr/in/index.do</a><span class="src-sub">2026년 과정은 2026.12.11. 종료 · 2027년 과정은 공지 후 신청</span></td>
+            </tr>
+            <tr data-kind="free">
+              <td><span class="src-title">개인정보배움터</span><span class="src-sub">개인정보보호위원회 · KISA</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>개인정보 처리 시 보호조치 · 개인정보의 안전성 확보조치 · 정보주체 권리보호 (수료증 PDF)</td>
+              <td class="src-link-cell"><a href="https://edu.privacy.go.kr" target="_blank" rel="noopener noreferrer">edu.privacy.go.kr</a><span class="src-sub">회원가입 필요(비회원은 열람만) · 기관 단체 교육 개설 가능 · 2027년 과정 개편 후 신청</span></td>
+            </tr>
+            <tr data-kind="free">
+              <td><span class="src-title">사회적 장애인식개선교육 이러닝센터</span><span class="src-sub">한국장애인개발원</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>표준과정(성인: 인식의 새로고침 플러스(+) 등) · 심화과정</td>
+              <td class="src-link-cell"><a href="https://www.able-edu.or.kr/elearning/" target="_blank" rel="noopener noreferrer">www.able-edu.or.kr/elearning/</a><span class="src-sub">※ 장애인복지법 §25 공공부문 대상 — 직장 내 장애인 인식개선교육(장애인고용법 §5조의2)과 구분</span></td>
+            </tr>
+            <tr data-kind="free">
+              <td><span class="src-title">직장 내 장애인 인식개선 교육포털</span><span class="src-sub">한국장애인고용공단</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>직장 내 장애인 인식개선교육(연 1회 1시간 이상) 안내 · 5대 법정의무교육 안내</td>
+              <td class="src-link-cell"><a href="https://edu.kead.or.kr/aisd/html/Aisfiveinfo.html" target="_blank" rel="noopener noreferrer">edu.kead.or.kr/aisd/html/Aisfiveinfo.html</a><span class="src-sub">안내 페이지 접속 확인 · 포털 회원가입 방법은 사이트에서 확인</span></td>
+            </tr>
+            <tr data-kind="free">
+              <td><span class="src-title">어린이이용시설 종사자 안전교육 e-러닝</span><span class="src-sub">한국영유아보육·교육진흥원 · 중앙육아종합지원센터</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>2027년 어린이이용시설 종사자 안전교육 이론과정(신청 2027.1.1.~12.31.)</td>
+              <td class="src-link-cell"><a href="https://lms.educare.or.kr" target="_blank" rel="noopener noreferrer">lms.educare.or.kr</a><span class="src-sub">응급처치 실습 2시간은 별도 대면 실습 필요</span></td>
+            </tr>
+            <tr data-kind="free">
+              <td><span class="src-title">중앙노인보호전문기관</span><span class="src-sub">자체교육 자료</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad nocert">수료증 미발급 · 서명부 대체</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>노인학대 예방·신고의무 자체교육 자료(PPT·동영상) · 전국 노인보호전문기관 인권교육 일정</td>
+              <td class="src-link-cell"><a href="https://www.noinboho1389.or.kr/" target="_blank" rel="noopener noreferrer">www.noinboho1389.or.kr</a><span class="src-sub">수료증이 필요하면 SLL·GSEEK·KOHI에서 수강 · 자체교육은 서명부·교육일지로 증빙</span></td>
+            </tr>
+            <tr data-kind="free">
+              <td><span class="src-title">노인인권 집합교육 신청 플랫폼</span><span class="src-sub">중앙노인보호전문기관</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region limited">시군구 단위 집합교육</span></td>
+              <td>노인복지시설·재가장기요양기관 종사자 노인인권교육(연간 4시간) 신청·이수증 발급</td>
+              <td class="src-link-cell"><a href="https://noinedu.or.kr/g5/" target="_blank" rel="noopener noreferrer">noinedu.or.kr/g5/</a><span class="src-sub">근무 시설이 속한 시군구로 신청</span></td>
+            </tr>
+            <tr data-kind="free">
+              <td><span class="src-title">중앙장애인권익옹호기관 신고의무자 교육 안내</span><span class="src-sub">자체교육 자료</span></td>
+              <td><span class="src-bad free">무료</span></td>
+              <td><span class="src-bad nocert">수료증 미발급 · 서명부 대체</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>장애인학대 신고의무자 교육 안내 · 자체교육 자료(PPT·동영상)</td>
+              <td class="src-link-cell"><a href="https://www.naapd.or.kr/data/edu" target="_blank" rel="noopener noreferrer">www.naapd.or.kr/data/edu</a><span class="src-sub">수료증은 온라인 수강처(SLL·GSEEK)에서 · 자체교육은 서명부로 증빙</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">2027-01-01 직접 접속으로 확인된 공식 주소만 실었습니다. 과정 구성과 신청 기간은 연도마다 바뀌니 포털에서 과정명을 검색해 주세요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>유료 직종별 보수교육센터</h2><span class="chip-soft">유료 · 직종별 보수교육</span></div>
+      <div class="scrollx">
+        <table class="tbl stbl" id="paidTable">
+          <thead><tr><th>교육기관(대상)</th><th>구분</th><th>수료증</th><th>지역 제한</th><th>과정 · 비용</th><th>공식 주소 · 확인 메모</th></tr></thead>
+          <tbody>
+            <tr data-kind="paid">
+              <td><span class="src-title">한국사회복지사협회 보수교육센터</span><span class="src-sub">사회복지사 (등급별 연 8평점 이상)</span></td>
+              <td><span class="src-bad paid">유료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">전국(시·도협회별 과정)</span></td>
+              <td>1평점당 7,000원 이하(시·도협회별 정액 운영) · 인권 1평점 + 선택필수 1평점 포함 · 면제·이의신청 메뉴 있음</td>
+              <td class="src-link-cell"><a href="https://www.welfare.net/edu/" target="_blank" rel="noopener noreferrer">www.welfare.net/edu/</a><span class="src-sub">개인 아이디 로그인 · 소속기관 대상자 등록 필요 · 미이수 과태료 20만 원 · 2027년 운영 안내는 공지 확인 필요</span></td>
+            </tr>
+            <tr data-kind="paid">
+              <td><span class="src-title">보건복지배움인</span><span class="src-sub">한국보건복지인재원 통합 포털 (직무·집합·이러닝)</span></td>
+              <td><span class="src-bad paid">유료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>직무·집합·이러닝 과정 일부 유료 · 법정의무교육은 KOHI 의무교육(/in)에서 신청해야 인정</td>
+              <td class="src-link-cell"><a href="https://edu.kohi.or.kr/index.do" target="_blank" rel="noopener noreferrer">edu.kohi.or.kr/index.do</a><span class="src-sub">과정별 수강료 상이</span></td>
+            </tr>
+            <tr data-kind="paid">
+              <td><span class="src-title">요양보호사 보수교육</span><span class="src-sub">한국보건복지인재원 · 장기요양요원지원센터 · 요양보호사교육기관</span></td>
+              <td><span class="src-bad paid">유료</span></td>
+              <td><span class="src-bad cert">수료증 발급 O</span></td>
+              <td><span class="region">지역 제한 없음</span></td>
+              <td>매 2년 8시간 이상 · 대면 36,000원 / 온라인 4시간 + 대면 4시간 30,000원</td>
+              <td class="src-link-cell"><a href="https://edu.kohi.or.kr/index.do" target="_blank" rel="noopener noreferrer">edu.kohi.or.kr/index.do</a><span class="src-sub">장기요양기관 소속 요양보호사 대상 · 2027년 운영지침 확인 필요</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>제출·안내 사이트</h2><span class="chip-soft">수강 사이트가 아닙니다</span></div>
+      <div class="infobox" id="submitSites">
+        <ul>
+          <li><b>아동학대예방교육 실적관리 시스템</b> (아동권리보장원) — 기관 실적 제출·관리 · <a href="https://iedu.ncrc.or.kr/contents.do?menuPos=1" target="_blank" rel="noopener noreferrer">iedu.ncrc.or.kr/contents.do?menuPos=1</a></li>
+          <li><b>자살예방교육 포털</b> (한국생명존중희망재단) — 의무대상 안내, 접속 확인 시 등록된 온라인 교육 없음 → 수강은 SLL·GSEEK 이용 · <a href="https://edu.kfsp.or.kr" target="_blank" rel="noopener noreferrer">edu.kfsp.or.kr</a></li>
+          <li><b>국가인권위원회 인권교육센터 의무교육 안내</b> — 의무 인권교육 종류와 교육기관 연결 · <a href="https://edu.humanrights.go.kr/academy/intro/agree6_sub.do" target="_blank" rel="noopener noreferrer">edu.humanrights.go.kr/academy/intro/agree6_sub.do</a></li>
+          <li><b>한국여성인권진흥원 인신매매 신고의무자 교육 안내</b> — 근거·대상·내용·활용 콘텐츠 · <a href="https://www.stop.or.kr/home/kor/M206252664/contents.do" target="_blank" rel="noopener noreferrer">www.stop.or.kr/home/kor/M206252664/contents.do</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>백업과 저장</h2><span class="chip-soft">이 기기 브라우저에만 저장</span></div>
+      <p class="hint" style="margin-top:0">입력한 직원 명단·이수 매트릭스·교육 이력은 이 브라우저(localStorage)에만 저장되며 어디에도 전송되지 않습니다. 브라우저 기록을 지우거나 다른 기기로 옮길 때는 JSON 백업 파일을 받아 두세요.</p>
+      <div class="btnrow">
+        <button type="button" class="btn primary" id="backupBtn">JSON 백업 저장</button>
+        <label class="btn filebtn">JSON 불러오기<input type="file" id="restoreInput" accept="application/json,.json"></label>
+        <button type="button" class="btn danger" id="resetAllBtn">예시 초기화</button>
+      </div>
+      <div class="privacy-note">모든 계산과 파일 만들기는 이 화면 안에서만 이뤄지며 외부로 전송되지 않습니다. 백업 파일에는 직원 이름과 교육 이력이 들어 있으니 안전하게 보관해 주세요.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="tt-foot">
+  <div class="ttf-in">
+    <div class="ttf-grid">
+      <div class="ttf-left">
+        <div class="ttf-brand">
+          <img class="ttf-logo" src="./logo-mark.png" alt="" width="33" height="28">
+          <span>정시퇴근노트 | 튼튼샘</span>
+        </div>
+        <p class="ttf-line">사회복지 현장 20년 · 우리 기관 업무를 아는 자동화 파트너</p>
+        <div class="ttf-links">
+          <a class="ttf-link" data-link="instagram" href="https://www.instagram.com/tuntun.note/" target="_blank" rel="noopener noreferrer"><span class="ttf-name">인스타그램</span><span class="ttf-id">@tuntun.note</span></a>
+          <button type="button" class="ttf-link" data-copy-mail="tuntunhan84@gmail.com" aria-label="메일 — 이메일 주소(tuntunhan84@gmail.com) 복사"><span class="ttf-name">메일</span><span class="ttf-id">tuntunhan84@gmail.com</span></button>
+          <a class="ttf-link" data-link="blog" href="https://blog.naver.com/tuntun-note" target="_blank" rel="noopener noreferrer"><span class="ttf-name">네이버 블로그</span><span class="ttf-id">blog.naver.com/tuntun-note</span></a>
+        </div>
+        <p class="ttf-src">주요 법령 출처 ·
+      <a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20261127&amp;lsiSeq=286255" target="_blank" rel="noopener noreferrer">남녀고용평등법</a><span class="sep">·</span><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1016135115" target="_blank" rel="noopener noreferrer">장애인고용법 §5조의2</a><span class="sep">·</span><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260911&amp;lsiSeq=283839" target="_blank" rel="noopener noreferrer">개인정보보호법</a><span class="sep">·</span><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030904625" target="_blank" rel="noopener noreferrer">노인복지법 §39조의6</a><span class="sep">·</span><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20260804&amp;lsiSeq=288363" target="_blank" rel="noopener noreferrer">아동복지법 시행령 §26</a><span class="sep">·</span><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033155035" target="_blank" rel="noopener noreferrer">장애인복지법 §59조의4</a><span class="sep">·</span><a href="https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1024487573" target="_blank" rel="noopener noreferrer">자살예방법 §17</a><span class="sep">·</span><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=161781" target="_blank" rel="noopener noreferrer">어린이안전법 시행령 §9</a><span class="sep">·</span><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=113298" target="_blank" rel="noopener noreferrer">사회복지사업법 시행규칙 §5</a></p>
+        <p class="ttf-copy">사회복지 직원 교육 대시보드 · 정시퇴근노트 업무도구 05</p>
+      </div>
+      <aside class="ttf-card" aria-label="사용법 문의 · 오류 제보">
+        <p class="ttf-card-title">사용법 문의 · 오류 제보</p>
+        <p class="ttf-card-desc">사용 중 불편한 점이나 개선 의견은 편하게 남겨 주세요.</p>
+        <a class="ttf-card-btn" href="https://blog.naver.com/tuntun-note" target="_blank" rel="noopener noreferrer">블로그 댓글로 남겨주세요 →</a>
+      </aside>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-back" id="modalBack"></div>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button type="button" class="x" id="modalX" aria-label="닫기">×</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     기본 상수·도우미
+     ============================================================ */
+  var LS_KEY = 'tuntun.edu2027.v1';
+  var fmt = new Intl.NumberFormat('ko-KR');
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function numOrNull(v) { if (v === '' || v == null) return null; var n = Number(v); return isFinite(n) ? n : null; }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function isoOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function fmtH(n) { n = Math.round(num(n) * 10) / 10; return (Number.isInteger(n) ? String(n) : n.toFixed(1)) + 'h'; }
+  function fmtWon(n) { return fmt.format(Math.round(num(n))) + '원'; }
+
+  var TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+  var TODAY_ISO = isoOf(TODAY);
+
+  var FACILITIES = ['종합사회복지관', '노인복지관', '양로·요양·재가', '장애인복지관', '장애인거주시설', '아동복지시설'];
+  var JOBS = ['사회복지사', '요양보호사', '간호(조무)사', '영양사', '조리사', '물리·작업치료사', '운전·관리', '일반행정'];
+  var STATUSES = ['재직', '휴직', '신입'];
+  var SIGNO = ['elder', 'child', 'disababuse', 'emergency', 'traffic'];
+  var KINDS = ['내부(집합)', '내부(온라인)', '외부(집합)', '외부(온라인·재택)', '기타(직접 입력)'];
+  var OTHER_KIND = '기타(직접 입력)';
+  var OTHER_CAT = '기타(직접 입력)';
+  var EVIDS = ['수료증', '이수증', '영수증', '교육일지·서명부', '기타'];
+  var APPLY_LEVELS = ['필수', '해당시', '지침', '권장', '해당없음'];
+  var APPLY_LABELS = { '필수': '필수', '해당시': '해당 시', '지침': '지침', '권장': '권장', '해당없음': '해당없음' };
+
+  /* ============================================================
+     교육 항목 (2027-01-01 시행 법령 기준 · research/edu-ledger-2027/report.md)
+     ============================================================ */
+  var ITEMS = [
+    { key: 'harass', name: '직장 내 성희롱 예방교육', tag: '공통 4대 · 연 1회 이상', hours: 1, legal: true,
+      law: '남녀고용평등법 §13, 시행령 §3 (시행 2026.11.27, 법률 제21700호)',
+      fine: '미실시·게시 위반 500만원 이하(성희롱 시 1천만원 이하)',
+      due: '매년 1회 이상(연내 이수, 법정 마감일 없음) · 교육 내용 상시 게시 의무 별도(§13③)',
+      note: '시간 기준은 법정에 없음(운영 기준 1시간). 상시 10명 미만 또는 교육대상자 모두가 한 성인 사업은 교육자료 게시·배포로 갈음 가능(시행령 §3④). 자료 배포만으로는 원칙적으로 불인정.',
+      badge: '2026.11.27 개정 · 대상에 법인 대표자·상급자 명시' },
+    { key: 'disab', name: '직장 내 장애인 인식개선교육', tag: '공통 4대 · 연 1회 1시간', hours: 1, legal: true,
+      law: '장애인고용법 §5조의2, 시행령 §5조의2 (시행령 2027.1.1 시행)',
+      fine: '미실시·자료 미보관 300만원 이하',
+      due: '매년 1회 1시간 이상(연내 이수) · 실시 자료 3년 보관',
+      note: '상시 50명 이상 사업주는 실시 결과 제출 명령 대상. 상시 50명 미만(법 §28 장애인 고용의무가 없는 사업주)은 고용노동부 보급 교육자료 배포·게시·이메일로 실시 가능(§5조의2⑥).',
+      badge: '상시 50명 이상 · 결과 제출 명령 대상 + 3년 보관' },
+    { key: 'privacy', name: '개인정보보호 교육', tag: '공통 4대 · 정기적', hours: 1, legal: true,
+      law: '개인정보보호법 §28② (시행 2026.9.11), 개인정보의 안전성 확보조치 기준 §4②',
+      fine: '교육 미실시 자체의 과태료 없음(안전조치 위반 시 제재)',
+      due: '정기적으로 필요한 교육(횟수·시간 기준 없음, 연 1회 이상 운영 권장)',
+      note: '개인정보취급자(임직원·파견·시간제 등) 모두 대상. 평가 D1 지표와 연결되어 이수+수료증을 함께 확인합니다.' },
+    { key: 'pension', name: '퇴직연금 가입자 교육', tag: '해당 시 · DB·DC 설정 기관', hours: 1, legal: true,
+      law: '근로자퇴직급여 보장법 §32② (시행 2026.7.1 개정), 시행령 §32·별표3',
+      fine: '미실시 1천만원 이하',
+      due: '매년 1회 이상(법정 마감일 없음)',
+      note: 'DB·DC 퇴직연금을 설정한 기관만 해당. 퇴직금제도만 운영하면 해당 없음(면제·제외로 표시). 퇴직연금사업자·전문기관에 위탁 가능. IRP는 퇴직연금사업자가 교육 의무.' },
+    { key: 'safety', name: '산업안전보건교육(정기·채용·변경)', tag: '해당없음 · 별표1 제2호 자목', hours: 0, legal: false,
+      law: '산업안전보건법 §29·§30, 시행령 별표1 제2호 자목',
+      fine: '특별교육 미실시 3천만원 이하(일반 사업장 기준 · 정기·채용·변경 500만원 이하)',
+      due: '해당 없음',
+      note: '한국표준산업분류 Q87 사회복지 서비스업은 정기·채용 시·작업내용 변경 시 교육이 제외됩니다. 유해·위험작업 특별교육(§29③)만 해당 작업이 있으면 실시. 외국인근로자 기초안전보건교육(2027.1.8. 시행)은 별도 확인 필요.',
+      badge: '제외 · 별표1 제2호 자목(사회복지 서비스업)' },
+    { key: 'bully', name: '(참고) 직장 내 괴롭힘 예방교육', tag: '법정의무 아님 · 권장', hours: 0.5, legal: false,
+      law: '근로기준법 §76조의2·§76조의3, §93⑪ (교육 의무 조항 없음)',
+      fine: '없음',
+      due: '권장(고용노동부 회시 근로기준정책과-61, 2020.1.3.: 교육 의무 없음)',
+      note: '취업규칙 필수 기재 사항일 뿐 교육 의무 조항은 없습니다. 5인 미만 사업장은 괴롭힘 금지·조치 조항도 미적용. 2026.7. 개정 예방·대응 매뉴얼은 예방교육을 권고. 사건 발생 시 사업주 조치 적정성의 판단 자료가 됩니다.',
+      badge: '법정의무 아님 · 권장' },
+    { key: 'elder', name: '노인학대 신고의무자 교육', tag: '신고의무 · 연 1시간 이상', hours: 1, legal: true,
+      law: '노인복지법 §39조의6⑤, 시행규칙 §29조의16 (시행 2026.12.31)',
+      fine: '없음(신고 미이행 500만원 이하)',
+      due: '연 1회(운영 기준 — 법령에 "매년" 문구 없음) · 결과를 관계 중앙행정기관의 장에게 제출',
+      note: '2026.12.31.부터 신고의무자가 소속된 모든 기관·시설의 장이 실시·제출(제출처: 관계 중앙행정기관의 장). 시행규칙 §29조의16은 내용 3개·1시간 이상·집합 또는 인터넷 강의만 규정하며, 정부·지자체는 매년 실시 기준으로 운영. 휴직자는 종사자 범위에서 제외(공식 안내).',
+      badge: '2026.12.31 개정 · 모든 기관·시설로 확대' },
+    { key: 'child', name: '아동학대 신고의무자 교육', tag: '신고의무 · 매년 1시간', hours: 1, legal: true,
+      law: '아동복지법 §26③, 시행령 §26③ (시행령 2027.1.1)',
+      fine: '300만원 이하(1차 150만·2차 300만원)',
+      due: '매년 1시간 이상 · 결과 제출(iedu.ncrc.or.kr)',
+      note: '사회복지시설의 장과 종사자가 신고의무자 27개 직군에 포함. 휴직자 제외·정직원·계약직·시간제 포함(지자체 안내 기준). 공공부문 아동학대 예방교육(§26조의2)은 별개로 연 1시간 이상.' },
+    { key: 'disababuse', name: '장애인학대 신고의무자 교육', tag: '신고의무 · 매년 1시간', hours: 1, legal: true,
+      law: '장애인복지법 §59조의4⑦, 시행령 §36조의6③',
+      fine: '없음(신고 미이행 300만원 이하)',
+      due: '매년 1시간 이상 · 전년도 실적을 당해 연도 2월 말까지 제출',
+      note: '아동학대·노인학대 신고의무 교육과 함께 실시할 수 있습니다(시행령 §36조의6③ 후단). 대상에 사회복지시설에서 복무하는 사회복무요원 포함. 자체교육 자료(PPT·동영상)는 수료증 미발급 → 서명부로 증빙.' },
+    { key: 'emergency', name: '긴급복지 신고의무자 교육', tag: '신고의무 · 매년 1시간', hours: 1, legal: true,
+      law: '긴급복지지원법 §7⑤·⑥, 시행규칙 §2조의3③',
+      fine: '없음(확인된 과태료 조항 없음)',
+      due: '매년 1시간 이상 · 결과를 관계 중앙행정기관의 장에게 제출',
+      note: '사회복지사업법에 따른 사회복지시설 종사자가 대상. 집합·인터넷 강의 모두 가능.' },
+    { key: 'suicide', name: '자살예방 교육', tag: '2024.7.12 시행 · 연 1회 이상', hours: 1, legal: true,
+      law: '자살예방법 §17①, 시행령 §10조의2 (시행령 2026.11.12 시행)',
+      fine: '없음(교육 미실시 과태료 없음)',
+      due: '연 1회 이상 · 결과를 다음 연도 1월 31일까지 제출',
+      note: '사회복지사업법상 사회복지시설·노인복지시설 모두 대상. 최소 시간 규정은 없음. "5대 법정의무교육"에 잘 들어가지 않아 놓치기 쉬운 항목.',
+      badge: '2024.7.12 시행 · 과태료 없음' },
+    { key: 'elderRight', name: '노인복지시설 인권교육', tag: '연 4시간 이상', hours: 4, legal: true,
+      law: '노인복지법 §6조의3, 시행령 §11조의2, 시행규칙 §1조의3',
+      fine: '과태료 조항 확인 안 됨',
+      due: '매년 4시간 이상(대면 또는 인터넷)',
+      note: '노인복지관·양로·요양·재가시설 등 경로당·노인교실을 제외한 모든 노인복지시설의 설치·운영자와 전 직원.' },
+    { key: 'ltcRight', name: '장기요양기관 인권교육', tag: '연 4시간 이상', hours: 4, legal: true,
+      law: '노인장기요양보험법 §35조의3, 시행령 §14조의3, 시행규칙 §27조의2',
+      fine: '과태료 조항 확인 안 됨',
+      due: '매년 4시간 이상',
+      note: '재가·시설급여 장기요양기관의 장과 전 직원. 지정받은 연도에 노인복지법 인권교육을 받으면 해당 연도 인권교육을 받은 것으로 봅니다.' },
+    { key: 'welfareRight', name: '사회복지시설 종사자 인권교육', tag: '지침·평가 기준 · 시설별 상이', hours: 2, legal: false,
+      law: '사회복지사업법 §4⑥ · 시설 유형별 사업안내·평가 지표',
+      fine: '없음',
+      due: '시설 유형별 지침·평가 기준',
+      note: '단일 법정 조항 없음. 장애인거주시설은 연 2회 8시간 이상(지침), 장애인복지관은 연 1회 4시간 이상(서울형 지표) 등 시설별로 다릅니다.',
+      tag2: '장애인거주시설 2회 8h 지침' },
+    { key: 'childSafety', name: '어린이안전교육(응급처치 실습 포함)', tag: '어린이이용시설 · 연 4시간', hours: 4, legal: true,
+      law: '어린이안전관리법 §16, 시행령 §9 (시행 2027.1.1)',
+      fine: '과태료 조항 확인 안 됨',
+      due: '매년 4시간 이상(응급처치 실습 2시간 포함) · 신규는 3개월 내',
+      note: '어린이와 대면하는 업무 종사자·안전관리담당자가 대상(전 직원 아님). 온라인 이론 + 대면 응급처치 실습 2시간 구조로, 온라인 수강만으로 끝나지 않습니다. 2027.1.1.부터 응급처치 교육 이수자는 해당 연도 대상에서 제외 가능(§9⑤), 기관은 연간 결과 제출(§9⑥).',
+      badge: '2027.1.1 개정 · 응급처치 이수자 제외·결과 제출 명시' },
+    { key: 'fire', name: '소방훈련·소방안전교육', tag: '해당 시 · 연 1회 이상', hours: 1, legal: true,
+      law: '화재예방법 §37①, 시행령 §38·§39, 시행규칙 §36',
+      fine: '확인 필요',
+      due: '연 1회 이상 · 기록부 2년 보관(특급·1급은 30일 내 제출)',
+      note: '소방안전관리대상물의 관계인이 그 장소에 근무·거주하는 사람에게 실시. 대상 여부는 시설 규모·연면적·수용인원에 따라 확인.' },
+    { key: 'food', name: '집단급식소 위생교육(조리사·영양사 6h / 운영자 3h)', tag: '해당 시 · 대상 직종만', hours: 6, legal: true,
+      law: '식품위생법 §56① 단서 · §41①, 시행규칙 §84③ · §52①3',
+      fine: '확인 필요',
+      due: '매년(조리사·영양사 6시간 / 설치·운영자 3시간)',
+      note: '집단급식소에 종사하는 조리사·영양사가 대상. 식약처 지정 교육기관에서 실시.',
+      jobs: ['영양사', '조리사'] },
+    { key: 'wwEdu', name: '사회복지사 보수교육', tag: '직종별 · 연 8시간(8평점)', hours: 8, legal: true,
+      law: '사회복지사업법 §13② 단서, 시행규칙 §5 (시행 2027.1.1)',
+      fine: '20만원(시행령 별표5 · 법 §58② 상한 300만원 이하)',
+      due: '매년 8시간(8평점) 이상 · 인권 1평점 + 선택필수 1평점 포함(협회 2026 운영 기준)',
+      note: '사회복지법인·사회복지시설에 종사하는 사회복지사만 대상(협회 기준 주 5일 40시간 이상, 단시간근로자 제외). 면제: 해당 연도 6개월 이상 휴직·임신·출산·사회복지학 전공자 등(면제신청서 제출). 2027년 운영 안내는 협회 공지 확인 필요.',
+      badge: '2025.9.30 개정 · 면제 사유에 임신·출산·전공자 추가', jobs: ['사회복지사'] },
+    { key: 'careEdu', name: '요양보호사 보수교육', tag: '직종별 · 2년 8시간', hours: 8, legal: true,
+      law: '노인장기요양보험법 §23②, 시행규칙 §11조의3·§11조의4',
+      fine: '기관 과태료 아님(본인 의무)',
+      due: '매 2년마다 8시간 이상',
+      note: '장기요양기관에 소속된 요양보호사가 대상. 온라인 4시간 + 대면 4시간 가능. 대면 36,000원 / 온라인+대면 30,000원. 출생연도 홀짝년 적용(운영지침).',
+      jobs: ['요양보호사'] },
+    { key: 'traffic', name: '인신매매 신고의무자 교육', tag: '신고의무 · 매년 1시간', hours: 1, legal: true,
+      law: '인신매매등방지 및 피해자보호 등에 관한 법률 §11①, 시행령 §5③',
+      fine: '없음',
+      due: '매년 1시간 이상 · 결과를 다음 연도 1월 31일까지 제출',
+      note: '아동복지시설·장애인복지시설·양로·노인요양시설 등 해당 시설 종사자. 경비·청소·조리원 등 직접 관련 없는 직무는 제외 가능.' },
+    { key: 'newbie', name: '신입직원 교육(입사 3개월 내)', tag: '기관 자체 · 신입만', hours: 2, legal: false,
+      law: '기관 자체 운영(인권·성희롱 예방·개인정보·안전 안내)',
+      fine: '없음', due: '입사 후 3개월 이내',
+      note: '신입직원에게 기관 규정·인권·개인정보·안전을 안내하는 기관 자체 교육입니다. 상태가 "신입"인 직원에게만 자동 적용됩니다.' }
+  ];
+
+  var APPLY = {
+    harass: { all: '필수' }, disab: { all: '필수' }, privacy: { all: '필수' }, pension: { all: '해당시' },
+    safety: { all: '해당없음' }, bully: { all: '권장' },
+    elder: { all: '필수' }, child: { all: '필수' }, disababuse: { all: '필수' }, emergency: { all: '필수' }, suicide: { all: '필수' },
+    elderRight: { '노인복지관': '필수', '양로·요양·재가': '필수', 'default': '해당없음' },
+    ltcRight: { '양로·요양·재가': '해당시', 'default': '해당없음' },
+    welfareRight: { all: '지침' },
+    childSafety: { '종합사회복지관': '해당시', '장애인복지관': '해당시', '장애인거주시설': '해당시', '아동복지시설': '해당시', 'default': '해당없음' },
+    fire: { all: '해당시' }, food: { all: '해당시' },
+    wwEdu: { all: '필수' },
+    careEdu: { '양로·요양·재가': '필수', 'default': '해당없음' },
+    traffic: { '양로·요양·재가': '해당시', '장애인복지관': '해당시', '장애인거주시설': '해당시', '아동복지시설': '필수', 'default': '해당없음' },
+    newbie: { all: '필수' }
+  };
+
+  function baseApplies(key, facility) {
+    var m = APPLY[key];
+    if (!m) return '해당없음';
+    return m.all || m[facility] || m['default'] || '해당없음';
+  }
+
+  /* ============================================================
+     상태
+     ============================================================ */
+  var S = null;
+
+  function seedState() {
+    var emps = [
+      { id: 'e1', dept: '총무팀', role: '과장', name: '김튼튼', job: '사회복지사', hireDate: '2015-03-02', leaveDate: '', status: '재직' },
+      { id: 'e2', dept: '복지1팀', role: '대리', name: '박정시', job: '사회복지사', hireDate: '2020-04-06', leaveDate: '', status: '재직' },
+      { id: 'e3', dept: '노인돌봄팀', role: '요양보호사', name: '이퇴근', job: '요양보호사', hireDate: '2021-06-14', leaveDate: '', status: '재직' },
+      { id: 'e4', dept: '급식지원', role: '영양사', name: '최복지', job: '영양사', hireDate: '2026-12-01', leaveDate: '', status: '신입' },
+      { id: 'e5', dept: '복지2팀', role: '팀장', name: '정노트', job: '사회복지사', hireDate: '2018-09-03', leaveDate: '', status: '휴직' }
+    ];
+    var M = {};
+    function mc(emp, key, state, date, hours, cert, memo) {
+      if (!M[emp]) M[emp] = {};
+      M[emp][key] = { state: state, date: date || '', hours: hours == null ? null : hours, cert: !!cert, memo: memo || '',
+        evid: cert ? ['수료증'] : ['교육일지·서명부'], evidEtc: '' };
+    }
+    mc('e1', 'harass', 'done', '2026-03-12', 1, true, 'SLL 온라인 수강');
+    mc('e1', 'disab', 'done', '2026-03-12', 1, true, 'SLL 온라인 수강');
+    mc('e1', 'privacy', 'done', '2026-09-15', 1, true, '개인정보배움터');
+    mc('e1', 'elder', 'done', '2026-05-20', 1, true, 'GSEEK 시설종사자편');
+    mc('e1', 'child', 'done', '2026-05-20', 1, true, 'GSEEK');
+    mc('e1', 'disababuse', 'done', '2026-05-20', 1, true, 'SLL');
+    mc('e1', 'emergency', 'done', '2026-05-20', 1, false, '집합교육 참석 · 서명부 보관');
+    mc('e1', 'elderRight', 'done', '2026-11-05', 4, true, 'KOHI 노인인권 4시간');
+    mc('e1', 'fire', 'done', '2026-06-18', 1, false, '소방훈련 참석 · 서명부 보관');
+    mc('e1', 'pension', 'exempt', '', null, false, '퇴직금제도만 운영(DB·DC 미설정)');
+    mc('e1', 'wwEdu', 'done', '2026-02-10', 8, true, '개인·직무 교육 이력 연결');
+    mc('e2', 'harass', 'done', '2026-03-12', 1, true, 'SLL 온라인 수강');
+    mc('e2', 'disab', 'done', '2026-03-12', 1, true, 'SLL 온라인 수강');
+    mc('e2', 'privacy', 'done', '2026-09-15', 1, true, '개인정보배움터');
+    mc('e2', 'elder', 'done', '2026-05-20', 1, true, 'GSEEK');
+    mc('e2', 'child', 'done', '2026-05-20', 1, true, 'GSEEK');
+    mc('e2', 'disababuse', 'done', '2026-05-20', 1, true, 'SLL');
+    mc('e2', 'elderRight', 'done', '2026-11-05', 4, true, 'KOHI 노인인권 4시간');
+    mc('e2', 'pension', 'exempt', '', null, false, '퇴직금제도만 운영(DB·DC 미설정)');
+    mc('e2', 'wwEdu', 'done', '2026-02-12', 8, true, '개인·직무 교육 이력 연결');
+    mc('e3', 'disab', 'done', '2026-03-12', 1, true, 'SLL');
+    mc('e3', 'privacy', 'done', '2026-09-15', 1, true, '개인정보배움터');
+    mc('e3', 'elder', 'done', '2026-05-20', 1, false, '집합교육 · 서명부 보관');
+    mc('e3', 'child', 'done', '2026-05-20', 1, false, '집합교육 · 서명부 보관');
+    mc('e3', 'disababuse', 'done', '2026-05-20', 1, true, 'SLL');
+    mc('e3', 'emergency', 'done', '2026-05-20', 1, false, '집합교육 · 서명부 보관');
+    mc('e3', 'pension', 'exempt', '', null, false, '퇴직금제도만 운영(DB·DC 미설정)');
+    mc('e4', 'disab', 'done', '2026-12-03', 1, true, 'SLL');
+    mc('e4', 'elder', 'done', '2026-12-03', 1, true, 'SLL');
+    mc('e4', 'child', 'done', '2026-12-03', 1, true, 'SLL');
+    mc('e4', 'disababuse', 'done', '2026-12-03', 1, true, 'SLL');
+    mc('e4', 'emergency', 'done', '2026-12-03', 1, true, 'SLL');
+    mc('e4', 'privacy', 'plan', '', null, false, '12월 입사 · 1월 중 수강 예정');
+    mc('e4', 'food', 'done', '2026-12-05', 6, true, '개인·직무 교육 이력 연결');
+    mc('e4', 'newbie', 'done', '2026-12-05', 2, true, '기관 신입 오리엔테이션');
+    mc('e4', 'pension', 'exempt', '', null, false, '퇴직금제도만 운영(DB·DC 미설정)');
+    mc('e5', 'harass', 'done', '2026-02-05', 1, true, 'SLL');
+    mc('e5', 'disab', 'done', '2026-02-05', 1, true, 'SLL');
+    mc('e5', 'pension', 'exempt', '', null, false, '퇴직금제도만 운영(DB·DC 미설정)');
+    mc('e5', 'wwEdu', 'done', '2026-01-20', 8, true, '개인·직무 교육 이력 연결');
+
+    var recs = [
+      { id: 'r1', date: '2026-02-10', kind: '외부', cat: '보수', empId: 'e1', dept: '총무팀', docNo: 'EDU-2026-001', title: '2026 사회복지사 보수교육(인권·윤리)', applyH: 8, hours: 8, budget: '보수교육비', cost: 56000, cert: true, link: 'e1|wwEdu' },
+      { id: 'r2', date: '2026-02-12', kind: '외부', cat: '보수', empId: 'e2', dept: '복지1팀', docNo: 'EDU-2026-002', title: '2026 사회복지사 보수교육(인권·윤리)', applyH: 8, hours: 8, budget: '보수교육비', cost: 56000, cert: true, link: 'e2|wwEdu' },
+      { id: 'r3', date: '2026-01-20', kind: '외부', cat: '보수', empId: 'e5', dept: '복지2팀', docNo: 'EDU-2026-003', title: '2026 사회복지사 보수교육(인권·윤리)', applyH: 8, hours: 8, budget: '보수교육비', cost: 56000, cert: true, link: 'e5|wwEdu' },
+      { id: 'r4', date: '2026-04-08', kind: '외부', cat: '직무', empId: 'e3', dept: '노인돌봄팀', docNo: 'EDU-2026-004', title: '치매 돌봄 실무와 의사소통(온라인)', applyH: 4, hours: 4, budget: '교육비', cost: 180000, cert: true, link: '' },
+      { id: 'r5', date: '2026-12-05', kind: '외부', cat: '법정', empId: 'e4', dept: '급식지원', docNo: 'EDU-2026-005', title: '집단급식소 조리사·영양사 위생교육', applyH: 6, hours: 6, budget: '법정의무교육비', cost: 45000, cert: true, link: 'e4|food' },
+      { id: 'r6', date: '2026-06-20', kind: '외부', cat: '직무', empId: 'e1', dept: '총무팀', docNo: 'EDU-2026-006', title: '사회복지시설 회계·급여 실무', applyH: 6, hours: 4, budget: '교육비', cost: 150000, cert: true, link: '' },
+      { id: 'r7', date: '2026-09-10', kind: '내부', cat: '직무', empId: 'e3', dept: '노인돌봄팀', docNo: 'EDU-2026-007', title: '이동지원 안전·응급처치 내부교육', applyH: 2, hours: 2, budget: '해당 없음', cost: 0, cert: false, link: '' }
+    ];
+
+    recs.forEach(function (r) {
+      if (r.kind === '외부') r.kind = /온라인/.test(r.title) ? '외부(온라인·재택)' : '외부(집합)';
+      if (r.kind === '내부') r.kind = '내부(집합)';
+      r.kindEtc = '';
+      r.evid = r.cert ? ['수료증'] : ['교육일지·서명부'];
+      r.evidEtc = '';
+    });
+
+    return {
+      v: 2, facility: '노인복지관', staffCount: 5, evalYear: 2026, ddayYear: 2027, excludeExceptions: true,
+      budget: 1000000,
+      employees: emps, matrix: M, records: recs, customItems: [], applyOverride: {}, seq: 100
+    };
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object' || !Array.isArray(o.employees)) return null;
+      return normalize(o);
+    } catch (e) { return null; }
+  }
+  function normalize(o) {
+    var d = seedState();
+    var out = {
+      v: 2,
+      facility: FACILITIES.indexOf(o.facility) >= 0 ? o.facility : d.facility,
+      staffCount: Math.max(1, Math.round(num(o.staffCount) || 5)),
+      evalYear: Number(o.evalYear) || d.evalYear,
+      ddayYear: Number(o.ddayYear) || d.ddayYear,
+      excludeExceptions: o.excludeExceptions !== false,
+      employees: [], matrix: (o.matrix && typeof o.matrix === 'object') ? o.matrix : {},
+      records: Array.isArray(o.records) ? o.records : [],
+      customItems: Array.isArray(o.customItems) ? o.customItems : [],
+      applyOverride: {}, seq: num(o.seq) || 100,
+      budget: (o.budget === undefined || o.budget === null || !isFinite(Number(o.budget)) || Number(o.budget) < 0) ? d.budget : Math.round(Number(o.budget))
+    };
+    if (o.applyOverride && typeof o.applyOverride === 'object') {
+      Object.keys(o.applyOverride).forEach(function (k) {
+        if (APPLY_LEVELS.indexOf(o.applyOverride[k]) >= 0) out.applyOverride[String(k)] = o.applyOverride[k];
+      });
+    }
+    (o.employees || []).forEach(function (e) {
+      if (!e || !e.name) return;
+      out.employees.push({
+        id: String(e.id || ('e' + (++out.seq))), dept: String(e.dept || ''), role: String(e.role || ''),
+        name: String(e.name), job: JOBS.indexOf(e.job) >= 0 ? e.job : '일반행정',
+        hireDate: String(e.hireDate || ''), leaveDate: String(e.leaveDate || ''),
+        status: STATUSES.indexOf(e.status) >= 0 ? e.status : '재직'
+      });
+    });
+    out.records.forEach(function (r, i) {
+      if (!r.id) r.id = 'r' + (++out.seq);
+      if (r.kind === '외부') r.kind = '외부(집합)';
+      if (r.kind === '내부') r.kind = '내부(집합)';
+      if (KINDS.indexOf(r.kind) < 0) r.kind = KINDS[2];
+      r.kindEtc = String(r.kindEtc || '');
+      if (!Array.isArray(r.evid)) r.evid = (r.cert ? ['수료증'] : []);
+      r.evid = r.evid.filter(function (v) { return EVIDS.indexOf(v) >= 0; });
+      r.evidEtc = String(r.evidEtc || '');
+      r.applyH = num(r.applyH); r.hours = num(r.hours); r.cost = num(r.cost); r.cert = !!r.cert; r.link = r.link || '';
+    });
+    return out;
+  }
+  function persist() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { /* 저장소를 쓸 수 없으면 화면에서만 동작 */ }
+  }
+
+  /* ============================================================
+     조회 도우미
+     ============================================================ */
+  function empById(id) { for (var i = 0; i < S.employees.length; i++) if (S.employees[i].id === id) return S.employees[i]; return null; }
+  function itemByKey(key) {
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].key === key) return ITEMS[i];
+    for (var j = 0; j < S.customItems.length; j++) if (S.customItems[j].key === key) return S.customItems[j];
+    return null;
+  }
+  function allItems() { return ITEMS.concat(S.customItems.map(function (c) {
+    return { key: c.key, name: c.name, tag: '기관 자체 교육 · ' + (c.target === 'all' || !c.target ? '전 직원' : '선택 직원'), hours: num(c.hours), legal: false,
+      law: '기관 자체 교육 계획', fine: '없음', due: '기관 계획에 따름', note: c.memo || '기관에서 직접 추가한 교육입니다.', custom: true, target: c.target || 'all' };
+  })); }
+  function getCell(empId, key) {
+    if (!S.matrix[empId]) S.matrix[empId] = {};
+    if (!S.matrix[empId][key]) S.matrix[empId][key] = { state: 'none', date: '', hours: null, cert: false, evid: [], evidEtc: '', memo: '' };
+    var c = S.matrix[empId][key];
+    if (!Array.isArray(c.evid)) c.evid = [];
+    if (typeof c.evidEtc !== 'string') c.evidEtc = '';
+    return c;
+  }
+  function isCustomKey(key) {
+    for (var i = 0; i < S.customItems.length; i++) if (S.customItems[i].key === key) return true;
+    return false;
+  }
+  function itemApplyLevel(key) {
+    if (S.applyOverride && S.applyOverride[key]) return S.applyOverride[key];
+    if (isCustomKey(key)) return '필수';
+    return baseApplies(key, S.facility);
+  }
+  function itemDefaultLevel(key) {
+    if (isCustomKey(key)) return '필수';
+    return baseApplies(key, S.facility);
+  }
+  function appliesTo(item, emp) {
+    if (item.custom && item.target && item.target !== 'all' && item.target !== emp.id) return '해당없음';
+    var b = itemApplyLevel(item.key);
+    if (b === '해당없음' || b === '권장' || b === '지침') return b;
+    if (item.custom) return b;
+    if (item.jobs && item.jobs.indexOf(emp.job) < 0) return '해당없음';
+    if (item.key === 'newbie' && emp.status !== '신입') return '해당없음';
+    return b;
+  }
+  function kindDisplay(r) {
+    return r.kind === OTHER_KIND ? (r.kindEtc || '기타') : r.kind;
+  }
+  function evidLabel(evid, etc) {
+    var arr = Array.isArray(evid) ? evid.slice() : [];
+    if (etc) { var i = arr.indexOf('기타'); if (i >= 0) arr[i] = '기타(' + etc + ')'; }
+    return arr.join(', ');
+  }
+  function effState(emp, item) {
+    var c = getCell(emp.id, item.key);
+    if (c.state && c.state !== 'none') return c.state;
+    if (emp.status === '휴직' && SIGNO.indexOf(item.key) >= 0) return 'auto-exempt';
+    return 'none';
+  }
+  function activeEmployees() { return S.employees.filter(function (e) { return !e.leaveDate; }); }
+  function headcount() { return activeEmployees().length; }
+  function linkedMap() {
+    var m = {};
+    S.records.forEach(function (r) { if (r.link) m[r.link] = r; });
+    return m;
+  }
+  function recYear(r) { return String(r.date || '').slice(0, 4); }
+
+  /* ============================================================
+     계산
+     ============================================================ */
+  function totalsFor(year) {
+    var emps = activeEmployees(), linked = linkedMap();
+    var recH = 0, matH = 0, cost = 0;
+    S.records.forEach(function (r) {
+      if (recYear(r) === String(year)) { recH += num(r.hours); cost += num(r.cost); }
+    });
+    emps.forEach(function (emp) {
+      allItems().forEach(function (item) {
+        if (appliesTo(item, emp) === '해당없음') return;
+        if (effState(emp, item) !== 'done') return;
+        if (linked[emp.id + '|' + item.key]) return;
+        var c = getCell(emp.id, item.key);
+        matH += (c.hours != null && c.hours !== '' ? num(c.hours) : num(item.hours));
+      });
+    });
+    var hc = headcount();
+    return { recH: recH, matH: matH, hours: recH + matH, cost: cost, hc: hc,
+      avgH: hc ? (recH + matH) / hc : 0, avgC: hc ? cost / hc : 0 };
+  }
+
+  function rateInfo(exclude) {
+    var done = 0, total = 0, counted = 0, excluded = 0;
+    var items = allItems();
+    S.employees.forEach(function (emp) {
+      if (emp.leaveDate) return;
+      if (exclude && (emp.status === '휴직' || emp.status === '신입')) { excluded++; return; }
+      counted++;
+      items.forEach(function (item) {
+        var ap = appliesTo(item, emp);
+        if (ap !== '필수' && ap !== '해당시') return;
+        var st = effState(emp, item);
+        if (st === 'exempt' || st === 'auto-exempt') return;
+        total++;
+        if (st === 'done') done++;
+      });
+    });
+    return { done: done, total: total, rate: total ? (done / total * 100) : 0, counted: counted, excluded: excluded };
+  }
+
+  function certMissing() {
+    var list = [];
+    S.employees.forEach(function (emp) {
+      if (emp.leaveDate) return;
+      allItems().forEach(function (item) {
+        if (appliesTo(item, emp) === '해당없음') return;
+        if (effState(emp, item) !== 'done') return;
+        var c = getCell(emp.id, item.key);
+        if (!c.cert) list.push({ type: 'matrix', emp: emp, item: item });
+      });
+    });
+    S.records.forEach(function (r) {
+      if (!r.cert) list.push({ type: 'rec', rec: r, emp: empById(r.empId) });
+    });
+    return list;
+  }
+
+  function d1Info() {
+    var emps = activeEmployees(), ok = [], miss = [];
+    var item = itemByKey('privacy');
+    emps.forEach(function (emp) {
+      var st = effState(emp, item);
+      var c = getCell(emp.id, 'privacy');
+      if (st === 'done' && c.cert) ok.push(emp);
+      else miss.push({ emp: emp, st: st, cert: !!c.cert });
+    });
+    return { ok: ok, miss: miss, total: emps.length };
+  }
+
+  var TIERS_COST = [
+    { name: '매우미흡', score: 0 }, { name: '미흡', score: 0.4, min: 50000 }, { name: '양호', score: 0.6, min: 100000 },
+    { name: '우수', score: 0.8, min: 150000 }, { name: '탁월', score: 1.0, min: 200000, over: true }
+  ];
+  var TIERS_HOURS = [
+    { name: '매우미흡', score: 0 }, { name: '미흡', score: 0.4, min: 1 }, { name: '양호', score: 0.6, min: 5 },
+    { name: '우수', score: 0.8, min: 10 }, { name: '탁월', score: 1.0, min: 16, over: true }
+  ];
+  function gradeFor(value, tiers, kind) {
+    var idx = 0;
+    tiers.forEach(function (t, i) {
+      if (i === 0) return;
+      if (t.over ? value > t.min : value >= t.min) idx = i;
+    });
+    var cur = tiers[idx], next = tiers[idx + 1] || null;
+    var need = null;
+    if (next) {
+      need = Math.max(0, next.min - value);
+      if (need === 0) need = kind === 'hours' ? 0.1 : 1;
+      if (kind === 'hours') need = Math.ceil(need * 10 - 1e-9) / 10;
+      else need = Math.ceil(need - 1e-9);
+    }
+    return { cur: cur, next: next, need: need, idx: idx };
+  }
+  function gradeClass(score) {
+    if (score >= 1) return 'g10';
+    if (score >= 0.8) return 'g08';
+    if (score >= 0.6) return 'g06';
+    if (score >= 0.4) return 'g04';
+    return 'g00';
+  }
+
+  function ddayItems(year) {
+    var list = [
+      { date: year + '-01-31', title: '자살예방교육 결과 제출 (전년도 실적)', sub: '자살예방법 시행령 §10조의2④ · 보건복지부장관 또는 주무부처의 장' },
+      { date: year + '-01-31', title: '인신매매 신고의무자 교육 결과 제출 (전년도 실적)', sub: '인신매매등방지법 시행령 §5④ · 해당 시설(아동·장애인·양로·노인요양 등)' },
+      { date: year + '-02-28', title: '장애인학대 신고의무자 교육 전년도 실적 제출', sub: '중앙장애인권익옹호기관 안내 · 기관 → 시군구 → 시도 → 관계 중앙행정기관' },
+      { date: year + '-03-31', title: '아동복지시설 아동 대상 안전교육 계획·결과 보고', sub: '아동복지법 시행령 §28② · 아동복지시설 해당' },
+      { date: year + '-12-31', title: '공통 4대 · 신고의무 4종 · 자살예방 · 인권교육 연간 이수 마감', sub: '연 1회 이상 원칙 · 미이수자는 10~12월에 보충' },
+      { date: year + '-12-31', title: '사회복지사 보수교육 연간 8평점 마감', sub: '사회복지사업법 시행규칙 §5③ · 미이수 과태료 20만 원' }
+    ];
+    var t0 = TODAY.getTime();
+    list.forEach(function (d) {
+      var dt = new Date(d.date + 'T00:00:00');
+      d.diff = Math.round((dt.getTime() - t0) / 86400000);
+    });
+    list.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    return list;
+  }
+  function ddayText(diff) { return diff === 0 ? 'D-DAY' : diff > 0 ? ('D-' + diff) : ('D+' + (-diff)); }
+
+  /* ============================================================
+     토스트·모달
+     ============================================================ */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+  function openModal(opts) {
+    $('modalTitle').textContent = opts.title;
+    $('modalBody').innerHTML = opts.body || '';
+    var act = $('modalActions');
+    act.innerHTML = '';
+    (opts.actions || []).forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn ' + (a.cls || '');
+      if (a.id) b.id = a.id;
+      b.textContent = a.label;
+      b.addEventListener('click', a.onClick);
+      act.appendChild(b);
+    });
+    $('modalCard').classList.toggle('wide', !!opts.wide);
+    $('modal').hidden = false;
+    if (opts.onOpen) opts.onOpen();
+  }
+  function closeModal() {
+    $('modal').hidden = true;
+    $('modalBody').innerHTML = '';
+    $('modalActions').innerHTML = '';
+  }
+  function confirmModal(title, msg, okLabel, onOk) {
+    openModal({
+      title: title,
+      body: '<p>' + msg + '</p>',
+      actions: [
+        { id: 'cfCancel', label: '취소', onClick: closeModal },
+        { id: 'cfOk', label: okLabel, cls: 'danger', onClick: function () { closeModal(); onOk(); } }
+      ]
+    });
+  }
+
+  /* ============================================================
+     탭 전환
+     ============================================================ */
+  var TABS = ['staff', 'required', 'edu', 'summary', 'sources'];
+  function showTab(name) {
+    TABS.forEach(function (t) {
+      var btn = $('tab-' + t), panel = $('panel-' + t);
+      var on = (t === name);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ============================================================
+     렌더: 요약·평가
+     ============================================================ */
+  function stateLabel(st) {
+    return ({ none: '미이수', plan: '예정', done: '이수완료', exempt: '면제·제외', 'auto-exempt': '휴직 제외' })[st] || '미이수';
+  }
+  function statusBadge(st) {
+    var cls = st === '재직' ? 's4' : st === '휴직' ? 's3' : 's1';
+    return '<span class="stg ' + cls + '">' + esc(st) + '</span>';
+  }
+
+  function renderKpi() {
+    var r = rateInfo(S.excludeExceptions);
+    $('kpiRate').textContent = r.total ? r.rate.toFixed(1) : '0.0';
+    var g = $('rateGauge');
+    g.classList.remove('warn', 'danger');
+    if (r.rate < 50) g.classList.add('danger'); else if (r.rate < 80) g.classList.add('warn');
+    g.firstElementChild.style.width = Math.max(0, Math.min(100, r.rate)) + '%';
+    $('kpiRateSub').innerHTML = '이수 <b>' + r.done + '건</b> / 대상 <b>' + r.total + '건</b> · 계산 인원 <b>' + r.counted + '명</b>' +
+      (S.excludeExceptions ? ' <span class="muted">(신규·휴직 ' + r.excluded + '명 제외)</span>' : ' <span class="muted">(신규·휴직 포함)</span>');
+
+    var t = totalsFor(S.evalYear);
+    $('kpiHours').innerHTML = (t.hc ? t.avgH.toFixed(1) : '0.0') + '<em>시간</em>';
+    $('kpiHoursSub').textContent = S.evalYear + '년 · ' + t.hc + '명 기준 (개인·직무 기록 ' + fmtH(t.recH) + ' + 법정·보수 이수 ' + fmtH(t.matH) + ')';
+    $('kpiCost').innerHTML = fmt.format(Math.round(t.avgC)) + '<em>원</em>';
+    $('kpiCostSub').textContent = S.evalYear + '년 교육비 합계 ' + fmtWon(t.cost);
+
+    var miss = certMissing();
+    $('kpiCert').innerHTML = miss.length + '<em>건</em>';
+    $('kpiCertBox').classList.toggle('warnk', miss.length > 0);
+    $('kpiCertBox').classList.toggle('okk', miss.length === 0);
+    $('kpiCertSub').textContent = miss.length
+      ? '이수 체크 후 수료증 미확인 — ' + miss.slice(0, 2).map(function (m) {
+          return m.type === 'matrix' ? (m.emp.name + '·' + m.item.name.split('(')[0]) : ((m.emp ? m.emp.name : '직원') + '·' + m.rec.title);
+        }).join(', ') + (miss.length > 2 ? ' 외 ' + (miss.length - 2) + '건' : '')
+      : '이수한 교육의 수료증이 모두 확인되었습니다.';
+
+    var dd = ddayItems(S.ddayYear);
+    var next = null;
+    for (var i = 0; i < dd.length; i++) { if (dd[i].diff >= 0) { next = dd[i]; break; } }
+    if (next) {
+      $('nextDdayNum').textContent = ddayText(next.diff);
+      $('nextDdayLabel').textContent = next.date.slice(5).replace('-', '/') + ' ' + next.title.replace(' (전년도 실적)', '');
+    } else {
+      $('nextDdayNum').textContent = '–';
+      $('nextDdayLabel').textContent = '남은 마감 없음';
+    }
+    var nb = $('nextDdayBox');
+    nb.classList.remove('urgent', 'past');
+    if (next && next.diff <= 30) nb.classList.add('urgent');
+  }
+
+  function setScale(el, idx) {
+    var spans = el.children;
+    for (var i = 0; i < spans.length; i++) spans[i].classList.toggle('on', i <= idx);
+  }
+
+  function renderB8() {
+    var t = totalsFor(S.evalYear);
+    var hc = t.hc;
+    // B8-1
+    var g1 = gradeFor(t.avgC, TIERS_COST, 'cost');
+    $('b81Value').innerHTML = fmt.format(Math.round(t.avgC)) + '<em>원 / 1인</em>';
+    $('b81Label').textContent = '전체 ' + fmtWon(t.cost) + ' ÷ ' + hc + '명';
+    $('b81Badge').textContent = g1.cur.name + ' ' + g1.cur.score.toFixed(1) + '점';
+    $('b81Badge').className = 'gbadge ' + gradeClass(g1.cur.score);
+    setScale($('b81Scale'), g1.idx);
+    $('b81Gap').innerHTML = g1.next
+      ? '다음 등급(' + g1.next.name + ' ' + g1.next.score.toFixed(1) + ', ' + fmt.format(g1.next.min) + '원' + (g1.next.over ? ' 초과' : '') + ')까지 1인당 <b>' + fmt.format(g1.need) + '원</b> 더 필요 · 전 직원 기준 <b>' + fmt.format(g1.need * hc) + '원</b>'
+      : '최고 등급(탁월 1.0)에 도달했습니다.';
+
+    // B8-2
+    var g2 = gradeFor(t.avgH, TIERS_HOURS, 'hours');
+    $('b82Value').innerHTML = (hc ? t.avgH.toFixed(1) : '0.0') + '<em>시간 / 1인</em>';
+    $('b82Label').textContent = '전체 ' + fmtH(t.hours) + ' ÷ ' + hc + '명 (개인·직무 ' + fmtH(t.recH) + ' + 법정·보수 ' + fmtH(t.matH) + ')';
+    $('b82Badge').textContent = g2.cur.name + ' ' + g2.cur.score.toFixed(1) + '점';
+    $('b82Badge').className = 'gbadge ' + gradeClass(g2.cur.score);
+    setScale($('b82Scale'), g2.idx);
+    $('b82Gap').innerHTML = g2.next
+      ? '다음 등급(' + g2.next.name + ' ' + g2.next.score.toFixed(1) + ', ' + g2.next.min + '시간' + (g2.next.over ? ' 초과' : '') + ')까지 1인당 <b>' + g2.need.toFixed(1) + '시간</b> 더 필요 · 전 직원 기준 <b>' + (g2.need * hc).toFixed(1) + '시간</b>'
+      : '최고 등급(탁월 1.0)에 도달했습니다.';
+
+    // D1
+    var d1 = d1Info();
+    $('d1Value').innerHTML = d1.ok.length + '<em>명 / ' + d1.total + '명</em>';
+    $('d1Label').textContent = '개인정보보호 교육 이수 + 수료증 확인 (전 직원)';
+    var full = d1.total > 0 && d1.ok.length === d1.total;
+    $('d1Badge').textContent = full ? '충족 · 1.0' : (d1.ok.length === 0 ? '매우미흡 · 0' : '보완 필요');
+    $('d1Badge').className = 'gbadge ' + (full ? 'g10' : (d1.ok.length === 0 ? 'g00' : 'g04'));
+    $('d1Gap').innerHTML = full
+      ? '전 직원이 개인정보보호 교육을 이수하고 수료증을 확인했습니다.'
+      : '미충족: ' + d1.miss.map(function (m) { return esc(m.emp.name) + '(' + (m.st === 'done' ? '수료증 미확인' : stateLabel(m.st)) + ')'; }).join(', ');
+
+    $('b8Break').textContent = '계산 기준 · 교육시간 = 개인·직무 ' + S.evalYear + '년 기록 ' + fmtH(t.recH) + ' + 법정·보수 이수완료 ' + fmtH(t.matH) +
+      ' · 교육비 = 개인·직무 ' + S.evalYear + '년 기록 ' + fmtWon(t.cost) + ' · 계산 인원 ' + hc + '명(퇴사 제외). 법정·보수 매트릭스 시간은 연도와 관계없이 현재 이수 현황으로 합산합니다.';
+  }
+
+  function renderDday() {
+    var dd = ddayItems(S.ddayYear);
+    var html = '';
+    dd.forEach(function (d) {
+      var cls = d.diff < 0 ? 'past' : (d.diff <= 30 ? 'soon' : 'far');
+      html += '<li class="dday-item" data-date="' + d.date + '">' +
+        '<span class="dday-date">' + d.date + '</span>' +
+        '<span class="dday-main"><b>' + esc(d.title) + '</b><em>' + esc(d.sub) + '</em></span>' +
+        '<span class="dday-badge ' + cls + '">' + ddayText(d.diff) + '</span></li>';
+    });
+    $('ddayList').innerHTML = html;
+    $('todayLabel').textContent = TODAY_ISO;
+  }
+
+  /* ============================================================
+     렌더: 법정·보수 체크 매트릭스
+     ============================================================ */
+  function appliesBadge(ap) {
+    var map = { '필수': 'badge-blue', '해당시': 'badge-teal', '지침': 'badge-violet', '권장': 'badge-gray', '해당없음': 'badge-gray', '자체': 'badge-ok' };
+    return '<span class="badge ' + (map[ap] || 'badge-gray') + '">' + esc(ap) + '</span>';
+  }
+
+  function renderMatrix() {
+    var items = allItems();
+    var emps = S.employees;
+    var tbl = $('reqMatrix');
+    var h = '<thead><tr><th class="applycol">적용</th><th class="rowh">교육 항목</th><th>필요</th>';
+    emps.forEach(function (e) {
+      h += '<th class="empcol"><b>' + esc(e.name) + '</b><em>' + esc(e.dept) + ' · ' + esc(e.job) + '</em><div class="ebadges">' + statusBadge(e.status) + '</div></th>';
+    });
+    h += '<th>근거</th></tr></thead><tbody>';
+
+    if (!emps.length) {
+      h += '<tr><td colspan="4" class="empty" style="text-align:left;padding:14px">직원이 없습니다. 직원 명단 탭에서 직원을 추가해 주세요.</td></tr>';
+    }
+    items.forEach(function (item) {
+      var ap = itemApplyLevel(item.key);
+      var anyApp = emps.some(function (e) { return appliesTo(item, e) !== '해당없음'; });
+      var rowNa = (ap === '해당없음') || (emps.length > 0 && !anyApp);
+      h += '<tr data-edu="' + esc(item.key) + '"' + (item.custom ? ' data-custom="1"' : '') + (rowNa ? ' class="na"' : '') + '>';
+      h += '<td class="applycol"><select class="applysel" data-apply="' + esc(item.key) + '" data-ap="' + esc(ap) + '" aria-label="' + esc(item.name) + ' 적용">' +
+        APPLY_LEVELS.map(function (lv) { return '<option value="' + lv + '"' + (lv === ap ? ' selected' : '') + '>' + esc(APPLY_LABELS[lv]) + '</option>'; }).join('') +
+        '</select></td>';
+      h += '<th class="rowh"><b>' + esc(item.name) + '</b><em>' + esc(item.tag || '') + '</em></th>';
+      h += '<td class="num">' + (num(item.hours) > 0 ? fmtH(item.hours) : '–') + '</td>';
+      emps.forEach(function (emp) {
+        var cellAp = appliesTo(item, emp);
+        if (cellAp === '해당없음') {
+          h += '<td><button type="button" class="mcell" data-state="na" data-emp="' + esc(emp.id) + '" data-edu="' + esc(item.key) + '" disabled title="이 직원에게는 해당 없음">해당없음</button></td>';
+          return;
+        }
+        var st = effState(emp, item);
+        var c = getCell(emp.id, item.key);
+        var label = stateLabel(st);
+        var dot = (st === 'done' && !c.cert) ? '<span class="warndot" title="수료증 미확인"></span>' : '';
+        var evDot = (c.evid && c.evid.length) ? ' data-evid="' + esc(c.evid.join(',')) + '"' : '';
+        var title = st === 'auto-exempt' ? '휴직 직원은 신고의무자 교육의 종사자 범위에서 제외됩니다(공식 안내).' : '';
+        h += '<td><div class="mcell-wrap"><button type="button" class="mcell" data-state="' + st + '" data-emp="' + esc(emp.id) + '" data-edu="' + esc(item.key) + '"' + evDot + (title ? ' title="' + esc(title) + '"' : '') + '>' + label + dot + '</button>' +
+          '<button type="button" class="mmore" data-emp="' + esc(emp.id) + '" data-edu="' + esc(item.key) + '" aria-label="상세 입력">···</button></div></td>';
+      });
+      h += '<td><button type="button" class="btn sm ghost" data-iteminfo="' + esc(item.key) + '">근거</button>' +
+        (item.custom ? ' <button type="button" class="delbtn" data-delcustom="' + esc(item.key) + '">삭제</button>' : '') + '</td>';
+      h += '</tr>';
+    });
+    h += '</tbody>';
+    tbl.innerHTML = h;
+
+    // 시설유형·규모 요약 + 배지
+    var counts = { '필수': 0, '해당시': 0, '지침': 0, '권장': 0, '해당없음': 0 };
+    ITEMS.forEach(function (it) { var a = itemApplyLevel(it.key); counts[a] = (counts[a] || 0) + 1; });
+    $('facilityHint').innerHTML = '<b>' + esc(S.facility) + '</b> · 상시 ' + fmt.format(S.staffCount) + '명 기준 — 필수 ' + counts['필수'] + '개 · 해당 시 ' + counts['해당시'] + '개 · 지침 ' + counts['지침'] + '개 · 권장 ' + counts['권장'] + '개 · 해당없음 ' + counts['해당없음'] + '개';
+    var rb = '';
+    if (S.staffCount >= 50) {
+      rb += '<span class="badge badge-warn" id="badgeStaff50">상시 50명 이상 · 장애인 인식개선교육 실시 결과 제출 명령 대상 + 실시 자료 3년 보관</span>';
+    } else {
+      rb += '<span class="badge badge-gray" id="badgeStaffUnder50">상시 50명 미만 · 장애인 인식개선교육은 고용노동부 보급 교육자료 배포·게시로 실시 가능(실시 자료 3년 보관은 동일)</span>';
+    }
+    var applied = ITEMS.filter(function (it) { return itemApplyLevel(it.key) !== '해당없음'; }).map(function (it) { return it.key; });
+    rb += '<span class="badge badge-teal" id="badgeFacility">' + esc(S.facility) + ' 적용 항목 ' + applied.length + '개</span>';
+    $('ruleBadges').innerHTML = rb;
+  }
+
+  function cycleCell(empId, key) {
+    var item = itemByKey(key), emp = empById(empId);
+    if (!item || !emp) return;
+    var cur = effState(emp, item);
+    var order = ['none', 'plan', 'done', 'exempt'];
+    var next = cur === 'auto-exempt' ? 'plan' : order[(order.indexOf(cur) + 1) % 4];
+    var c = getCell(empId, key);
+    c.state = next;
+    if (next === 'done') {
+      if (!c.date) c.date = TODAY_ISO;
+      if (c.hours == null || c.hours === '') c.hours = num(item.hours);
+    }
+    persist();
+    renderAll();
+  }
+
+  function openDetail(empId, key) {
+    var item = itemByKey(key);
+    if (!item) return;
+    var emp = empId ? empById(empId) : null;
+    var c = emp ? getCell(empId, key) : { state: 'none', date: '', hours: null, cert: false, evid: [], evidEtc: '', memo: '' };
+    var cur = emp ? effState(emp, item) : null;
+    var body = '';
+    if (emp) {
+      body += '<p><b>' + esc(emp.name) + '</b> · ' + esc(emp.dept) + ' ' + (emp.role && emp.role !== emp.job ? esc(emp.role) + ' · ' : '') + esc(emp.job) + ' · ' + esc(emp.status) +
+        (emp.leaveDate ? ' · 퇴사 ' + esc(emp.leaveDate) : '') + '</p>';
+      if (cur === 'auto-exempt') body += '<p class="warnline">휴직 직원은 신고의무자 교육의 종사자 범위에서 제외된다는 공식 안내가 있습니다. 아래에서 상태를 바꾸면 직접 지정한 값이 우선합니다.</p>';
+      var sel = (cur === 'auto-exempt' ? 'exempt' : cur);
+      body += '<div class="formgrid" style="grid-template-columns:1fr 1fr">' +
+        '<label class="field"><span class="lbl">상태</span><select id="mdState">' +
+        [['none', '미이수'], ['plan', '예정'], ['done', '이수완료'], ['exempt', '면제·제외']].map(function (o) {
+          return '<option value="' + o[0] + '"' + (sel === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') + '</select></label>' +
+        '<label class="field"><span class="lbl">이수일</span><input type="date" id="mdDate" value="' + esc(c.date || '') + '"></label>' +
+        '<label class="field"><span class="lbl">이수 시간</span><div class="inputwrap"><input type="number" id="mdHours" min="0" step="0.5" inputmode="decimal" value="' + esc(c.hours != null ? c.hours : item.hours) + '"><em>h</em></div></label>' +
+        '<label class="field" style="display:flex;align-items:flex-end"><span class="check sm" style="width:100%;margin:0"><input type="checkbox" id="mdCert"' + (c.cert ? ' checked' : '') + '><span>수료증 확인</span></span></label>' +
+        '<div class="field" style="grid-column:1/-1"><span class="lbl">증빙서류 <small class="muted">(받은 것 모두 체크)</small></span>' +
+        '<div class="evid-group" id="mdEvid">' +
+        EVIDS.map(function (ev) {
+          var on = (c.evid || []).indexOf(ev) >= 0;
+          var lbl = ev === '기타' ? '기타(직접 입력)' : ev;
+          return '<label><input type="checkbox" class="mdEvidChk" value="' + esc(ev) + '"' + (on ? ' checked' : '') + '>' + esc(lbl) + '</label>';
+        }).join('') +
+        '</div><input type="text" id="mdEvidEtc" value="' + esc(c.evidEtc || '') + '" placeholder="기타 증빙서류 직접 입력" style="margin-top:6px' + ((c.evid || []).indexOf('기타') >= 0 ? '' : ';display:none') + '"></div>' +
+        '<label class="field" style="grid-column:1/-1"><span class="lbl">메모</span><input type="text" id="mdMemo" value="' + esc(c.memo || '') + '" placeholder="예: SLL 온라인 수강 · 수료증 PDF 보관"></label>' +
+        '</div>';
+    }
+    body += '<div class="modal-sec"><h3>' + esc(item.name) + ' — 법령 근거·과태료·제출 기한</h3>' +
+      '<dl class="modal-info">' +
+      '<dt>근거 법령</dt><dd>' + esc(item.law) + '</dd>' +
+      '<dt>과태료</dt><dd>' + esc(item.fine) + '</dd>' +
+      '<dt>주기·제출</dt><dd>' + esc(item.due) + '</dd>' +
+      '<dt>참고</dt><dd>' + esc(item.note || '-') + '</dd>' +
+      (item.badge ? '<dt>개정·특징</dt><dd>' + esc(item.badge) + '</dd>' : '') +
+      '<dt>적용(현 시설)</dt><dd>' + (item.custom ? '기관 자체 · ' : '') + esc(APPLY_LABELS[itemApplyLevel(item.key)]) + ' · 필요 시간 ' + fmtH(item.hours) + '</dd>' +
+      '</dl></div>';
+    var actions = [];
+    if (emp) {
+      actions.push({ id: 'mdSave', label: '저장', cls: 'primary', onClick: function () { saveDetail(empId, key); } });
+    }
+    actions.push({ id: 'mdCloseBtn', label: '닫기', onClick: closeModal });
+    openModal({ title: emp ? (emp.name + ' · ' + item.name) : item.name, body: body, actions: actions, onOpen: function () {
+      var grp = $('mdEvid');
+      if (!grp) return;
+      grp.addEventListener('change', function () {
+        var anyOn = !!grp.querySelector('.mdEvidChk[value="기타"]:checked');
+        $('mdEvidEtc').style.display = anyOn ? '' : 'none';
+      });
+    } });
+  }
+  function saveDetail(empId, key) {
+    var c = getCell(empId, key);
+    var st = $('mdState').value;
+    c.state = st;
+    c.date = $('mdDate').value || '';
+    c.hours = numOrNull($('mdHours').value);
+    c.cert = $('mdCert').checked;
+    var evid = [];
+    document.querySelectorAll('#mdEvid .mdEvidChk:checked').forEach(function (x) { evid.push(x.value); });
+    c.evid = evid;
+    c.evidEtc = evid.indexOf('기타') >= 0 ? ($('mdEvidEtc').value || '').trim() : '';
+    c.memo = $('mdMemo').value.trim();
+    persist();
+    closeModal();
+    renderAll();
+    toast('저장했습니다.');
+  }
+
+  function openCustomEduModal() {
+    var empOpts = '<option value="all">전 직원</option>' + S.employees.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name) + '만</option>'; }).join('');
+    openModal({
+      title: '기관 자체 교육 추가',
+      body: '<div class="formgrid" style="grid-template-columns:1fr 1fr">' +
+        '<label class="field" style="grid-column:1/-1"><span class="lbl">교육명</span><input type="text" id="ceName" placeholder="예: 어르신 인권·노인학대 예방 자체 교육"></label>' +
+        '<label class="field"><span class="lbl">이수 시간</span><div class="inputwrap"><input type="number" id="ceHours" min="0" step="0.5" inputmode="decimal" value="1"><em>h</em></div></label>' +
+        '<label class="field"><span class="lbl">대상</span><select id="ceTarget">' + empOpts + '</select></label>' +
+        '<label class="field" style="grid-column:1/-1"><span class="lbl">메모</span><input type="text" id="ceMemo" placeholder="예: 매년 3월 집합교육 · 강사 초빙"></label>' +
+        '</div>',
+      actions: [
+        { id: 'ceCancel', label: '취소', onClick: closeModal },
+        { id: 'ceSave', label: '추가', cls: 'primary', onClick: function () {
+          var name = $('ceName').value.trim();
+          if (!name) { toast('교육명을 입력해 주세요.'); return; }
+          var key = 'c' + (++S.seq);
+          S.customItems.push({ key: key, name: name, hours: Math.max(0, num($('ceHours').value)), target: $('ceTarget').value, memo: $('ceMemo').value.trim() });
+          persist(); closeModal(); renderAll(); toast('기관 자체 교육을 추가했습니다.');
+        } }
+      ]
+    });
+  }
+
+  var SAT_TEXT = [
+    '[○○○복지관 직원 교육 만족도 조사]',
+    '',
+    '교육명: (                          )   일시: (            )   강사: (            )',
+    '',
+    '이번 교육을 듣고 각 문항에 1점(전혀 그렇지 않다) ~ 5점(매우 그렇다)으로 답해 주세요.',
+    '',
+    '[교육 내용]',
+    '1. 이번 교육이 직무능력 향상에 도움이 되었나요?                 1 · 2 · 3 · 4 · 5',
+    '2. 관련 지식을 향상하는 데 도움이 되었나요?                     1 · 2 · 3 · 4 · 5',
+    '3. 배운 내용을 현장에 적용하기 쉬웠나요?                        1 · 2 · 3 · 4 · 5',
+    '',
+    '[강사 평가]',
+    '4. 강사가 전문성이 있고 이해하기 쉽게 강의했나요?               1 · 2 · 3 · 4 · 5',
+    '5. 강의 준비(교안·사례)가 충실하고 동기를 부여했나요?           1 · 2 · 3 · 4 · 5',
+    '6. 강사의 태도가 적극적이고 용어·진행 속도가 적절했나요?        1 · 2 · 3 · 4 · 5',
+    '',
+    '[종합]',
+    '7. 전반적으로 만족스러웠나요?                                   1 · 2 · 3 · 4 · 5',
+    '',
+    '[주관식]',
+    '8. 좋았던 점(강점), 건의사항, 앞으로 듣고 싶은 주제, 개선 의견을 자유롭게 적어 주세요.',
+    '   (',
+    '',
+    '',
+    '   )',
+    '',
+    '- 소중한 의견은 다음 교육 계획에 반영하겠습니다. 감사합니다.'
+  ].join('\n');
+
+  function openSatisfactionModal() {
+    openModal({
+      title: '만족도 조사 8문항 복사',
+      body: '<p>아래 문항을 복사해 설문지·메일·메신저에 붙여 쓰세요. 상자 안을 길게 눌러 직접 선택해도 됩니다.</p>' +
+        '<textarea class="nta" id="satText" readonly>' + esc(SAT_TEXT) + '</textarea>' +
+        '<div class="privacy-note">복사는 이 기기에서만 이뤄지며 외부로 전송되지 않습니다.</div>',
+      actions: [
+        { id: 'satClose', label: '닫기', onClick: closeModal },
+        { id: 'satCopy', label: '문항 복사', cls: 'primary', onClick: function () {
+          var ta = $('satText');
+          ta.focus(); ta.select();
+          var done = false;
+          try { done = document.execCommand('copy'); } catch (e) { done = false; }
+          if (done) { toast('만족도 조사 8문항을 복사했습니다.'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SAT_TEXT).then(function () { toast('만족도 조사 8문항을 복사했습니다.'); },
+              function () { toast('상자 안을 길게 눌러 선택해 복사해 주세요.'); });
+          } else {
+            toast('상자 안을 길게 눌러 선택해 복사해 주세요.');
+          }
+        } }
+      ]
+    });
+  }
+
+  /* ============================================================
+     렌더: 개인·직무 교육 기록·합계
+     ============================================================ */
+  function linkLabel(link) {
+    var p = String(link).split('|');
+    var it = itemByKey(p[1]);
+    return it ? it.name : '';
+  }
+
+  function renderRecOptions() {
+    var sel = $('recEmp');
+    var cur = sel.value;
+    var html = '';
+    if (!S.employees.length) html = '<option value="">직원을 먼저 추가하세요</option>';
+    S.employees.forEach(function (e) {
+      html += '<option value="' + esc(e.id) + '">' + esc(e.name) + ' (' + esc(e.dept) + ')</option>';
+    });
+    sel.innerHTML = html;
+    if (cur && empById(cur)) sel.value = cur;
+    if (!sel.value && S.employees.length) sel.value = S.employees[0].id;
+    syncRecEmp();
+    $('recYearHint').textContent = '평가 실적 연도(' + S.evalYear + '년)와 교육일의 연도가 같아야 요약·평가 탭의 B8에 반영됩니다. 오늘은 ' + TODAY_ISO + '입니다.';
+  }
+  function syncRecEmp() {
+    var emp = empById($('recEmp').value);
+    var link = $('recLink');
+    if (!emp) { $('recDept').value = ''; link.innerHTML = '<option value="">연결 안 함</option>'; return; }
+    if (!$('recDept').dataset.touched) $('recDept').value = emp.dept;
+    var opts = '<option value="">연결 안 함</option>';
+    allItems().forEach(function (item) {
+      var ap = appliesTo(item, emp);
+      if (ap === '해당없음') return;
+      var key = emp.id + '|' + item.key;
+      var used = S.records.some(function (r) { return r.link === key; });
+      opts += '<option value="' + esc(key) + '">' + esc(item.name) + (used ? ' (이미 연결됨)' : '') + '</option>';
+    });
+    link.innerHTML = opts;
+  }
+
+  function renderRecords() {
+    var tbl = $('recTable');
+    $('recCountChip').textContent = S.records.length + '건';
+    var h = '<thead><tr><th>교육일</th><th>직원</th><th>부서</th><th>구분</th><th>내/외</th><th>교육명</th><th>신청/이수</th><th>교육비</th><th>수료증</th><th>증빙서류</th><th>문서번호</th><th>예산항목</th><th>삭제</th></tr></thead><tbody>';
+    if (!S.records.length) {
+      h += '<tr><td colspan="13" class="empty" style="text-align:left;padding:14px">등록된 교육 이력이 없습니다. 위에서 추가해 주세요.</td></tr>';
+    }
+    S.records.slice().sort(function (a, b) { return (a.date < b.date ? 1 : a.date > b.date ? -1 : 0); }).forEach(function (r) {
+      var e = empById(r.empId);
+      var ev = evidLabel(r.evid, r.evidEtc);
+      h += '<tr data-rec="' + esc(r.id) + '">' +
+        '<td class="num">' + esc(r.date) + '</td>' +
+        '<td>' + esc(e ? e.name : '(삭제된 직원)') + '</td>' +
+        '<td>' + esc(r.dept) + '</td>' +
+        '<td>' + esc(r.cat) + '</td>' +
+        '<td>' + esc(kindDisplay(r)) + '</td>' +
+        '<td>' + esc(r.title) + (r.link ? '<span class="src-sub">법정·보수 연결: ' + esc(linkLabel(r.link)) + '</span>' : '') + '</td>' +
+        '<td class="num">' + num(r.applyH) + ' / ' + num(r.hours) + 'h</td>' +
+        '<td class="num">' + fmt.format(num(r.cost)) + '원</td>' +
+        '<td>' + (r.cert ? '<span class="badge badge-ok">확인</span>' : '<span class="badge badge-warn">미확인</span>') + '</td>' +
+        '<td class="evcell">' + esc(ev || '–') + '</td>' +
+        '<td>' + esc(r.docNo) + '</td>' +
+        '<td>' + esc(r.budget) + '</td>' +
+        '<td class="acts"><button type="button" class="delbtn" data-delrec="' + esc(r.id) + '">삭제</button></td>' +
+        '</tr>';
+    });
+    h += '</tbody>';
+    tbl.innerHTML = h;
+  }
+
+  function bohoStatus(emp) {
+    var h = 0, n = 0;
+    S.records.forEach(function (r) {
+      if (r.empId === emp.id && r.cat === '보수') { h += num(r.hours); n++; }
+    });
+    if (emp.job === '사회복지사') {
+      return (h >= 8 ? '<span class="badge badge-ok">이수 ' + fmtH(h) + ' / 8h</span>' : '<span class="badge badge-warn">미이수 ' + fmtH(h) + ' / 8h</span>') + '<span class="src-sub">사회복지사 연 8시간</span>';
+    }
+    if (emp.job === '요양보호사') {
+      return '<span class="badge badge-teal">2년 주기</span><span class="src-sub">기록 ' + fmtH(h) + ' / 8h</span>';
+    }
+    if (emp.job === '영양사' || emp.job === '조리사') return '<span class="badge badge-gray">급식 위생교육</span><span class="src-sub">연 6시간(법정)</span>';
+    return '<span class="muted">비대상</span>';
+  }
+
+  function renderTotals() {
+    var tbl = $('empTotals');
+    var h = '<thead><tr><th>직원</th><th>부서</th><th>직종</th><th>누적 신청시간</th><th>누적 이수시간</th><th>총 교육비</th><th>보수교육 여부</th><th>외부 교육 횟수</th></tr></thead><tbody>';
+    var tot = { applyH: 0, hours: 0, cost: 0, ext: 0 };
+    if (!S.employees.length) {
+      h += '<tr><td colspan="8" class="empty" style="text-align:left;padding:14px">직원 명단이 비어 있습니다.</td></tr>';
+    }
+    S.employees.forEach(function (e) {
+      var a = 0, hr = 0, c = 0, ext = 0;
+      S.records.forEach(function (r) {
+        if (r.empId !== e.id) return;
+        a += num(r.applyH); hr += num(r.hours); c += num(r.cost); if (String(r.kind).indexOf('외부') === 0) ext++;
+      });
+      tot.applyH += a; tot.hours += hr; tot.cost += c; tot.ext += ext;
+      h += '<tr>' +
+        '<td><b>' + esc(e.name) + '</b><span class="src-sub">' + esc(e.role) + ' · ' + esc(e.status) + '</span></td>' +
+        '<td>' + esc(e.dept) + '</td><td>' + esc(e.job) + '</td>' +
+        '<td class="num">' + fmtH(a) + '</td><td class="num">' + fmtH(hr) + '</td><td class="num">' + fmt.format(c) + '원</td>' +
+        '<td>' + bohoStatus(e) + '</td><td class="num">' + ext + '회</td></tr>';
+    });
+    if (S.employees.length) {
+      h += '</tbody><tfoot><tr><th>합계</th><td></td><td></td><td class="num">' + fmtH(tot.applyH) + '</td><td class="num">' + fmtH(tot.hours) + '</td><td class="num">' + fmt.format(tot.cost) + '원</td><td></td><td class="num">' + tot.ext + '회</td></tr></tfoot>';
+    } else { h += '</tbody>'; }
+    tbl.innerHTML = h;
+  }
+
+  /* ---------- v3: 연간 교육비 예산 · 집행액 · 잔액 ---------- */
+  function budgetDigits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, '').slice(0, 12); }
+  function fmtBudgetValue(v) {
+    var d = budgetDigits(v).replace(/^0+(?=\d)/, '');
+    return d.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function parseBudgetValue(v) {
+    var d = budgetDigits(v);
+    return d ? Math.min(999999999999, Number(d)) : 0;
+  }
+  function budgetInfo() {
+    var total = Math.max(0, Math.round(num(S.budget)));
+    var spent = totalsFor(S.evalYear).cost;
+    var left = total - spent;
+    var rate = total > 0 ? (spent / total * 100) : (spent > 0 ? 100 : 0);
+    return { total: total, spent: spent, left: left, rate: rate, over: spent > total };
+  }
+  function renderBudget() {
+    var card = $('budgetCard');
+    if (!card) return;
+    var b = budgetInfo();
+    var input = $('budgetTotal');
+    if (input && document.activeElement !== input) input.value = fmtBudgetValue(b.total);
+    $('budgetTotalHint').textContent = '총 예산 ' + fmtWon(b.total) + ' · ' + S.evalYear + '년 기준';
+    $('budgetSpentYear').textContent = '(' + S.evalYear + '년)';
+    $('budgetSpent').textContent = fmtWon(b.spent);
+    $('budgetLeft').textContent = (b.left < 0 ? '-' : '') + fmtWon(Math.abs(b.left));
+    $('budgetLeftBox').classList.toggle('over', b.over);
+    $('budgetOverBadge').hidden = !b.over;
+    $('budgetLeftSub').textContent = b.over ? ('총 예산보다 ' + fmtWon(-b.left) + ' 더 썼습니다') : '총 예산 - 현 집행액';
+    $('budgetRate').textContent = (Math.round(b.rate * 10) / 10) + '%';
+    var g = $('budgetGauge');
+    g.classList.toggle('danger', b.over);
+    g.classList.toggle('warn', !b.over && b.rate >= 80);
+    if (g.firstElementChild) g.firstElementChild.style.width = Math.max(0, Math.min(100, b.rate)) + '%';
+  }
+
+  function buildCsv() {
+    var head = ['번호', '교육일', '내부/외부', '구분', '직원', '부서', '문서번호', '교육명', '신청시간', '실제 이수시간', '예산항목', '교육비', '수료증 확인', '증빙서류', '법정·보수 연결'];
+    function q(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+    var lines = [head.map(q).join(',')];
+    S.records.forEach(function (r, i) {
+      var e = empById(r.empId);
+      lines.push([i + 1, r.date, kindDisplay(r), r.cat, e ? e.name : '(삭제된 직원)', r.dept, r.docNo, r.title, num(r.applyH), num(r.hours), r.budget, num(r.cost), r.cert ? '확인' : '미확인', evidLabel(r.evid, r.evidEtc), r.link ? linkLabel(r.link) : ''].map(q).join(','));
+    });
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+  function downloadText(name, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+  }
+
+  function addRecord() {
+    var empId = $('recEmp').value;
+    var emp = empById(empId);
+    var title = $('recTitle').value.trim();
+    var date = $('recDate').value;
+    if (!emp) { toast('직원을 먼저 추가해 주세요.'); return; }
+    if (!date) { toast('교육일을 입력해 주세요.'); return; }
+    if (!title) { toast('교육명을 입력해 주세요.'); $('recTitle').focus(); return; }
+    var kind = $('recKind').value;
+    var kindEtc = kind === OTHER_KIND ? ($('recKindEtc').value || '').trim() : '';
+    if (kind === OTHER_KIND && !kindEtc) { toast('기타 내부/외부 내용을 입력해 주세요.'); $('recKindEtc').focus(); return; }
+    var catSel = $('recCat').value;
+    var catEtc = catSel === OTHER_CAT ? ($('recCatEtc').value || '').trim() : '';
+    if (catSel === OTHER_CAT && !catEtc) { toast('구분을 직접 입력해 주세요.'); $('recCatEtc').focus(); return; }
+    var catLabel = catSel === OTHER_CAT ? catEtc : catSel;
+    var evid = [];
+    document.querySelectorAll('#recEvid .recEvidChk:checked').forEach(function (x) { evid.push(x.value); });
+    var evidEtc = evid.indexOf('기타') >= 0 ? ($('recEvidEtc').value || '').trim() : '';
+    var r = {
+      id: 'r' + (++S.seq), date: date, kind: kind, kindEtc: kindEtc, cat: catLabel, empId: empId,
+      dept: $('recDept').value.trim() || emp.dept, docNo: $('recDocNo').value.trim(), title: title,
+      applyH: Math.max(0, num($('recApplyH').value || $('recHours').value)),
+      hours: Math.max(0, num($('recHours').value)), budget: $('recBudget').value,
+      cost: Math.max(0, num($('recCost').value)), cert: $('recCert').checked, evid: evid, evidEtc: evidEtc, link: $('recLink').value || ''
+    };
+    S.records.push(r);
+    if (r.link) {
+      var p = r.link.split('|');
+      var item = itemByKey(p[1]);
+      if (empById(p[0]) && item) {
+        var c = getCell(p[0], p[1]);
+        c.state = 'done'; c.date = r.date; c.hours = num(r.hours) || num(item.hours); c.cert = !!r.cert; c.memo = '개인·직무 교육 이력 연결';
+        c.evid = evid.slice(); c.evidEtc = evidEtc;
+      }
+    }
+    persist();
+    $('recTitle').value = ''; $('recApplyH').value = ''; $('recHours').value = ''; $('recCost').value = ''; $('recCert').checked = false; $('recDocNo').value = '';
+    $('recDept').dataset.touched = '';
+    document.querySelectorAll('#recEvid .recEvidChk').forEach(function (x) { x.checked = false; });
+    $('recEvidEtc').value = ''; $('recEvidEtc').hidden = true;
+    $('recKindEtc').value = '';
+    if (kind === OTHER_KIND) { $('recKind').value = KINDS[0]; $('recKindEtcField').hidden = true; }
+    $('recCatEtc').value = '';
+    if (catSel === OTHER_CAT) { $('recCat').value = '직무'; $('recCatEtcField').hidden = true; }
+    renderAll();
+    var msg = '교육 이력을 추가했습니다.';
+    if (recYear(r) !== String(S.evalYear)) msg += ' 교육일이 ' + recYear(r) + '년이라 평가 실적 연도(' + S.evalYear + '년)의 B8에는 아직 반영되지 않습니다.';
+    toast(msg);
+  }
+
+  /* ============================================================
+     렌더: 직원 명단
+     ============================================================ */
+  function bohoHint(emp) {
+    if (emp.job === '사회복지사') return '사회복지사 보수교육 연 8시간(8평점)';
+    if (emp.job === '요양보호사') return '요양보호사 보수교육 2년 8시간';
+    if (emp.job === '영양사' || emp.job === '조리사') return '집단급식소 위생교육 연 6시간';
+    return '직종별 보수교육 없음';
+  }
+  function renderStaff() {
+    var tbl = $('staffTable');
+    $('staffCountChip').textContent = '총 ' + S.employees.length + '명';
+    var h = '<thead><tr><th>이름</th><th>부서</th><th>직책</th><th>직종</th><th>입사일</th><th>퇴사일</th><th>상태</th><th>직종별 보수교육</th><th>관리</th></tr></thead><tbody>';
+    if (!S.employees.length) {
+      h += '<tr><td colspan="9" class="empty" style="text-align:left;padding:14px">직원이 없습니다. "+ 직원 추가" 또는 "엑셀 명단 복붙 등록"으로 시작해 주세요.</td></tr>';
+    }
+    S.employees.forEach(function (e) {
+      h += '<tr data-emp="' + esc(e.id) + '">' +
+        '<td><b>' + esc(e.name) + '</b></td><td>' + esc(e.dept) + '</td><td>' + esc(e.role) + '</td><td>' + esc(e.job) + '</td>' +
+        '<td class="num">' + esc(e.hireDate || '-') + '</td><td class="num">' + esc(e.leaveDate || '-') + '</td>' +
+        '<td>' + statusBadge(e.status) + '</td><td>' + esc(bohoHint(e)) + '</td>' +
+        '<td class="acts"><button type="button" class="editbtn" data-editstaff="' + esc(e.id) + '">정보 수정</button> <button type="button" class="delbtn" data-delstaff="' + esc(e.id) + '">삭제</button></td></tr>';
+    });
+    h += '</tbody>';
+    tbl.innerHTML = h;
+  }
+
+  function openStaffModal(empId) {
+    var e = empId ? empById(empId) : null;
+    var v = e || { dept: '', role: '', name: '', job: '사회복지사', hireDate: TODAY_ISO, leaveDate: '', status: '재직' };
+    var body = '<div class="formgrid" style="grid-template-columns:1fr 1fr">' +
+      '<label class="field"><span class="lbl">이름</span><input type="text" id="sfName" value="' + esc(v.name) + '" placeholder="예: 김튼튼"></label>' +
+      '<label class="field"><span class="lbl">부서</span><input type="text" id="sfDept" value="' + esc(v.dept) + '" placeholder="예: 총무팀"></label>' +
+      '<label class="field"><span class="lbl">직책</span><input type="text" id="sfRole" value="' + esc(v.role) + '" placeholder="예: 과장"></label>' +
+      '<label class="field"><span class="lbl">직종</span><select id="sfJob">' + JOBS.map(function (j) { return '<option' + (v.job === j ? ' selected' : '') + '>' + esc(j) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span class="lbl">입사일</span><input type="date" id="sfHire" value="' + esc(v.hireDate || '') + '"></label>' +
+      '<label class="field"><span class="lbl">퇴사일 (선택)</span><input type="date" id="sfLeave" value="' + esc(v.leaveDate || '') + '"></label>' +
+      '<label class="field"><span class="lbl">상태</span><select id="sfStatus">' + STATUSES.map(function (s) { return '<option' + (v.status === s ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></label>' +
+      '</div><p class="hint">퇴사일을 넣으면 계산 인원에서 빠집니다. 직종에 따라 받아야 할 보수교육이 자동으로 표시됩니다.</p>';
+    openModal({
+      title: e ? '직원 정보 수정' : '직원 추가',
+      body: body,
+      actions: [
+        { id: 'sfCancel', label: '취소', onClick: closeModal },
+        { id: 'sfSave', label: e ? '수정 저장' : '추가', cls: 'primary', onClick: function () {
+          var name = $('sfName').value.trim();
+          if (!name) { toast('이름을 입력해 주세요.'); $('sfName').focus(); return; }
+          var data = { dept: $('sfDept').value.trim(), role: $('sfRole').value.trim(), name: name, job: $('sfJob').value,
+            hireDate: $('sfHire').value || '', leaveDate: $('sfLeave').value || '', status: $('sfStatus').value };
+          if (e) {
+            Object.keys(data).forEach(function (k) { e[k] = data[k]; });
+          } else {
+            data.id = 'e' + (++S.seq);
+            S.employees.push(data);
+            S.matrix[data.id] = {};
+          }
+          persist(); closeModal(); renderAll(); toast(e ? '직원 정보를 수정했습니다.' : '직원을 추가했습니다.');
+        } }
+      ]
+    });
+  }
+
+  function deleteStaff(id) {
+    var e = empById(id);
+    if (!e) return;
+    confirmModal('직원 삭제', '<b>' + esc(e.name) + '</b> 직원과 이 직원의 이수 매트릭스·교육 이력 연결을 함께 삭제합니다. 계속할까요?', '삭제', function () {
+      S.employees = S.employees.filter(function (x) { return x.id !== id; });
+      delete S.matrix[id];
+      S.records = S.records.filter(function (r) { return r.empId !== id; });
+      S.customItems.forEach(function (c) { if (c.target === id) c.target = 'all'; });
+      persist(); renderAll(); toast('직원을 삭제했습니다.');
+    });
+  }
+
+  function parseStaffPaste(text) {
+    var lines = String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 0; });
+    var out = [];
+    var start = 0;
+    if (lines.length && /이름|성명/.test(lines[0]) && /부서|직책|직종/.test(lines[0])) start = 1;
+    for (var i = start; i < lines.length; i++) {
+      var raw = lines[i];
+      var cells = (raw.indexOf('\t') >= 0 ? raw.split('\t') : raw.split(',')).map(function (s) { return s.trim().replace(/^"|"$/g, ''); });
+      var dept = cells[0] || '', role = cells[1] || '', name = cells[2] || '', job = cells[3] || '', hire = cells[4] || '', status = cells[5] || '';
+      var errs = [];
+      if (!name) errs.push('이름 없음');
+      if (!job) errs.push('직종 없음'); else if (JOBS.indexOf(job) < 0) errs.push('직종 확인 필요: ' + job);
+      if (!hire) errs.push('입사일 없음'); else if (!/^\d{4}-\d{2}-\d{2}$/.test(hire)) errs.push('입사일 형식(YYYY-MM-DD)');
+      if (status && STATUSES.indexOf(status) < 0) errs.push('상태 확인 필요: ' + status);
+      out.push({ line: i + 1, dept: dept, role: role, name: name, job: job, hireDate: hire, status: status || '재직', errs: errs });
+    }
+    return out;
+  }
+
+  function openPasteModal() {
+    openModal({
+      title: '엑셀 명단 복붙 등록',
+      wide: true,
+      body: '<p>엑셀에서 표 범위를 복사해 붙여 넣으세요. 열 순서는 <b>부서 · 직책 · 이름 · 직종 · 입사일 · 상태(선택)</b>입니다. 탭 또는 쉼표로 나뉜 줄을 읽고, 첫 줄이 머리글이면 건너뜁니다.</p>' +
+        '<div class="privacy-note">붙여 넣은 내용은 이 화면 안에서만 읽으며 외부로 전송되지 않습니다.</div>' +
+        '<label class="field" style="margin-top:8px"><span class="lbl">붙여 넣기</span><textarea id="pasteArea" class="paste-area" placeholder="총무팀\t과장\t김튼튼\t사회복지사\t2015-03-02\t재직"></textarea></label>' +
+        '<div class="hint">직종: ' + JOBS.join(' / ') + ' · 상태: ' + STATUSES.join(' / ') + '</div>' +
+        '<div id="pastePreview" style="margin-top:10px"></div>',
+      actions: [
+        { id: 'pasteCancel', label: '닫기', onClick: closeModal },
+        { id: 'pasteConfirm', label: '명단에 추가', cls: 'primary', onClick: function () {
+          var rows = parseStaffPaste($('pasteArea').value);
+          var ok = rows.filter(function (r) { return !r.errs.length; });
+          if (!ok.length) { toast('추가할 수 있는 줄이 없습니다. 오류 표시를 확인해 주세요.'); return; }
+          ok.forEach(function (r) {
+            var id = 'e' + (++S.seq);
+            S.employees.push({ id: id, dept: r.dept, role: r.role, name: r.name, job: r.job, hireDate: r.hireDate, leaveDate: '', status: r.status });
+            S.matrix[id] = {};
+          });
+          persist(); closeModal(); renderAll();
+          toast(ok.length + '명을 명단에 추가했습니다.' + (rows.length - ok.length ? ' (오류 ' + (rows.length - ok.length) + '줄 제외)' : ''));
+        } }
+      ],
+      onOpen: function () {
+        var ta = $('pasteArea');
+        function draw() {
+          var rows = parseStaffPaste(ta.value);
+          var el = $('pastePreview');
+          var okN = rows.filter(function (r) { return !r.errs.length; }).length;
+          $('pasteConfirm').disabled = okN === 0;
+          if (!rows.length) { el.innerHTML = '<p class="hint">붙여 넣으면 여기에 미리보기와 오류 줄이 표시됩니다.</p>'; return; }
+          var h = '<p class="hint" style="margin:0 0 6px">읽은 줄 ' + rows.length + '개 · 추가 가능 ' + okN + '개' + (rows.length - okN ? ' · <b style="color:var(--danger)">오류 ' + (rows.length - okN) + '개</b>' : '') + '</p>';
+          h += '<div class="scrollx"><table class="tbl paste-tbl" id="pasteTable"><thead><tr><th>줄</th><th>부서</th><th>직책</th><th>이름</th><th>직종</th><th>입사일</th><th>상태</th><th>결과</th></tr></thead><tbody>';
+          rows.forEach(function (r) {
+            h += '<tr' + (r.errs.length ? ' class="rowerr"' : '') + '><td class="num">' + r.line + '</td><td>' + esc(r.dept) + '</td><td>' + esc(r.role) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.job) + '</td><td>' + esc(r.hireDate) + '</td><td>' + esc(r.status) + '</td>' +
+              (r.errs.length ? '<td class="err">' + esc(r.errs.join(', ')) + '</td>' : '<td class="ok">추가 가능</td>') + '</tr>';
+          });
+          h += '</tbody></table></div>';
+          el.innerHTML = h;
+        }
+        ta.addEventListener('input', draw);
+        draw();
+      }
+    });
+  }
+
+  /* ============================================================
+     수강처·백업
+     ============================================================ */
+  function doBackup() {
+    var obj = { app: 'tuntun-edu-proto', v: 1, savedAt: new Date().toISOString(), data: S };
+    downloadText('교육대장_백업_' + TODAY_ISO.replace(/-/g, '') + '.json', JSON.stringify(obj, null, 2), 'application/json');
+    toast('JSON 백업 파일을 받았습니다.');
+  }
+  function doRestore(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var obj = JSON.parse(String(reader.result));
+        if (!obj || obj.app !== 'tuntun-edu-proto' || !obj.data) throw new Error('format');
+        S = normalize(obj.data);
+        persist();
+        $('facilityType').value = S.facility;
+        $('staffCount').value = S.staffCount;
+        $('evalYear').value = String(S.evalYear);
+        $('ddayYear').value = String(S.ddayYear);
+        $('chkExclude').checked = !!S.excludeExceptions;
+        renderAll();
+        toast('백업 파일을 불러왔습니다.');
+      } catch (e) {
+        toast('백업 파일을 읽을 수 없습니다. 이 도구에서 받은 JSON인지 확인해 주세요.');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /* ============================================================
+     전체 렌더
+     ============================================================ */
+  function renderAll() {
+    renderKpi();
+    renderB8();
+    renderDday();
+    renderMatrix();
+    renderRecOptions();
+    renderRecords();
+    renderTotals();
+    renderBudget();
+    renderStaff();
+  }
+
+  /* ============================================================
+     초기화·이벤트
+     ============================================================ */
+  function fillYearSelect(el, val) {
+    var h = '';
+    for (var y = 2026; y <= 2040; y++) h += '<option value="' + y + '"' + (y === Number(val) ? ' selected' : '') + '>' + y + '년</option>';
+    el.innerHTML = h;
+  }
+
+  function init() {
+    S = load() || seedState();
+
+    var fh = '';
+    FACILITIES.forEach(function (f) { fh += '<option' + (f === S.facility ? ' selected' : '') + '>' + esc(f) + '</option>'; });
+    $('facilityType').innerHTML = fh;
+    $('staffCount').value = S.staffCount;
+    fillYearSelect($('evalYear'), S.evalYear);
+    fillYearSelect($('ddayYear'), S.ddayYear);
+    $('chkExclude').checked = !!S.excludeExceptions;
+    $('recDate').value = TODAY_ISO;
+
+    // 탭
+    document.querySelectorAll('.tabbar [role="tab"]').forEach(function (b) {
+      b.addEventListener('click', function () { showTab(b.dataset.tab); });
+    });
+    var budgetYearLink = $('budgetYearLink');
+    if (budgetYearLink) budgetYearLink.addEventListener('click', function () {
+      showTab('summary');
+      var y = $('evalYear');
+      if (y) { y.scrollIntoView({ block: 'center' }); y.focus(); }
+    });
+
+    // 요약·평가
+    $('chkExclude').addEventListener('change', function () {
+      S.excludeExceptions = $('chkExclude').checked; persist(); renderAll();
+    });
+    $('evalYear').addEventListener('change', function () {
+      S.evalYear = Number($('evalYear').value); persist(); renderAll();
+    });
+    $('ddayYear').addEventListener('change', function () {
+      S.ddayYear = Number($('ddayYear').value); persist(); renderKpi(); renderDday();
+    });
+
+    // 법정·보수 체크
+    $('facilityType').addEventListener('change', function () {
+      S.facility = $('facilityType').value;
+      S.applyOverride = {};
+      persist(); renderAll();
+    });
+    $('staffCount').addEventListener('input', function () {
+      var v = Math.max(1, Math.round(num($('staffCount').value) || 1));
+      S.staffCount = v; persist(); renderMatrix();
+    });
+    $('reqMatrix').addEventListener('click', function (ev) {
+      var del = ev.target.closest('[data-delcustom]');
+      if (del) {
+        var key = del.getAttribute('data-delcustom');
+        var it = itemByKey(key);
+        confirmModal('기관 자체 교육 삭제', '<b>' + esc(it ? it.name : '') + '</b> 항목과 이 항목의 이수 기록을 삭제합니다.', '삭제', function () {
+          S.customItems = S.customItems.filter(function (c) { return c.key !== key; });
+          Object.keys(S.matrix).forEach(function (eid) { delete S.matrix[eid][key]; });
+          persist(); renderAll(); toast('기관 자체 교육을 삭제했습니다.');
+        });
+        return;
+      }
+      var more = ev.target.closest('.mmore');
+      if (more) { openDetail(more.dataset.emp, more.dataset.edu); return; }
+      var info = ev.target.closest('[data-iteminfo]');
+      if (info) { openDetail(null, info.getAttribute('data-iteminfo')); return; }
+      var cell = ev.target.closest('.mcell');
+      if (!cell || cell.dataset.state === 'na') return;
+      cycleCell(cell.dataset.emp, cell.dataset.edu);
+    });
+    $('reqMatrix').addEventListener('change', function (ev) {
+      var sel = ev.target.closest('.applysel');
+      if (!sel) return;
+      var key = sel.getAttribute('data-apply');
+      var val = sel.value;
+      if (APPLY_LEVELS.indexOf(val) < 0) return;
+      if (!S.applyOverride) S.applyOverride = {};
+      if (val === itemDefaultLevel(key)) delete S.applyOverride[key];
+      else S.applyOverride[key] = val;
+      persist();
+      renderAll();
+    });
+    $('addCustomEduBtn').addEventListener('click', openCustomEduModal);
+    $('satisfactionBtn').addEventListener('click', openSatisfactionModal);
+
+    // 개인·직무 교육
+    $('recKind').addEventListener('change', function () {
+      $('recKindEtcField').hidden = $('recKind').value !== OTHER_KIND;
+    });
+    $('recCat').addEventListener('change', function () {
+      var isOther = $('recCat').value === OTHER_CAT;
+      $('recCatEtcField').hidden = !isOther;
+      if (isOther) $('recCatEtc').focus();
+    });
+    $('budgetTotal').addEventListener('input', function () {
+      var el = $('budgetTotal');
+      var raw = el.value;
+      var caret = (typeof el.selectionStart === 'number') ? el.selectionStart : raw.length;
+      var digitsBefore = budgetDigits(raw.slice(0, caret)).length;
+      var formatted = fmtBudgetValue(raw);
+      el.value = formatted;
+      if (document.activeElement === el) {
+        var pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          var ch = formatted.charAt(pos);
+          if (ch >= '0' && ch <= '9') seen++;
+          pos++;
+        }
+        try { el.setSelectionRange(pos, pos); } catch (e) {}
+      }
+      S.budget = parseBudgetValue(formatted); persist(); renderBudget();
+    });
+    $('budgetTotal').addEventListener('blur', function () {
+      $('budgetTotal').value = fmtBudgetValue(S.budget);
+    });
+    $('recEvid').addEventListener('change', function () {
+      var anyOn = !!document.querySelector('#recEvid .recEvidChk[value="기타"]:checked');
+      $('recEvidEtc').hidden = !anyOn;
+    });
+    $('recEmp').addEventListener('change', function () { $('recDept').dataset.touched = ''; syncRecEmp(); });
+    $('recDept').addEventListener('input', function () { $('recDept').dataset.touched = '1'; });
+    $('recForm').addEventListener('submit', function (ev) { ev.preventDefault(); addRecord(); });
+    $('csvBtn').addEventListener('click', function () {
+      downloadText('교육이력_' + S.evalYear + '.csv', buildCsv(), 'text/csv;charset=utf-8');
+      toast('CSV 파일을 받았습니다 (UTF-8 BOM).');
+    });
+    $('recTable').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-delrec]');
+      if (!b) return;
+      var id = b.getAttribute('data-delrec');
+      S.records = S.records.filter(function (r) { return r.id !== id; });
+      persist(); renderAll(); toast('교육 이력을 삭제했습니다.');
+    });
+
+    // 직원 명단
+    $('addStaffBtn').addEventListener('click', function () { openStaffModal(null); });
+    $('staffTable').addEventListener('click', function (ev) {
+      var ed = ev.target.closest('[data-editstaff]');
+      if (ed) { openStaffModal(ed.getAttribute('data-editstaff')); return; }
+      var dl = ev.target.closest('[data-delstaff]');
+      if (dl) { deleteStaff(dl.getAttribute('data-delstaff')); }
+    });
+    $('resetExampleBtn').addEventListener('click', function () {
+      confirmModal('예시 비우고 새로 시작', '예시 직원 5명과 예시 교육 이력·매트릭스를 모두 지우고 빈 대장으로 시작합니다. 시설유형·연도 설정은 그대로 둡니다.', '비우고 시작', function () {
+        S.employees = []; S.matrix = {}; S.records = []; S.customItems = [];
+        persist(); renderAll(); toast('빈 대장으로 시작합니다. 직원을 추가해 주세요.');
+      });
+    });
+    $('pasteBtn').addEventListener('click', openPasteModal);
+
+    // 수강처·백업
+    $('backupBtn').addEventListener('click', doBackup);
+    $('restoreInput').addEventListener('change', function () {
+      doRestore(this.files && this.files[0]);
+      this.value = '';
+    });
+    $('resetAllBtn').addEventListener('click', function () {
+      confirmModal('예시 초기화', '모든 입력을 지우고 예시 직원 5명과 예시 데이터로 되돌립니다. 계속할까요?', '예시로 되돌리기', function () {
+        S = seedState();
+        persist();
+        $('facilityType').value = S.facility; $('staffCount').value = S.staffCount;
+        $('evalYear').value = String(S.evalYear); $('ddayYear').value = String(S.ddayYear);
+        $('chkExclude').checked = true;
+        renderAll(); toast('예시 데이터로 되돌렸습니다.');
+      });
+    });
+
+    // 모달 닫기
+    $('modalX').addEventListener('click', closeModal);
+    $('modalBack').addEventListener('click', closeModal);
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('modal').hidden) closeModal(); });
+
+    // 푸터 메일 복사
+    var mailBtn = document.querySelector('[data-copy-mail]');
+    if (mailBtn) {
+      mailBtn.addEventListener('click', function () {
+        var mail = mailBtn.getAttribute('data-copy-mail');
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = mail; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          ok = document.execCommand('copy');
+          ta.remove();
+        } catch (e) { ok = false; }
+        if (ok) { toast('메일 주소를 복사했습니다. ' + mail); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mail).then(function () { toast('메일 주소를 복사했습니다. ' + mail); }, function () { toast(mail); });
+        } else { toast(mail); }
+      });
+    }
+
+    renderAll();
+    showTab('staff');
+  }
+
+  /* 검증용 읽기 전용 창구 (화면 밖으로 아무것도 보내지 않음) */
+  window.EduApp = {
+    getState: function () { return JSON.parse(JSON.stringify(S)); },
+    buildCsv: buildCsv,
+    totalsFor: totalsFor,
+    budgetInfo: budgetInfo,
+    rateInfo: rateInfo,
+    certMissing: certMissing,
+    d1Info: d1Info,
+    ddayItems: ddayItems,
+    parseStaffPaste: parseStaffPaste,
+    satText: SAT_TEXT,
+    showTab: showTab,
+    itemApplyLevel: itemApplyLevel,
+    itemDefaultLevel: itemDefaultLevel,
+    evidLabel: evidLabel,
+    kindDisplay: kindDisplay,
+    KINDS: KINDS,
+    EVIDS: EVIDS,
+    APPLY_LEVELS: APPLY_LEVELS
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+/* 정시퇴근노트 공통: 카테고리 드롭다운 네비게이션 (v5) */
+(function () {
+  var nav = document.querySelector('.tt-nav');
+  if (!nav) return;
+  var menus = Array.prototype.slice.call(nav.querySelectorAll('.tt-menu'));
+  function closeAll(except) {
+    menus.forEach(function (m) {
+      if (m === except) return;
+      var b = m.querySelector('.tt-menu-btn'), d = m.querySelector('.tt-drop');
+      if (b) b.setAttribute('aria-expanded', 'false');
+      if (d) d.hidden = true;
+    });
+  }
+  menus.forEach(function (m) {
+    var b = m.querySelector('.tt-menu-btn'), d = m.querySelector('.tt-drop');
+    if (!b || !d) return;
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      var open = b.getAttribute('aria-expanded') === 'true';
+      closeAll(m);
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      d.hidden = open;
+    });
+    d.addEventListener('click', function (ev) { ev.stopPropagation(); });
+  });
+  document.addEventListener('click', function (ev) {
+    if (!nav.contains(ev.target)) closeAll(null);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') closeAll(null);
+  });
+})();
+</script>
+</body>
+</html>
