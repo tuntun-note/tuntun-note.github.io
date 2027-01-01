@@ -894,7 +894,7 @@ button.foot-link { background: transparent; text-align: left; }
   .ann-table col.c-var { width: 19%; }
 }
 
-/* ---------- Hub navigation (v3: 호봉표 <-> 사회복지시설평가 대시보드) ---------- */
+/* ---------- Hub navigation (v4: 4개 무료도구 허브) ---------- */
 .hub-nav { background: #0B162C; color: #E7EEFA; border-bottom: 1px solid rgba(127, 179, 255, .16); }
 .hub-nav-in { display: flex; align-items: center; gap: 8px; min-height: 46px; padding-top: 4px; padding-bottom: 4px; flex-wrap: wrap; }
 .hub-link {
@@ -904,10 +904,15 @@ button.foot-link { background: transparent; text-align: left; }
 }
 .hub-link:hover { background: rgba(127, 179, 255, .12); color: #fff; }
 .hub-link.is-on { background: #2563EB; color: #fff; border-color: #2563EB; }
-.hub-link:focus-visible, .hub-nav .mail-chip:focus-visible { outline: 2px solid #FFD87A; outline-offset: 2px; }
+.hub-link:focus-visible, .hub-logo:focus-visible, .hub-nav .mail-chip:focus-visible { outline: 2px solid #FFD87A; outline-offset: 2px; }
+.hub-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 9px; }
+.hub-logo img { display: block; width: 26px; height: auto; }
+.hub-logo:hover { background: rgba(127, 179, 255, .12); }
 .hub-nav .hub-mail { margin-left: auto; min-height: 36px; padding: 0 12px; font-size: 12px; }
 @media (max-width: 480px) {
   .hub-nav-in { gap: 3px; min-height: 40px; }
+  .hub-logo { width: 28px; height: 30px; }
+  .hub-logo img { width: 21px; }
   .hub-link { font-size: 11.5px; padding: 0 7px; min-height: 32px; }
   .hub-nav .hub-mail, .hub-mail { min-height: 32px; padding: 0 9px; font-size: 11px; }
 }
@@ -925,9 +930,11 @@ button.foot-link { background: transparent; text-align: left; }
 
 <nav class="hub-nav" aria-label="업무도구 허브">
   <div class="wrap hub-nav-in">
-    <a class="hub-link is-on" href="./" aria-current="page">호봉표·내 월급 계산기</a>
-    <a class="hub-link" href="./eval/">사회복지 시설평가</a>
-    <a class="hub-link" href="./diagnosis.html">업무자동화 자가진단</a>
+    <a class="hub-logo" href="./" aria-label="정시퇴근노트 홈 (호봉표·월급)"><img src="./logo-mark.png" alt="" width="26" height="22"></a>
+    <a class="hub-link is-on" href="./" aria-current="page">호봉표·월급</a>
+    <a class="hub-link" href="./eval/">시설평가</a>
+    <a class="hub-link" href="./diagnosis.html">자가진단</a>
+    <a class="hub-link" href="./leave.html">연차·근태</a>
     <button type="button" class="mail-chip hub-mail" data-copy-mail="tuntunhan84@gmail.com" aria-label="메일 문의 — 이메일 주소(tuntunhan84@gmail.com) 복사">메일 문의</button>
   </div>
 </nav>
