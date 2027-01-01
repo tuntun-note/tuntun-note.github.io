@@ -700,16 +700,38 @@ input[type="date"]:disabled { opacity: .5; }
   gtag('js', new Date());
   gtag('config', 'G-XM5231BC3K');
 </script>
-</head>
+<style>
+.tt-nav a.tt-menu-btn{text-decoration:none;flex:none}.tt-nav .tt-nav-in{flex-wrap:wrap}
+.tt-nav .tt-home{padding-inline:8px}.tt-nav .tt-training{color:#e5f0ff}
+@media(max-width:480px){.tt-nav .tt-nav-in{gap:2px;padding-inline:8px}.tt-nav a.tt-menu-btn,.tt-nav button.tt-menu-btn{padding-inline:7px;font-size:11.5px}.tt-nav .tt-logo{width:24px}}
+@media screen{
+header.site-head:has(.app-title),header.app-head,header.site-header{background:radial-gradient(ellipse at 92% 0%,#234c81 0%,transparent 64%),linear-gradient(120deg,#102844,#112b4b);padding:34px 0 38px;min-height:218px}
+header.site-head .head-in,header.app-head .head-in{display:block}
+header.site-head .brand,header.app-head .brand{align-items:flex-start;gap:13px}
+header.site-head h1.app-title,header.app-head h1.app-title{font-size:clamp(25px,4vw,41px);line-height:1.25;margin:14px 0 0;color:#fff;-webkit-text-stroke:0}
+header .app-title .t-sep{display:none}header .app-title .t-sub{display:block;color:#b9d8ff;font-size:clamp(14px,1.8vw,19px);margin-top:10px;font-weight:650}
+header .brand-kicker{font-size:13px}header .head-lead{font-size:13px;line-height:1.7;margin-top:12px}
+header.site-header .compact-banner{max-width:1080px;margin:auto;padding:0 24px;display:flex;align-items:flex-start;gap:13px;min-height:0}
+header.site-header .banner-title{display:block}header.site-header .banner-title h1{font-size:clamp(25px,4vw,41px);line-height:1.25;margin:14px 0 0;white-space:normal}
+header.site-header .banner-subtitle{display:block;font-size:clamp(14px,1.8vw,19px);margin-top:10px;color:#b9d8ff;white-space:normal}header.site-header .bt-sep{display:none}
+@media(max-width:600px){header.site-head:has(.app-title),header.app-head,header.site-header{padding:23px 0 25px;min-height:0}header.site-head .brand,header.app-head .brand{gap:9px}header .brand-logo{height:34px}header.site-header .compact-banner{padding-inline:16px}header.site-header .brand-mark{width:36px;height:auto}header .head-lead{font-size:12px}}
+}
+
+/* Header notice: align the badge and legal-basis text on the same centerline. */
+header.site-head .head-meta{display:flex;align-items:center;gap:9px 12px;flex-wrap:wrap;margin-top:14px}
+header.site-head .head-meta .head-chip{margin:0;flex:none;line-height:1.4}
+header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
+@media(max-width:540px){header.site-head .head-meta .head-lead{flex-basis:100%}}
+</style></head>
 <body>
 
 <nav class="tt-nav" aria-label="업무도구 허브">
   <div class="tt-nav-in">
-    <a class="tt-logo" href="./" aria-label="정시퇴근노트 홈 (호봉표·월급)"><img src="./logo-mark.png" alt="" width="26" height="22"></a>
+    <a class="tt-logo" href="./index.html" aria-label="정시퇴근노트 홈"><img src="./logo-mark.png" alt="" width="26" height="22"></a><a class="tt-menu-btn tt-home" href="./index.html">홈</a>
     <div class="tt-menu">
       <button type="button" class="tt-menu-btn is-on" aria-expanded="false" aria-haspopup="true" aria-controls="ttMenuHr">인사·노무 <span class="tt-caret" aria-hidden="true">▾</span></button>
       <div class="tt-drop" id="ttMenuHr" hidden>
-        <a class="tt-drop-link" href="./">호봉표·월급</a>
+        <a class="tt-drop-link" href="./salary.html">호봉표·월급</a>
         <a class="tt-drop-link is-cur" href="./leave.html" aria-current="page">연차·근태</a>
         <a class="tt-drop-link" href="./education.html">직원 교육</a>
       </div>
@@ -717,11 +739,11 @@ input[type="date"]:disabled { opacity: .5; }
     <div class="tt-menu">
       <button type="button" class="tt-menu-btn" aria-expanded="false" aria-haspopup="true" aria-controls="ttMenuAuto">평가·자동화 <span class="tt-caret" aria-hidden="true">▾</span></button>
       <div class="tt-drop" id="ttMenuAuto" hidden>
-        <a class="tt-drop-link" href="./eval/">시설평가</a>
+        <a class="tt-drop-link" href="./eval/index.html">시설평가</a>
         <a class="tt-drop-link" href="./diagnosis.html">자가진단</a>
       </div>
     </div>
-    <span class="tt-now">지금 보는 도구 · 연차·근태</span>
+    <a class="tt-menu-btn tt-training" href="./training.html">강의·컨설팅</a><span class="tt-now">지금 보는 도구 · 연차·근태</span>
   </div>
 </nav>
 
@@ -741,7 +763,7 @@ input[type="date"]:disabled { opacity: .5; }
   </div>
 </header>
 
-<nav class="tabbar" role="tablist" aria-label="화면 전환">
+<aside style="max-width:1040px;margin:10px auto;padding:11px 15px;background:#fff4dc;color:#704608;border:1px solid #efd69c;border-radius:10px;font-size:13px;line-height:1.6"><b>산정 참고:</b> 직원대장의 연간 발생·잔여는 예정 발생분과 입력한 이월분을 포함한 관리용 수치입니다. 현재 사용 가능분, 발생분별 사용기간·소멸일은 별도 확인하세요. 월별 근태는 월~금 기준(공휴일과 교대근무 미반영), 연장 한도는 기관 내부 관리 기준이며 법정 주간 한도 판정이 아닙니다.</aside><nav class="tabbar" role="tablist" aria-label="화면 전환">
   <button type="button" role="tab" id="tab-calc" data-tab="calc" aria-selected="true" aria-controls="panel-calc">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1.5M12 12h1.5M15.5 12h.01M8.5 15.5h1.5M12 15.5h1.5M15.5 15.5h.01"/></svg>
     내 연차
@@ -1134,7 +1156,7 @@ input[type="date"]:disabled { opacity: .5; }
           <span>정시퇴근노트 | 튼튼샘</span>
         </div>
         <p class="ttf-line">사회복지 현장 20년 · 우리 기관 업무를 아는 자동화 파트너</p>
-        <div class="ttf-links">
+        <div class="ttf-links"><a class="ttf-link" href="./training.html"><span class="ttf-name">강의·컨설팅</span><span class="ttf-id">교육 문의</span></a>
           <a class="ttf-link" data-link="instagram" href="https://www.instagram.com/tuntun.note/" target="_blank" rel="noopener noreferrer"><span class="ttf-name">인스타그램</span><span class="ttf-id">@tuntun.note</span></a>
           <button type="button" class="ttf-link" data-copy-mail="tuntunhan84@gmail.com" aria-label="메일 — 이메일 주소(tuntunhan84@gmail.com) 복사"><span class="ttf-name">메일</span><span class="ttf-id">tuntunhan84@gmail.com</span></button>
           <a class="ttf-link" data-link="blog" href="https://blog.naver.com/tuntun-note" target="_blank" rel="noopener noreferrer"><span class="ttf-name">네이버 블로그</span><span class="ttf-id">blog.naver.com/tuntun-note</span></a>
@@ -1689,7 +1711,7 @@ function renderCalcOut(){
 
   /* ---------- HERO ---------- */
   const basisName = res.basis === 'fiscal' ? '회계연도 기준' : '입사일 기준';
-  let heroLabel = res.Y + '년 발생 연차';
+  let heroLabel = res.Y + '년 발생 연차 (예정 포함)';
   let bigNum = fmtNum(res.days);
   let sub = '';
   let ddayBox = '';
@@ -1712,11 +1734,11 @@ function renderCalcOut(){
       sub += '<br>' + res.Y + '년 한 해 발생 예정: <b>' + fmtNum(res.yearPlan.days) + '일</b> (월차 ' + res.yearPlan.monthly + '일 + 1년차 ' + res.yearPlan.annual + '일)';
     }
   } else if (res.state === 'preGrant'){
-    heroLabel = res.Y + '년 발생 연차';
+    heroLabel = res.Y + '년 발생 연차 (예정 포함)';
     bigNum = '0';
     sub = '입사 첫해입니다. 회계연도 기준 첫 부여는 다음 해 1월 1일에 전년 재직일수에 비례해 부여됩니다.';
   } else if (res.state === 'lowatt'){
-    heroLabel = res.Y + '년 발생 연차';
+    heroLabel = res.Y + '년 발생 연차 (예정 포함)';
     bigNum = '0';
     sub = '전년도 출근율이 80% 미만이면 15일이 부여되지 않고, 1개월 개근 시 1일의 월차만 발생합니다.';
   } else {
@@ -1734,6 +1756,7 @@ function renderCalcOut(){
     }
   }
 
+  if (res.grantDate && res.grantDate > today) sub += '<br><b>아직 발생하지 않은 연차입니다. 아래 잔여·소진율은 예정량 기준이며 현재 사용 가능 잔여일이 아닙니다.</b>';
   const rate = res.rate;
   const gcls = rate >= 95 ? 'danger' : (rate >= 80 ? 'warn' : '');
   html += '<div class="card hero">'
@@ -1747,7 +1770,7 @@ function renderCalcOut(){
     + '</div>'
     + '<div class="kpi-row">'
     + '  <div class="kpi"><span>이번 기간 사용</span><strong>' + esc(fmtDecNum(res.usedDays)) + '<em>일</em></strong><small>' + esc(kpiSmall(res.usedDays, res.usedMin, res.dailyHours)) + '</small></div>'
-    + '  <div class="kpi"><span>잔여</span><strong>' + esc(fmtDecNum(res.remainingDays)) + '<em>일</em></strong><small>' + esc(kpiSmall(res.remainingDays, res.remainingMin, res.dailyHours)) + '</small></div>'
+    + '  <div class="kpi"><span>' + (res.grantDate && res.grantDate > today ? '예정량 차감 후' : '기간 잔여') + '</span><strong>' + esc(fmtDecNum(res.remainingDays)) + '<em>일</em></strong><small>' + esc(kpiSmall(res.remainingDays, res.remainingMin, res.dailyHours)) + '</small></div>'
     + '  <div class="kpi gauge-kpi"><span>소진율 <b>' + rate + '%</b></span>'
     + '    <div class="gauge ' + gcls + '" role="img" aria-label="연차 소진율 ' + rate + '%"><span style="width:' + rate + '%"></span></div>'
     + '    <div class="gauge-legend"><span>사용 ' + esc(fmtDecNum(res.usedDays)) + '일</span><span>발생 ' + fmtNum(res.days) + '일</span></div>'
@@ -2100,7 +2123,15 @@ function renderLedger(){
     let daysEm;
     if (info.carryDays !== 0) daysEm = '기본 ' + fmtNum(info.entDays) + '일 · 이월/조정 ' + (info.carryDays > 0 ? '+' : '') + fmtDecNum(info.carryDays) + '일';
     else daysEm = fmtDecNum(info.days * info.daily) + '시간' + (info.isShort ? ' 환산' : '');
-    const daysTxt = esc(fmtDecNum(info.days)) + '일<em>' + esc(daysEm) + '</em>';
+    let grantBreak = '';
+    if (st.basis === 'anniv' && info.ent.list){
+      const list = info.ent.list;
+      const already = sum(list.filter(g => g.date <= today).map(g => g.days));
+      const planned = sum(list.filter(g => g.date > today).map(g => g.days));
+      grantBreak = '<em>해당연도 발생 ' + already + '일 · 예정 ' + planned + '일</em>' +
+        list.map(g => '<em>' + fmtDot(g.date) + ' · ' + g.days + '일 ' + (g.date > today ? '(예정)' : '(발생)') + ' / 기한 ' + fmtDot(g.end) + '</em>').join('');
+    }
+    const daysTxt = esc(fmtDecNum(info.days)) + '일<em>' + esc(daysEm) + '</em>' + grantBreak;
     const usedDur = durStr(info.usedMins, info.daily), remDur = durStr(info.remainingMins, info.daily);
     const usedDec = decExactStr(info.usedMins, info.daily), remDec = decExactStr(info.remainingMins, info.daily);
     const usedTxt = info.usedMins <= 0 ? '<span class="dec">0일</span>' : ('<span class="dec">' + esc(usedDur) + '</span>' + (usedDec === usedDur ? '' : '<em>' + esc(usedDec) + '</em>'));
@@ -2125,9 +2156,9 @@ function renderLedger(){
       + '  <div><dt>입사일</dt><dd>' + fmtDot(info.hire) + '<em>' + esc(info.tenure) + (info.leave ? ' · 퇴사일 ' + fmtKoDot(info.leave) : '') + '</em></dd></div>'
       + '  <div><dt>근무형태</dt><dd class="wt-text">' + esc(info.workText) + '<em>주 ' + fmtNum(info.weekly) + '시간 · 일 ' + fmtNum(info.daily) + '시간 기준</em></dd></div>'
       + '  <div><dt>부여 기준</dt><dd>' + (st.basis === 'fiscal' ? '회계연도' : '입사일') + '<em>' + esc(basisEm) + '</em></dd></div>'
-      + '  <div><dt>' + info.year + '년 발생</dt><dd>' + daysTxt + '</dd></div>'
+      + '  <div><dt>' + info.year + '년 발생·예정</dt><dd>' + daysTxt + '</dd></div>'
       + '  <div><dt>사용</dt><dd>' + usedTxt + '</dd></div>'
-      + '  <div><dt>잔여</dt><dd class="' + remCls + '">' + remTxt + '</dd></div>'
+      + '  <div><dt>연간 계획 잔여</dt><dd class="' + remCls + '">' + remTxt + '</dd></div>'
       + '</dl>'
       + '<div class="sline"><span>' + firstTxt + '</span><span>' + secondTxt + '</span><span>소멸 ' + fmtDot(info.expiry) + '</span></div>'
       + promoCheckHtml(st, info, today)
@@ -2233,7 +2264,7 @@ function specifyText(mins, dailyHours, E){
   if (remMin > 0){
     parts.push(fmtKoDot(dates[0]) + ' ' + durStr(remMin, dailyHours) + ' (' + decStr(remMin, dailyHours) + ')');
   }
-  return parts.join(' / ') + ' (공휴일·기관 휴무일 제외)';
+  return parts.join(' / ') + ' (월~금 기준 예시 · 공휴일·기관 휴무일은 별도 확인)';
 }
 function buildNotice(staffId, which){
   const st = state.staff.find(s => s.id === staffId);
@@ -2508,7 +2539,7 @@ function renderAttend(){
       + '<span class="cd">' + d + '</span>' + (chipsHtml ? '<span class="chips">' + chipsHtml + '</span>' : '') + otHtml + '</div>';
   }
   document.getElementById('calGrid').innerHTML = cal;
-  document.getElementById('calMonthLabel').textContent = y + '년 ' + m + '월 · 평일 ' + workdays + '일';
+  document.getElementById('calMonthLabel').textContent = y + '년 ' + m + '월 · 월~금 ' + workdays + '일 (공휴일 미차감)';
   document.getElementById('tblMonthLabel').textContent = y + '년 ' + m + '월';
   document.getElementById('logMonthLabel').textContent = y + '년 ' + m + '월 · ' + mlogs.length + '건';
   const yearChip = document.getElementById('attendYearChip');
