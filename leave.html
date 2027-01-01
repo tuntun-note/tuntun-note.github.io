@@ -763,7 +763,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
   </div>
 </header>
 
-<aside style="max-width:1040px;margin:10px auto;padding:11px 15px;background:#fff4dc;color:#704608;border:1px solid #efd69c;border-radius:10px;font-size:13px;line-height:1.6"><b>산정 참고:</b> 직원대장의 연간 발생·잔여는 예정 발생분과 입력한 이월분을 포함한 관리용 수치입니다. 현재 사용 가능분, 발생분별 사용기간·소멸일은 별도 확인하세요. 월별 근태는 월~금 기준(공휴일과 교대근무 미반영), 연장 한도는 기관 내부 관리 기준이며 법정 주간 한도 판정이 아닙니다.</aside><nav class="tabbar" role="tablist" aria-label="화면 전환">
+<aside style="max-width:1040px;margin:10px auto;padding:11px 15px;background:#fff4dc;color:#704608;border:1px solid #efd69c;border-radius:10px;font-size:13px;line-height:1.6"><b>산정 참고:</b> 직원대장의 연간 발생·잔여는 예정 발생분과 입력한 이월분을 포함한 관리용 수치입니다. 현재 사용 가능분, 발생분별 사용기간·소멸일은 별도 확인하세요. 월별 근태는 2027년 월력요항 및 직원별 근무표 설정 기준, 연장 한도는 기관 내부 관리 기준이며 법정 주간 한도 판정이 아닙니다.</aside><nav class="tabbar" role="tablist" aria-label="화면 전환">
   <button type="button" role="tab" id="tab-calc" data-tab="calc" aria-selected="true" aria-controls="panel-calc">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1.5M12 12h1.5M15.5 12h.01M8.5 15.5h1.5M12 15.5h1.5M15.5 15.5h.01"/></svg>
     내 연차
@@ -896,7 +896,12 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
         </div>
       </div>
     </div>
-    <div id="staffList" class="staff-list"></div>
+    <div class="card"><div class="card-head"><h2>실제 부여분·사용 가능 연차</h2><span class="chip-soft">기관 확인 후 등록</span></div>
+<p class="hint">기존 연간 계획 잔여와 별도로 실제로 부여 확정된 연차의 발생일·사용 기한·시간을 등록합니다. 사용일에 유효한 부여분 중 기한이 빠른 순으로 차감합니다. 기관의 차감 순서·이월·정산 기준이 다르면 확인 후 조정하세요.</p>
+<div class="fgrid"><label class="field"><span class="lbl">직원</span><select id="grantStaff"></select></label><label class="field"><span class="lbl">잔여 조회 기준일</span><input type="date" id="grantAsOf"></label></div>
+<div class="fgrid"><label class="field"><span class="lbl">발생일</span><input type="date" id="grantStart"></label><label class="field"><span class="lbl">사용 기한 (포함)</span><input type="date" id="grantEnd"></label><label class="field"><span class="lbl">부여 시간 (시간 단위)</span><input type="number" min="0.5" max="1000" step="0.5" id="grantHours"></label><label class="field"><span class="lbl">기준·메모</span><input id="grantMemo" placeholder="예: 정기 부여, 이월"></label></div>
+<div class="btnrow"><button class="btn primary" id="grantAdd" type="button">확정 부여분 등록</button><button class="btn" id="grantSuggest" type="button">기존 산정 예정분 참고하기</button></div><div id="grantSuggestion" class="hint"></div><div id="grantReport" style="margin-top:12px"></div></div>
+<div id="staffList" class="staff-list"></div>
   </section>
 
   <!-- ============ TAB 3 : 월별 근태·연장·지각 (인사 담당자용) ============ -->
@@ -919,6 +924,15 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
       </div>
     </div>
 
+    <div class="card" id="scheduleCard"><div class="card-head"><h2>직원별 월간 근무표·공휴일</h2><span class="chip-soft">예정 근무 기준</span></div>
+<p class="hint">2027년 공식 월력요항 공휴일 기본 반영. 다른 연도 또는 임시공휴일·기관 휴무일은 직접 등록하세요. <a href="https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431" target="_blank" rel="noopener">2027년 월력요항(우주항공청)</a></p>
+<div class="fgrid"><label class="field"><span class="lbl">직원</span><select id="scheduleStaff"></select></label><label class="field"><span class="lbl">근무 방식</span><select id="scheduleMode"><option value="weekly">요일별 근무</option><option value="shift">교대·개별 근무표</option></select></label></div>
+<div id="scheduleWeekWrap"><span class="lbl">요일별 근무시간 (휴무 0, 월~일)</span><div id="scheduleWeek" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:6px"></div></div>
+<label class="field" style="margin-top:10px"><span class="lbl">날짜별 예외 및 교대 근무시간 (엑셀 복사 가능)</span><textarea id="scheduleDates" rows="5" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px" placeholder="2027-01-02	주간	8&#10;2027-01-03	야간	8&#10;2027-01-04	비번	0"></textarea></label>
+<p class="hint">날짜, 근무명, 시간 순서(탭 또는 쉼표) · 교대 방식에서는 명시된 날짜만 근무일로 계산합니다. 공휴일 근무도 직접 입력할 수 있습니다.</p>
+<button id="scheduleSave" type="button" class="btn primary">선택 월 근무표 저장</button>
+<label class="field" style="margin-top:14px"><span class="lbl">기관 휴무일 추가/수정 (조회 연도 전체)</span><textarea id="scheduleHolidays" rows="3" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px" placeholder="2027-05-10,기관 휴무"></textarea></label>
+<button id="holidaySave" type="button" class="btn">기관 휴무일 저장</button><p id="scheduleSummary" class="hint"></p></div>
     <div class="card">
       <div class="card-head cal-head">
         <h2>팀 휴가·연장 캘린더 <span class="muted" id="calMonthLabel"></span></h2>
@@ -956,7 +970,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
       <p class="person-title" id="personTitle" hidden></p>
       <div class="scrollx" id="teamWrap"><table class="tbl" id="attTable"></table></div>
       <div class="scrollx" id="personWrap" hidden><table class="tbl" id="personTable"></table></div>
-      <p class="hint" id="attHint">출근일 = 평일(월~금) 수 − 연차 사용일 − 연차 외 휴가일 (반차·반반차는 일수 비례). 지각은 횟수·누적 분, 연장근로는 당월 시간과 연간 누적을 함께 보여 줍니다.</p>
+      <p class="hint" id="attHint">출근 환산일은 등록된 예정 근무일에서 해당 날짜의 휴가를 차감한 참고값입니다. 출퇴근 실기록·미등록 휴가·결근은 자동 판단하지 않습니다. 지각은 횟수·누적 분, 연장근로는 당월 시간과 연간 누적을 함께 보여 줍니다.</p>
     </div>
 
     <div class="card" id="addLogCard">
@@ -1489,7 +1503,9 @@ const STORE = {
   types: 'leave_v1_types',
   ot: 'leave_v1_ot',
   logs: 'leave_v1_logs',
-  promo: 'leave_v1_promo'
+  promo: 'leave_v1_promo',
+  schedules: 'leave_v1_schedules',
+  confirmedGrants: 'leave_v1_confirmed_grants'
 };
 const LEGACY_WORK = {
   A: { text: '전일제', h: 40 },
@@ -1533,6 +1549,7 @@ function defaultState(){
       { id: 't8', name: '장기근속휴가', pay: '유급', note: '근속 연수별 부여 (예: 5년 3일)' }
     ],
     ot: { limit: 180 },
+    schedules: { holidays:{}, months:{} }, confirmedGrants: {},
     logs: [
       { id: 'l01', date: '2027-01-05', staffId: 's1', kind: 'annual', unit: 'full', mins: 480, memo: '개인 사정', approved: true, proof: true },
       { id: 'l02', date: '2027-01-06', staffId: 's3', kind: 'annual', unit: 'half', mins: 240, memo: '오전 반차' },
@@ -1606,6 +1623,9 @@ function loadState(){
   state.logs = state.logs.filter(l => l && l.id && l.staffId && typeof l.date === 'string');
   state.types = state.types.filter(t => t && t.id && t.name);
   state.promo = normalizePromo(state.promo);
+  if(!state.schedules || typeof state.schedules!=='object') state.schedules={};
+  state.schedules.holidays=state.schedules.holidays||{}; state.schedules.months=state.schedules.months||{};
+  if(!state.confirmedGrants || typeof state.confirmedGrants!=='object') state.confirmedGrants={};
 }
 /* 구버전(A/B/C 근무형태·stage) 저장값을 v2 구조로 옮깁니다 */
 function normalizeStaffList(list){
@@ -2082,6 +2102,7 @@ function promoCheckHtml(st, info, today){
 }
 
 function renderLedger(){
+  renderGrantPanel();
   const today = todayDate();
   const yearSel = document.getElementById('ledgerYear');
   if (yearSel && +yearSel.value !== ledgerYear) yearSel.value = String(ledgerYear);
@@ -2175,11 +2196,10 @@ function renderLedger(){
 function quickUse(staffId, unit){
   const st = state.staff.find(s => s.id === staffId);
   if (!st) return;
-  const dh = weeklyOf(st) / 5;
-  const mins = unitMinutes(unit, dh);
-  if (!(mins > 0)) return;
-  const today = todayDate();
-  const dateStr = (ledgerYear === today.getFullYear()) ? fmtDash(today) : (ledgerYear + '-01-01');
+  const today=todayDate();
+  if(ledgerYear!==today.getFullYear()){showToast('다른 연도 기록은 월별 근태에서 실제 날짜를 선택해 등록하세요.');return;}
+  const dateStr=fmtDash(today);const scheduled=scheduledMinutes(st,dateStr);if(!scheduled){showToast('오늘은 예정 근무일이 아닙니다. 월별 근태에서 날짜를 확인하세요.');return;}
+  const dh=scheduled/60; const mins=unitMinutes(unit,dh);if(!(mins>0)||mins>scheduled)return;
   state.logs.push({ id: 'l' + Date.now().toString(36) + Math.floor(Math.random() * 100), date: dateStr, staffId: staffId, kind: 'annual', unit: unit, mins: mins, memo: '관리대장 빠른 기록' });
   save('logs');
   showToast(st.name + ' · ' + unitName(unit) + '(' + fmtNum(mins / 60) + '시간, ' + decExactStr(mins, dh) + ') 사용을 기록했습니다');
@@ -2366,10 +2386,75 @@ function openNotice(staffId, which){
 /* ================================================================
    PART 5 · 탭 3 월별 근태·연장·지각
    ================================================================ */
+const PUBLIC_2027={
+ '2027-01-01':'신정','2027-02-06':'설 연휴','2027-02-07':'설날','2027-02-08':'설 연휴','2027-02-09':'대체공휴일','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-03':'대체공휴일','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'대체공휴일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일'};
+function holidayName(date){return state.schedules.holidays[date]||PUBLIC_2027[date]||'';}
+function scheduleKey(st,y,m){return st.id+'|'+y+'-'+pad(m);}
+function scheduleOf(st,y,m){return state.schedules.months[scheduleKey(st,y,m)]||{mode:'weekly',week:[0,1,2,3,4,5,6].map(i=>i===0||i===6?0:weeklyOf(st)/5),dates:{}};}
+function scheduledMinutes(st,date) {
+ const d=parseYMD(date);if(!st||!d||date<st.hireDate||(st.leaveDate&&date>st.leaveDate))return 0;
+ const cfg=scheduleOf(st,d.getFullYear(),d.getMonth()+1), override=cfg.dates&&cfg.dates[date];
+ if(override) return Math.max(0, Math.round(+override.hours*60)||0);
+ if(cfg.mode==='shift'||holidayName(date))return 0;
+ return Math.max(0,Math.round((+cfg.week[d.getDay()]||0)*60));
+}
+function scheduledDays(st,y,m){let n=0;for(let i=1;i<=new Date(y,m,0).getDate();i++)if(scheduledMinutes(st,fmtDash(new Date(y,m-1,i)))>0)n++;return n;}
+function plannedAttendance(st,y,m,logs){
+ let n=0;for(let i=1;i<=new Date(y,m,0).getDate();i++){
+  const d=fmtDash(new Date(y,m-1,i)),mins=scheduledMinutes(st,d);if(!mins)continue;
+  const daily=logs.filter(l=>l.date===d);
+  const used=daily.reduce((sum,l)=>sum+(l.kind==='annual'?logMins(l):l.kind==='other'?Math.min(1,Math.max(0,+l.days||0))*mins:0),0);
+  n+=Math.max(0,1-Math.min(1,used/mins));
+ }return r4(n);
+}
+function grantRows(st){return (state.confirmedGrants[st.id]||[]).filter(g=>g&&parseYMD(g.start)&&parseYMD(g.end)&&g.start<=g.end&&g.minutes>0);}
+function grantBalance(st,asof){
+ const cutoff=st.leaveDate&&st.leaveDate<asof?st.leaveDate:asof;
+ const rows=grantRows(st).map(g=>({...g,used:0})).sort((a,b)=>a.end.localeCompare(b.end)||a.start.localeCompare(b.start)||a.id.localeCompare(b.id));
+ let unallocated=0;
+ const first=rows.length?rows.map(r=>r.start).sort()[0]:null;
+ const logs=state.logs.filter(l=>l.staffId===st.id&&l.kind==='annual'&&(!first||l.date>=first)&&l.date<=cutoff).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+ for(const l of logs){let mins=Math.max(0,logMins(l));for(const r of rows){if(r.start>l.date||r.end<l.date)continue;const take=Math.min(mins,Math.max(0,r.minutes-r.used));r.used+=take;mins-=take;if(mins<=0)break;}unallocated+=mins;}
+ const avail=rows.filter(r=>r.start<=cutoff&&r.end>=cutoff).reduce((n,r)=>n+Math.max(0,r.minutes-r.used),0);
+ return {rows,unallocated,avail,first,cutoff};
+}
+function fillStaffChoice(id){const e=document.getElementById(id);if(!e)return;const old=e.value;e.innerHTML=state.staff.map(st=>'<option value="'+esc(st.id)+'">'+esc(st.name)+' · '+esc(st.dept)+'</option>').join('');if(state.staff.some(x=>x.id===old))e.value=old;return state.staff.find(x=>x.id===e.value);}
+function renderGrantPanel(){
+ const st=fillStaffChoice('grantStaff'), host=document.getElementById('grantReport');if(!st){host.textContent='직원을 먼저 등록하세요.';return;}
+ const asof=document.getElementById('grantAsOf');if(!asof.value)asof.value=fmtDash(todayDate());
+ const r=grantBalance(st,asof.value);
+ host.innerHTML='<p><b>기준일 사용 가능: '+(r.rows.length?esc(durStr(r.avail,staffDaily(st.id)))+' ('+fmtDecNum(r.avail/60)+'시간)':'확정 부여분 미등록')+'</b> · 미배분 사용 '+fmtDecNum(r.unallocated/60)+'시간</p><p class="hint">기록된 사용 중 가장 이른 등록 부여일 이후만 계산합니다. 그 이전 사용, 날짜 없는 사용조정, 기관별 배분순서 및 퇴직정산은 별도 확인하세요.</p>'+(r.rows.length?'<div class="scrollx"><table class="tbl"><thead><tr><th>발생일</th><th>기한</th><th>부여(h)</th><th>차감(h)</th><th>잔여(h)</th><th>상태</th><th>메모</th><th></th></tr></thead><tbody>'+r.rows.map(g=>'<tr><td>'+esc(g.start)+'</td><td>'+esc(g.end)+'</td><td>'+fmtDecNum(g.minutes/60)+'</td><td>'+fmtDecNum(g.used/60)+'</td><td>'+fmtDecNum(Math.max(0,g.minutes-g.used)/60)+'</td><td>'+(g.start>r.cutoff?'예정':g.end<r.cutoff?'기한 경과':'사용기간')+'</td><td>'+esc(g.memo||'')+'</td><td><button class="btn sm" data-grant-del="'+esc(g.id)+'">삭제</button></td></tr>').join('')+'</tbody></table></div>':'');
+}
+function renderSchedulePanel(){
+ const st=fillStaffChoice('scheduleStaff');if(!st){document.getElementById('scheduleSummary').textContent='직원을 먼저 등록하세요.';return;}
+ const cfg=scheduleOf(st,ledgerYear,attendMonth);
+ document.getElementById('scheduleMode').value=cfg.mode; document.getElementById('scheduleWeekWrap').hidden=cfg.mode==='shift';
+ document.getElementById('scheduleWeek').innerHTML=[1,2,3,4,5,6,0].map(i=>'<label class="field"><span class="lbl">'+['일','월','화','수','목','금','토'][i]+'</span><input data-week="'+i+'" type="number" min="0" max="24" step="0.5" value="'+(+cfg.week[i]||0)+'"></label>').join('');
+ document.getElementById('scheduleDates').value=Object.keys(cfg.dates||{}).sort().map(d=>d+'\t'+cfg.dates[d].label+'\t'+cfg.dates[d].hours).join('\n');
+ document.getElementById('scheduleHolidays').value=Object.keys(state.schedules.holidays).filter(d=>d.startsWith(ledgerYear+'-')).sort().map(d=>d+','+state.schedules.holidays[d]).join('\n');
+ document.getElementById('scheduleSummary').textContent=st.name+' · '+ledgerYear+'년 '+attendMonth+'월 예정 근무 '+scheduledDays(st,ledgerYear,attendMonth)+'일 · '+(ledgerYear===2027?'공식 공휴일 반영':'공식 공휴일 미제공 연도: 직접 등록 필요');
+}
+function bindAdvanced(){
+ const $=id=>document.getElementById(id);
+ $('grantStaff').addEventListener('change',()=>{$('grantSuggestion').textContent='';renderGrantPanel();});$('grantAsOf').addEventListener('change',renderGrantPanel);
+ $('grantAdd').addEventListener('click',()=>{const st=state.staff.find(x=>x.id===$('grantStaff').value),start=$('grantStart').value,end=$('grantEnd').value,h=+$('grantHours').value;
+ if(!st||!parseYMD(start)||!parseYMD(end)||start>end||start<st.hireDate||!(h>0&&h<=1000)){showToast('직원·발생일·기한·부여 시간을 확인하세요.');return;}
+ const arr=state.confirmedGrants[st.id]||(state.confirmedGrants[st.id]=[]);if(arr.some(g=>g.start===start&&g.end===end&&g.minutes===Math.round(h*60))){showToast('동일한 부여분이 이미 등록돼 있습니다.');return;}
+ arr.push({id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),start,end,minutes:Math.round(h*60),memo:$('grantMemo').value});save('confirmedGrants');$('grantHours').value='';renderGrantPanel();});
+ $('grantSuggest').addEventListener('click',()=>{const st=state.staff.find(x=>x.id===$('grantStaff').value);if(!st)return;const e=yearEntitlement(parseYMD(st.hireDate),ledgerYear,st.basis,true);$('grantSuggestion').textContent=ledgerYear+'년 기존 계획 '+fmtDecNum(e.days)+'일 (개근·출근율 충족 가정). '+(e.list?e.list.map(g=>fmtDash(g.date)+'~'+fmtDash(g.end)+' '+g.days+'일').join(' / '):'회계연도 계획 기준. 월 개근분 및 실제 기관 부여 내역 별도 확인.')+' · 실제 부여분은 위에 직접 등록하세요.';});
+ $('grantReport').addEventListener('click',ev=>{const b=ev.target.closest('[data-grant-del]');if(!b)return;const id=$('grantStaff').value;openConfirm('부여분 삭제','이 부여분을 삭제하면 차감 배분이 다시 계산됩니다.','삭제',true,()=>{state.confirmedGrants[id]=(state.confirmedGrants[id]||[]).filter(g=>g.id!==b.dataset.grantDel);save('confirmedGrants');renderGrantPanel();});});
+ $('scheduleStaff').addEventListener('change',renderSchedulePanel);
+ $('scheduleMode').addEventListener('change',()=>{$('scheduleWeekWrap').hidden=$('scheduleMode').value==='shift';});
+ $('scheduleSave').addEventListener('click',()=>{const st=state.staff.find(x=>x.id===$('scheduleStaff').value);if(!st)return;let week=Array(7).fill(0),dates={};for(const inp of $('scheduleWeek').querySelectorAll('[data-week]')){const n=+inp.value;if(!Number.isFinite(n)||n<0||n>24){showToast('요일별 시간은 0~24시간입니다.');return;}week[+inp.dataset.week]=n;}
+ const pre=ledgerYear+'-'+pad(attendMonth)+'-';for(const line of $('scheduleDates').value.split(/\r?\n/).filter(x=>x.trim())){const a=line.split(/\t|,/).map(x=>x.trim());const h=+a[2];if(a.length!==3||!parseYMD(a[0])||!a[0].startsWith(pre)||!a[1]||!a[2]||!Number.isFinite(h)||h<0||h>24||dates[a[0]]){showToast('날짜·근무명·시간 형식 또는 조회 월/중복을 확인하세요.');return;}dates[a[0]]={label:a[1],hours:h};}
+ state.schedules.months[scheduleKey(st,ledgerYear,attendMonth)]={mode:$('scheduleMode').value,week,dates};save('schedules');renderAttend();showToast('근무표를 저장했습니다.');});
+ $('holidaySave').addEventListener('click',()=>{let incoming={};for(const line of $('scheduleHolidays').value.split(/\r?\n/).filter(x=>x.trim())){const a=line.split(/\t|,/);const d=(a.shift()||'').trim(),name=a.join(',').trim();if(!parseYMD(d)||!d.startsWith(ledgerYear+'-')||!name){showToast('조회 연도의 날짜와 휴무일 이름을 입력하세요.');return;}incoming[d]=name;}
+ Object.keys(state.schedules.holidays).filter(d=>d.startsWith(ledgerYear+'-')).forEach(d=>delete state.schedules.holidays[d]);Object.assign(state.schedules.holidays,incoming);save('schedules');renderAttend();showToast('기관 휴무일을 저장했습니다.');});
+}
 function weekdayCount(y, m){
   const last = new Date(y, m, 0).getDate();
   let c = 0;
-  for (let d = 1; d <= last; d++){ const w = new Date(y, m - 1, d).getDay(); if (w !== 0 && w !== 6) c++; }
+  for (let d = 1; d <= last; d++){ const w = new Date(y, m - 1, d).getDay(); if (w !== 0 && w !== 6 && !holidayName(fmtDash(new Date(y,m-1,d)))) c++; }
   return c;
 }
 function kindLabel(l){
@@ -2521,7 +2606,7 @@ function renderAttend(){
   for (let d = 1; d <= daysInMonth; d++){
     const dt = new Date(y, m - 1, d);
     const wd = dt.getDay();
-    const isWe = wd === 0 || wd === 6;
+    const hol=holidayName(fmtDash(dt)); const isWe = wd === 0 || wd === 6 || !!hol;
     const isToday = y === today.getFullYear() && m === today.getMonth() + 1 && d === today.getDate();
     const info = byDay[d] || { chips: [], ot: 0, late: 0 };
     let chipsHtml = '';
@@ -2536,10 +2621,10 @@ function renderAttend(){
       otHtml = '<span class="otcell" title="연장근로 ' + fmtNum(info.ot) + '시간"><span class="otlab">' + fmtNum(info.ot) + 'h</span><span class="otbar" style="height:' + h + 'px;width:' + Math.round(40 * Math.min(1, info.ot / maxOt)) + '%"></span></span>';
     }
     cal += '<div class="cal-cell' + (isWe ? ' we' : '') + (isToday ? ' today' : '') + '"' + (isToday ? ' aria-current="date"' : '') + '>'
-      + '<span class="cd">' + d + '</span>' + (chipsHtml ? '<span class="chips">' + chipsHtml + '</span>' : '') + otHtml + '</div>';
+      + '<span class="cd">' + d + (hol?' <small style="color:#a4262c">'+esc(hol)+'</small>':'') + '</span>' + (chipsHtml ? '<span class="chips">' + chipsHtml + '</span>' : '') + otHtml + '</div>';
   }
   document.getElementById('calGrid').innerHTML = cal;
-  document.getElementById('calMonthLabel').textContent = y + '년 ' + m + '월 · 월~금 ' + workdays + '일 (공휴일 미차감)';
+  document.getElementById('calMonthLabel').textContent = y + '년 ' + m + '월 · 기본 평일 ' + workdays + '일 (직원별 근무표는 별도 적용)';
   document.getElementById('tblMonthLabel').textContent = y + '년 ' + m + '월';
   document.getElementById('logMonthLabel').textContent = y + '년 ' + m + '월 · ' + mlogs.length + '건';
   const yearChip = document.getElementById('attendYearChip');
@@ -2580,7 +2665,7 @@ function renderAttend(){
 
   /* monthly table */
   const monthsLeft = (today.getFullYear() === y) ? Math.max(1, 13 - (today.getMonth() + 1)) : 12;
-  let th = '<thead><tr><th class="sticky">직원</th><th>근무일수</th><th>출근일</th><th>연차 사용</th><th>연차 외 휴가</th><th>지각</th><th>연장<br>(당월)</th><th>연간 누적</th><th>한도 소진율</th><th>남은 시간</th><th>월평균 가능</th></tr></thead><tbody>';
+  let th = '<thead><tr><th class="sticky">직원</th><th>예정 근무일</th><th>출근 환산일</th><th>연차 사용</th><th>연차 외 휴가</th><th>지각</th><th>연장<br>(당월)</th><th>연간 누적</th><th>한도 소진율</th><th>남은 시간</th><th>월평균 가능</th></tr></thead><tbody>';
   for (const st of state.staff){
     const sl = mlogs.filter(l => l.staffId === st.id);
     const dailyH = staffDaily(st.id);
@@ -2591,7 +2676,7 @@ function renderAttend(){
     const lateMin = sum(lates.map(l => +l.minutes || 0));
     const otM = round2(sum(sl.filter(l => l.kind === 'ot').map(l => +l.hours || 0)));
     const otY = round2(sum(state.logs.filter(l => l.staffId === st.id && l.kind === 'ot' && l.date.indexOf(y + '-') === 0).map(l => +l.hours || 0)));
-    const att = r4(workdays - annual - other);
+    const workdaysStaff=scheduledDays(st,y,m); const att=plannedAttendance(st,y,m,sl);
     const pctRaw = otY / limit * 100;
     const pct = Math.min(100, Math.round(pctRaw));
     const bcls = pctRaw >= 95 ? 'danger' : (pctRaw >= 80 ? 'warn' : '');
@@ -2599,7 +2684,7 @@ function renderAttend(){
     const perMonth = round2(left / monthsLeft);
     th += '<tr>'
       + '<th>' + esc(st.name) + '<em>' + esc(st.dept) + '</em></th>'
-      + '<td class="num">' + workdays + '</td>'
+      + '<td class="num">' + workdaysStaff + '</td>'
       + '<td class="num">' + fmtDecNum(att) + '</td>'
       + '<td class="num">' + (annualM ? fmtDecNum(annual) + '<div class="ot-num">' + esc(durStr(annualM, dailyH)) + '</div>' : '<span class="dim">–</span>') + '</td>'
       + '<td class="num">' + (other ? fmtDecNum(other) : '<span class="dim">–</span>') + '</td>'
@@ -2664,6 +2749,7 @@ function renderAttend(){
   const fDate = document.getElementById('fDate');
   if (!fDate.value || fDate.value.slice(0, 4) !== String(y)) fDate.value = (y === today.getFullYear()) ? fmtDash(today) : (y + '-01-01');
   renderFormUnits();
+  renderSchedulePanel();
 }
 
 function personMonthAgg(staffId, y, m){
@@ -2736,12 +2822,13 @@ function renderPersonSummary(){
 let formUnit = 'full';
 function renderFormUnits(){
   const staffId = document.getElementById('fStaff').value;
-  const dh = staffDaily(staffId);
+  const st=state.staff.find(s=>s.id===staffId), planned=scheduledMinutes(st,document.getElementById('fDate').value);
+  const dh = planned/60;
   const row = document.getElementById('unitRow');
   if (!row) return;
-  row.innerHTML = UNITS.map(u => '<button type="button" class="unitbtn" data-act="formUnit" data-unit="' + u + '" aria-pressed="' + (formUnit === u) + '">' + esc(unitName(u)) + '<em>' + fmtNum(unitHours(u, dh)) + 'h</em></button>').join('');
+  row.innerHTML = UNITS.map(u => '<button type="button" class="unitbtn" data-act="formUnit" data-unit="' + u + '" aria-pressed="' + (formUnit === u) + '" ' + (!planned || unitMinutes(u,dh)>planned?'disabled':'') + '>' + esc(unitName(u)) + '<em>' + fmtNum(unitHours(u, dh)) + 'h</em></button>').join('');
   const hint = document.getElementById('unitHint');
-  if (hint) hint.textContent = '— ' + (dh === 8 ? '8시간 기준: 30분 0.0625일 · 1시간 0.125일' : '일 평균 ' + fmtNum(dh) + '시간 기준으로 시간 차감');
+  if(hint)hint.textContent=planned?'— 선택일 예정 '+fmtNum(dh)+'시간 기준으로 차감':'— 선택일에 예정 근무가 없습니다. 날짜·근무표를 확인하세요.';
 }
 function syncFormKind(){
   const kind = document.getElementById('fKind').value;
@@ -2790,8 +2877,10 @@ function addLog(){
   const proofEl = document.getElementById('fProof');
   const log = { id: 'l' + Date.now().toString(36) + Math.floor(Math.random() * 100), date: date, staffId: staffId, dept: dept, kind: '', memo: memo, approved: !!(approvedEl && approvedEl.checked), proof: !!(proofEl && proofEl.checked) };
   if (kindV === 'annual'){
-    const dh = staffDaily(staffId);
-    log.kind = 'annual'; log.unit = formUnit; log.mins = unitMinutes(formUnit, dh);
+    const scheduled=scheduledMinutes(selectedStaff,date);
+    if(!scheduled){showToast('선택 날짜는 예정 근무일이 아닙니다. 근무표를 확인하세요.');return;}
+    const dh=scheduled/60; log.kind='annual';log.unit=formUnit;log.mins=unitMinutes(formUnit,dh);
+    if(log.mins>scheduled){showToast('예정 근무시간을 넘는 연차는 등록할 수 없습니다.');return;}
   } else if (kindV === 'ot'){
     if (!(val > 0) || val > 24){ showToast('연장근로 시간을 0.5~24시간 사이로 입력해 주세요'); return; }
     log.kind = 'ot'; log.hours = round2(val);
@@ -2948,7 +3037,7 @@ function renderGuide(){
 function exportJSON(){
   const data = {
     app: 'tuntun-leave-proto', version: 1, exportedAt: new Date().toISOString(),
-    calc: state.calc, staff: state.staff, types: state.types, ot: state.ot, logs: state.logs, promo: state.promo
+    calc: state.calc, staff: state.staff, types: state.types, ot: state.ot, logs: state.logs, promo: state.promo, schedules: state.schedules, confirmedGrants: state.confirmedGrants
   };
   downloadFile(JSON.stringify(data, null, 2), '연차근태_작업백업_' + fmtDash(todayDate()) + '.json', 'application/json');
   showToast('작업 파일(JSON)을 내려받았습니다');
@@ -2961,6 +3050,9 @@ function applyImport(v){
   if (v.ot && Number.isFinite(+v.ot.limit)) state.ot = { limit: Math.max(1, Math.round(+v.ot.limit)) };
   if (Array.isArray(v.logs)) state.logs = v.logs.filter(l => l && l.id && l.staffId && typeof l.date === 'string');
   if (v.promo && typeof v.promo === 'object') state.promo = normalizePromo(v.promo);
+  state.schedules=v.schedules && typeof v.schedules==='object'?v.schedules:{holidays:{},months:{}};
+  state.schedules.holidays=state.schedules.holidays||{};state.schedules.months=state.schedules.months||{};
+  state.confirmedGrants=v.confirmedGrants&&typeof v.confirmedGrants==='object'?v.confirmedGrants:{};
   for (const k of Object.keys(STORE)) save(k);
   syncCalcForm();
   renderAll();
@@ -3445,6 +3537,7 @@ document.getElementById('fStaff').addEventListener('change', function(){
   renderFormUnits();
 });
 document.getElementById('fDate').value = fmtDash(todayDate());
+document.getElementById('fDate').addEventListener('change',renderFormUnits);
 
 /* ---- tab 4 bindings (v2.2) ---- */
 document.getElementById('tyPay').addEventListener('change', function(){
@@ -3490,6 +3583,7 @@ window.LeaveCalc = {
 
 /* ---- boot ---- */
 loadState();
+bindAdvanced();
 syncCalcForm();
 syncFormKind();
 renderAll();

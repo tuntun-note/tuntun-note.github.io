@@ -713,6 +713,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
           <select id="evalYear" aria-label="평가 실적 연도" style="width:auto;min-height:40px;padding:6px 30px 6px 10px;font-size:13px"></select>
         </label>
       </div>
+      <div class="mat-ctl" style="margin:10px 0"><label class="field"><span class="lbl">평가 대상 인원 기준 (기관 확인용)</span><select id="cohortMode"><option value="overlap">연중 재직 기간이 겹친 직원</option><option value="yearend">연말 재직 직원</option></select></label><p class="hint" id="cohortHint"></p></div>
       <div class="grade-row">
         <div class="gbox" id="b81Box">
           <h3>B8-1 교육활동비 · 직원 1인당 연간 교육비</h3>
@@ -779,7 +780,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
 
     <div class="card">
       <div class="card-head">
-        <h2>직원 × 교육 이수 매트릭스</h2>
+        <h2>직원 × 교육 이수 매트릭스</h2><label class="field" style="margin:0;min-width:110px"><span class="lbl">기록 연도</span><select id="matrixYear" aria-label="법정·보수 교육 기록 연도"></select></label>
         <span class="chip-soft">칸을 누르면 미이수 → 예정 → 이수완료 → 면제·제외</span>
         <div class="lbar-actions" style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn sm" id="addCustomEduBtn">+ 기관 자체 교육 추가</button>
@@ -1393,9 +1394,35 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
       r.evidEtc = String(r.evidEtc || '');
       r.applyH = num(r.applyH); r.hours = num(r.hours); r.cost = num(r.cost); r.cert = !!r.cert; r.link = r.link || '';
     });
+    out.matrixByYear = o.matrixByYear && typeof o.matrixByYear === 'object' && !Array.isArray(o.matrixByYear) ? o.matrixByYear : {};
+    if (!o.matrixByYear) {
+      Object.keys(out.matrix).forEach(function(eid) {
+        Object.keys(out.matrix[eid] || {}).forEach(function(key) {
+          var c=out.matrix[eid][key]; if (!c || typeof c !== 'object') return;
+          var year=/^\d{4}-\d{2}-\d{2}$/.test(c.date || '') ? c.date.slice(0,4) : String(out.evalYear);
+          var y=out.matrixByYear[year] || (out.matrixByYear[year]={});
+          (y[eid] || (y[eid]={}))[key]=c;
+          if (!c.date) c.legacyUndated=true;
+        });
+      });
+    }
+    out.matrix=out.matrixByYear[String(out.evalYear)] || (out.matrixByYear[String(out.evalYear)]={});
+    out.budgetByYear=o.budgetByYear && typeof o.budgetByYear==='object' ? o.budgetByYear : {};
+    if (!o.budgetByYear) out.budgetByYear[String(out.evalYear)]=out.budget;
+    out.budget=Math.max(0,num(out.budgetByYear[String(out.evalYear)]));
+    out.cohortMode=o.cohortMode==='yearend'?'yearend':'overlap';
     return out;
   }
+  function switchEvalYear(year) {
+    S.matrixByYear[String(S.evalYear)]=S.matrix;
+    S.budgetByYear[String(S.evalYear)]=S.budget;
+    S.evalYear=Number(year);
+    S.matrix=S.matrixByYear[String(year)] || (S.matrixByYear[String(year)]={});
+    S.budget=Math.max(0,num(S.budgetByYear[String(year)]));
+    persist(); renderAll();
+  }
   function persist() {
+    S.matrixByYear[String(S.evalYear)]=S.matrix; S.budgetByYear[String(S.evalYear)]=S.budget;
     try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { /* 저장소를 쓸 수 없으면 화면에서만 동작 */ }
   }
 
@@ -1456,8 +1483,15 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
     if (emp.status === '휴직' && SIGNO.indexOf(item.key) >= 0) return 'auto-exempt';
     return 'none';
   }
-  function activeEmployees() { return S.employees.filter(function (e) { return !e.leaveDate; }); }
-  function headcount() { return activeEmployees().length; }
+  function activeEmployees(year) {
+    year=String(year || S.evalYear); var start=year+'-01-01', end=year+'-12-31';
+    return S.employees.filter(function(e){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(e.hireDate || '') || e.hireDate>end) return false;
+      return S.cohortMode==='yearend' ? (!e.leaveDate || e.leaveDate>=end) : (!e.leaveDate || e.leaveDate>=start);
+    });
+  }
+  function inEmployment(e,date){return !!e && !!date && date>=e.hireDate && (!e.leaveDate || date<=e.leaveDate);}
+  function headcount() { return activeEmployees(S.evalYear).length; }
   function linkedMap(year) {
     var m = {};
     S.records.forEach(function (r) { if (r.link && recYear(r) === String(year)) m[r.link] = r; });
@@ -1469,10 +1503,10 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
      계산
      ============================================================ */
   function totalsFor(year) {
-    var emps = activeEmployees(), linked = linkedMap(year);
+    var emps = activeEmployees(year), linked = linkedMap(year); var ids=new Set(emps.map(function(e){return e.id;}));
     var recH = 0, matH = 0, cost = 0;
     S.records.forEach(function (r) {
-      if (recYear(r) === String(year)) { recH += num(r.hours); cost += num(r.cost); }
+      if (recYear(r) === String(year) && ids.has(r.empId) && inEmployment(empById(r.empId),r.date)) { recH += num(r.hours); cost += num(r.cost); }
     });
     emps.forEach(function (emp) {
       allItems().forEach(function (item) {
@@ -1480,11 +1514,11 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
         if (effState(emp, item) !== 'done') return;
         if (linked[emp.id + '|' + item.key]) return;
         var c = getCell(emp.id, item.key);
-        if (String(c.date || "").slice(0, 4) !== String(year)) return;
+        if (String(c.date || "").slice(0, 4) !== String(year) || !inEmployment(emp,c.date)) return;
         matH += (c.hours != null && c.hours !== '' ? num(c.hours) : num(item.hours));
       });
     });
-    var hc = headcount();
+    var hc = emps.length;
     return { recH: recH, matH: matH, hours: recH + matH, cost: cost, hc: hc,
       avgH: hc ? (recH + matH) / hc : 0, avgC: hc ? cost / hc : 0 };
   }
@@ -1492,8 +1526,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
   function rateInfo(exclude) {
     var done = 0, total = 0, counted = 0, excluded = 0;
     var items = allItems();
-    S.employees.forEach(function (emp) {
-      if (emp.leaveDate) return;
+    activeEmployees().forEach(function (emp) {
       if (exclude && (emp.status === '휴직' || emp.status === '신입')) { excluded++; return; }
       counted++;
       items.forEach(function (item) {
@@ -1502,7 +1535,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
         var st = effState(emp, item);
         if (st === 'exempt' || st === 'auto-exempt') return;
         total++;
-        if (st === 'done') done++;
+        if (st === 'done' && inEmployment(emp,getCell(emp.id,item.key).date) && String(getCell(emp.id,item.key).date).slice(0,4)===String(S.evalYear)) done++;
       });
     });
     return { done: done, total: total, rate: total ? (done / total * 100) : 0, counted: counted, excluded: excluded };
@@ -1510,8 +1543,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
 
   function certMissing() {
     var list = [];
-    S.employees.forEach(function (emp) {
-      if (emp.leaveDate) return;
+    activeEmployees().forEach(function (emp) {
       allItems().forEach(function (item) {
         if (appliesTo(item, emp) === '해당없음') return;
         if (effState(emp, item) !== 'done') return;
@@ -1520,7 +1552,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
       });
     });
     S.records.forEach(function (r) {
-      if (!r.cert) list.push({ type: 'rec', rec: r, emp: empById(r.empId) });
+      if (!r.cert && recYear(r)===String(S.evalYear) && activeEmployees().some(function(e){return e.id===r.empId;}) && inEmployment(empById(r.empId),r.date)) list.push({ type: 'rec', rec: r, emp: empById(r.empId) });
     });
     return list;
   }
@@ -1531,7 +1563,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
     emps.forEach(function (emp) {
       var st = effState(emp, item);
       var c = getCell(emp.id, 'privacy');
-      if (st === 'done' && c.cert && String(c.date || '').slice(0, 4) === String(S.evalYear)) ok.push(emp);
+      if (st === 'done' && c.cert && String(c.date || '').slice(0, 4) === String(S.evalYear) && inEmployment(emp,c.date)) ok.push(emp);
       else miss.push({ emp: emp, st: st, cert: !!c.cert });
     });
     return { ok: ok, miss: miss, total: emps.length };
@@ -1733,7 +1765,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
     // D1
     var d1 = d1Info();
     $('d1Value').innerHTML = d1.ok.length + '<em>명 / ' + d1.total + '명</em>';
-    $('d1Label').textContent = '평가연도 개인정보보호 교육 이수 + 수료증 확인 (현재 재직 기준)';
+    $('d1Label').textContent = '평가연도 개인정보보호 교육 이수 + 수료증 확인 (선택한 인원 기준)';
     var full = d1.total > 0 && d1.ok.length === d1.total;
     $('d1Badge').textContent = full ? '충족 · 1.0' : (d1.ok.length === 0 ? '매우미흡 · 0' : '보완 필요');
     $('d1Badge').className = 'gbadge ' + (full ? 'g10' : (d1.ok.length === 0 ? 'g00' : 'g04'));
@@ -1742,7 +1774,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
       : '미충족: ' + d1.miss.map(function (m) { return esc(m.emp.name) + '(' + (m.st === 'done' ? '평가연도 이수일·수료증 확인 필요' : stateLabel(m.st)) + ')'; }).join(', ');
 
     $('b8Break').textContent = '계산 기준 · 교육시간 = 개인·직무 ' + S.evalYear + '년 기록 ' + fmtH(t.recH) + ' + 법정·보수 이수완료 ' + fmtH(t.matH) +
-      ' · 교육비 = 개인·직무 ' + S.evalYear + '년 기록 ' + fmtWon(t.cost) + ' · 계산 인원 ' + hc + '명(퇴사 제외). 법정·보수 이수일이 평가연도에 속한 항목만 합산합니다. 날짜 없는 항목은 제외되며, 매트릭스는 최신 상태 1건만 보관하므로 과거 실적은 별도 백업이 필요합니다. 인원은 현재 재직 기준 참고치입니다.';
+      ' · 교육비 = 개인·직무 ' + S.evalYear + '년 기록 ' + fmtWon(t.cost) + ' · 계산 인원 ' + hc + '명. 재직기간 내 해당 연도 교육만 합산하며 날짜 없는 항목은 제외합니다. 연도별 이수 매트릭스는 별도 저장됩니다. 평가 지표별 실제 대상·분모는 기관에서 확인하세요.';
   }
 
   function renderDday() {
@@ -1769,7 +1801,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
 
   function renderMatrix() {
     var items = allItems();
-    var emps = S.employees;
+    var emps = activeEmployees();
     var tbl = $('reqMatrix');
     var h = '<thead><tr><th class="applycol">적용</th><th class="rowh">교육 항목</th><th>필요</th>';
     emps.forEach(function (e) {
@@ -1798,7 +1830,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
         }
         var st = effState(emp, item);
         var c = getCell(emp.id, item.key);
-        var label = stateLabel(st);
+        var label = st==='done'&&(!c.date||!inEmployment(emp,c.date))?'이수일 확인':stateLabel(st);
         var dot = (st === 'done' && !c.cert) ? '<span class="warndot" title="수료증 미확인"></span>' : '';
         var evDot = (c.evid && c.evid.length) ? ' data-evid="' + esc(c.evid.join(',')) + '"' : '';
         var title = st === 'auto-exempt' ? '휴직 직원은 신고의무자 교육의 종사자 범위에서 제외됩니다(공식 안내).' : '';
@@ -1834,9 +1866,10 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
     var order = ['none', 'plan', 'done', 'exempt'];
     var next = cur === 'auto-exempt' ? 'plan' : order[(order.indexOf(cur) + 1) % 4];
     var c = getCell(empId, key);
+    if (next==='done' && String(S.evalYear)!==TODAY_ISO.slice(0,4) && !c.date){openDetail(empId,key);toast('과거/미래 연도는 상세 창에서 이수일을 입력하세요.');return;}
     c.state = next;
     if (next === 'done') {
-      if (!c.date) c.date = TODAY_ISO;
+      if (!c.date || c.date.slice(0,4)!==String(S.evalYear)) { c.date = String(S.evalYear)===TODAY_ISO.slice(0,4) ? TODAY_ISO : ''; }
       if (c.hours == null || c.hours === '') c.hours = num(item.hours);
     }
     persist();
@@ -1900,8 +1933,12 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
   function saveDetail(empId, key) {
     var c = getCell(empId, key);
     var st = $('mdState').value;
+    var chosen=$('mdDate').value || '';
+    if (chosen && chosen.slice(0,4)!==String(S.evalYear)) {toast('선택한 기록 연도의 날짜를 입력해 주세요.');return;}
+    if(st==='done'&&!chosen){toast('이수완료는 이수일을 입력해 주세요.');return;}
+    if(chosen&&!inEmployment(empById(empId),chosen)){toast('재직기간 내 날짜를 입력해 주세요.');return;}
     c.state = st;
-    c.date = $('mdDate').value || '';
+    c.date = chosen; delete c.legacyUndated;
     c.hours = numOrNull($('mdHours').value);
     c.cert = $('mdCert').checked;
     var evid = [];
@@ -2166,6 +2203,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
     var date = $('recDate').value;
     if (!emp) { toast('직원을 먼저 추가해 주세요.'); return; }
     if (!date) { toast('교육일을 입력해 주세요.'); return; }
+    if (!inEmployment(emp,date)) {toast('교육일이 직원 재직기간에 속하지 않습니다.');return;}
     if (!title) { toast('교육명을 입력해 주세요.'); $('recTitle').focus(); return; }
     var kind = $('recKind').value;
     var kindEtc = kind === OTHER_KIND ? ($('recKindEtc').value || '').trim() : '';
@@ -2189,7 +2227,8 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
       var p = r.link.split('|');
       var item = itemByKey(p[1]);
       if (empById(p[0]) && item) {
-        var c = getCell(p[0], p[1]);
+        var ry=recYear(r), ym=S.matrixByYear[ry] || (S.matrixByYear[ry]={}), er=ym[p[0]] || (ym[p[0]]={});
+        var c=er[p[1]] || (er[p[1]]={}); delete c.legacyUndated;
         c.state = 'done'; c.date = r.date; c.hours = num(r.hours) || num(item.hours); c.cert = !!r.cert; c.memo = '개인·직무 교육 이력 연결';
         c.evid = evid.slice(); c.evidEtc = evidEtc;
       }
@@ -2274,9 +2313,9 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
   function deleteStaff(id) {
     var e = empById(id);
     if (!e) return;
-    confirmModal('직원 삭제', '<b>' + esc(e.name) + '</b> 직원과 이 직원의 이수 매트릭스·교육 이력 연결을 함께 삭제합니다. 계속할까요?', '삭제', function () {
+    confirmModal('직원 삭제', '<b>' + esc(e.name) + '</b> 직원과 이 직원의 모든 연도 이수 기록과 교육 이력을 함께 삭제합니다. 과거 실적을 보존하려면 삭제 대신 퇴사일을 등록하세요. 계속할까요?', '삭제', function () {
       S.employees = S.employees.filter(function (x) { return x.id !== id; });
-      delete S.matrix[id];
+      Object.values(S.matrixByYear).forEach(function(m){delete m[id];});
       S.records = S.records.filter(function (r) { return r.empId !== id; });
       S.customItems.forEach(function (c) { if (c.target === id) c.target = 'all'; });
       persist(); renderAll(); toast('직원을 삭제했습니다.');
@@ -2384,6 +2423,8 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
      전체 렌더
      ============================================================ */
   function renderAll() {
+    fillYearSelect($('matrixYear'),S.evalYear); $('evalYear').value=String(S.evalYear); $('cohortMode').value=S.cohortMode;
+    $('cohortHint').textContent=S.evalYear+'년 대상 '+activeEmployees().length+'명 · 입사일 미등록 '+S.employees.filter(function(e){return !e.hireDate;}).length+'명 제외. 퇴사자는 해당 연도 재직 여부에 따라 포함. 직종·휴직 상태는 최신 명단 기준이며 과거 상태는 기관 확인 필요.';
     renderKpi();
     renderB8();
     renderDday();
@@ -2400,12 +2441,12 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
      ============================================================ */
   function fillYearSelect(el, val) {
     var h = '';
-    for (var y = 2026; y <= 2040; y++) h += '<option value="' + y + '"' + (y === Number(val) ? ' selected' : '') + '>' + y + '년</option>';
+    for (var y = Math.min(2026,Number(val)||2026,...Object.keys(S.matrixByYear||{}).map(Number).filter(Number.isFinite)); y <= Math.max(2040,Number(val)||2040); y++) h += '<option value="' + y + '"' + (y === Number(val) ? ' selected' : '') + '>' + y + '년</option>';
     el.innerHTML = h;
   }
 
   function init() {
-    S = load() || seedState();
+    S = load() || normalize(seedState());
 
     var fh = '';
     FACILITIES.forEach(function (f) { fh += '<option' + (f === S.facility ? ' selected' : '') + '>' + esc(f) + '</option>'; });
@@ -2432,8 +2473,10 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
       S.excludeExceptions = $('chkExclude').checked; persist(); renderAll();
     });
     $('evalYear').addEventListener('change', function () {
-      S.evalYear = Number($('evalYear').value); persist(); renderAll();
+      switchEvalYear($('evalYear').value);
     });
+    $('matrixYear').addEventListener('change', function(){switchEvalYear(this.value);});
+    $('cohortMode').addEventListener('change', function(){S.cohortMode=this.value;persist();renderAll();});
     $('ddayYear').addEventListener('change', function () {
       S.ddayYear = Number($('ddayYear').value); persist(); renderKpi(); renderDday();
     });
@@ -2453,9 +2496,9 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
       if (del) {
         var key = del.getAttribute('data-delcustom');
         var it = itemByKey(key);
-        confirmModal('기관 자체 교육 삭제', '<b>' + esc(it ? it.name : '') + '</b> 항목과 이 항목의 이수 기록을 삭제합니다.', '삭제', function () {
+        confirmModal('기관 자체 교육 삭제', '<b>' + esc(it ? it.name : '') + '</b> 항목과 이 항목의 모든 연도 이수 기록을 삭제합니다.', '삭제', function () {
           S.customItems = S.customItems.filter(function (c) { return c.key !== key; });
-          Object.keys(S.matrix).forEach(function (eid) { delete S.matrix[eid][key]; });
+          Object.values(S.matrixByYear).forEach(function(m){Object.keys(m).forEach(function(eid){delete m[eid][key];});});
           persist(); renderAll(); toast('기관 자체 교육을 삭제했습니다.');
         });
         return;
@@ -2521,7 +2564,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
     $('recDept').addEventListener('input', function () { $('recDept').dataset.touched = '1'; });
     $('recForm').addEventListener('submit', function (ev) { ev.preventDefault(); addRecord(); });
     $('csvBtn').addEventListener('click', function () {
-      downloadText('교육이력_' + S.evalYear + '.csv', buildCsv(), 'text/csv;charset=utf-8');
+      downloadText('교육이력_전체연도.csv', buildCsv(), 'text/csv;charset=utf-8');
       toast('CSV 파일을 받았습니다 (UTF-8 BOM).');
     });
     $('recTable').addEventListener('click', function (ev) {
@@ -2542,7 +2585,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
     });
     $('resetExampleBtn').addEventListener('click', function () {
       confirmModal('예시 비우고 새로 시작', '예시 직원 5명과 예시 교육 이력·매트릭스를 모두 지우고 빈 대장으로 시작합니다. 시설유형·연도 설정은 그대로 둡니다.', '비우고 시작', function () {
-        S.employees = []; S.matrix = {}; S.records = []; S.customItems = [];
+        S.employees = []; S.matrix = {}; S.matrixByYear={}; S.records = []; S.customItems = [];
         persist(); renderAll(); toast('빈 대장으로 시작합니다. 직원을 추가해 주세요.');
       });
     });
@@ -2556,7 +2599,7 @@ header.site-head .head-meta .head-lead{margin:0;flex:1 1 280px;line-height:1.5}
     });
     $('resetAllBtn').addEventListener('click', function () {
       confirmModal('예시 초기화', '모든 입력을 지우고 예시 직원 5명과 예시 데이터로 되돌립니다. 계속할까요?', '예시로 되돌리기', function () {
-        S = seedState();
+        S = normalize(seedState());
         persist();
         $('facilityType').value = S.facility; $('staffCount').value = S.staffCount;
         $('evalYear').value = String(S.evalYear); $('ddayYear').value = String(S.ddayYear);
